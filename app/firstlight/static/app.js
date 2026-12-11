@@ -56,7 +56,7 @@ function fl() {
     sheet: null, reassessAt: 0, log: [], emStart: Date.now(), sceneSafe: false, lastStatus: 'Monitoring',
     text: '', profile: JSON.parse(localStorage.getItem('fl_profile') || 'null') || DEFAULT_PROFILE,
     audio: null,
-    notice: '',
+    notice: '', lastSaid: '',
     who: null, // 'self' | 'other' | null (server detects from the first message)
 
     init() {
@@ -139,8 +139,15 @@ function fl() {
       else { this.say([r.handoff_say, r.ask].filter(Boolean).join('. ')); }
     },
     speakStep() { const s = this.cur; this.say([this.step === 0 ? this.r.handoff_say : '', s.helper ? 'Ask someone nearby to do this' : '', s.do, s.improvise].filter(Boolean).join('. ')); },
-    tap(o) { this.unlock(); this.addLog((this.r.ask || '') + ' → ' + o.label, '#32D7E6'); this.ask(o.key); },
-    sendText() { const t = this.text.trim(); if (!t) return; this.text = ''; this.unlock(); this.ask(t, this.r ? 'Said: ' + t : 'Described: ' + t); },
+    tap(o) { this.unlock(); this.lastSaid = ''; this.addLog((this.r.ask || '') + ' → ' + o.label, '#32D7E6'); this.ask(o.key); },
+    // Keep what was typed: it stays in the box while the model thinks, then shows as "You said"
+    // above the answer. It is only cleared from the box once the answer has arrived.
+    async sendText() {
+      const t = this.text.trim(); if (!t || this.loading) return;
+      this.unlock();
+      await this.ask(t, this.r ? 'Said: ' + t : 'Described: ' + t);
+      if (!this.error && this.screen === 'guide') { this.lastSaid = t; this.text = ''; }
+    },
     next() {
       this.unlock();
       if (this.step < this.steps.length - 1) { this.step++; this.stepStart = Date.now(); this.speakStep(); }
@@ -152,7 +159,7 @@ function fl() {
     async startEmergency() {
       this.unlock();
       this.sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
-      this.r = null; this.log = []; this.sheet = null; this.reassessAt = 0; this.sceneSafe = false; this.error = '';
+      this.r = null; this.log = []; this.sheet = null; this.reassessAt = 0; this.sceneSafe = false; this.error = ''; this.lastSaid = '';
       this.emStart = Date.now(); this.lastStatus = 'Monitoring';
       this.addLog('Emergency mode started', '#FF375F');
       this.screen = 'safety';
@@ -202,7 +209,7 @@ function fl() {
       try { speechSynthesis.cancel(); } catch (e) {}
       const old = this.sid;
       Object.assign(this, { screen: 'home', r: null, sheet: null, log: [], reassessAt: 0, step: 0, stepStart: Date.now(),
-        sceneSafe: false, who: null, text: '', error: '', notice: '', loading: false, lastStatus: 'Monitoring', emStart: Date.now(),
+        sceneSafe: false, who: null, text: '', error: '', notice: '', lastSaid: '', loading: false, lastStatus: 'Monitoring', emStart: Date.now(),
         sid: Math.random().toString(36).slice(2) + Date.now().toString(36) });
       if (old) { try { await this.post('reset', { session_id: old }); } catch (e) {} }
     },

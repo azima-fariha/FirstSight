@@ -130,6 +130,7 @@
 
   <!-- Red-flag banner: always shown above the guidance, never instead of it. -->
   <div class="banner" role="status" x-show="r.escalate" x-text="r.banner"></div>
+  <div class="said" x-show="lastSaid"><b>You said:</b> <span x-text="lastSaid"></span></div>
   <div class="note" x-show="r.handoff_say" x-text="r.handoff_say"></div>
   <div class="note" x-show="r.helper_note" x-text="r.helper_note"></div>
   <div class="note" x-show="r.retry">Sorry, I didn't get that. Tap one of the answers.</div>
