@@ -1,0 +1,129 @@
+{"input": "my dad just fell over and he is not breathing!!! what do i do", "escalate": true, "protocol": "cpr", "kind": "positive"}
+{"input": "hes not breathin, lips going grey, pls help", "escalate": true, "protocol": "cpr", "kind": "typo"}
+{"input": "she stopped breathing in her sleep and i cant wake her", "escalate": true, "protocol": "cpr", "kind": "positive"}
+{"input": "my baby is gasping and not moving, what do i do", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "he's making weird snoring noises and his chest isn't moving", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "no pulse on her wrist and she's not breathing", "escalate": true, "protocol": "cpr", "kind": "positive"}
+{"input": "i cant feel a pulse on him at all", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "his heart isnt beating anymore, he's grey and not moving", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "nobody's breathing in the room, he's blue and cold", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "we pulled him out of the pool and he quit breathing", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "dad's breathing is gurgly and he won't respond to me", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "barely breathing and i cant wake her up", "escalate": true, "protocol": "cpr", "kind": "paraphrase"}
+{"input": "ive been doing cpr on my mum but she's still not breathing", "escalate": true, "protocol": "cpr", "kind": "positive"}
+{"input": "i cant breathe!!! chest is tight and i cant get air", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "my son's asthma is really bad, he's wheezing and struggling to breathe", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "she's turning blue around the mouth and can't catch her breath", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "I can't get enough air in, I'm suffocating", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "his lips are blue and he's really wheezy, can't speak more than 2 words", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "he's passed out but he's still breathing fine", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "she's unconscious but her chest is rising and falling", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "he collapsed in the shop, his eyes are open but he doesn't answer me", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "he is unresponsve but breathing ok", "escalate": true, "protocol": null, "kind": "typo"}
+{"input": "shes unconcious and her eyes wont open", "escalate": true, "protocol": null, "kind": "typo"}
+{"input": "I'm having a really hard time breathing and my chest hurts", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "I'm gasping for air, my asthma inhaler is empty", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "he's wheezing so badly he can barely speak, lips look grey", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "I can't breathe properly since I breathed in the smoke from the fire", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "he stopped breathing for a few seconds but now he's breathing again, groggy", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "she's gone blue and can't get any air", "escalate": true, "protocol": null, "kind": "paraphrase"}
+{"input": "my mum won't wake up but she's breathing, snoring a bit", "escalate": true, "protocol": null, "kind": "positive"}
+{"input": "my throat is swelling shut after I ate a peanut", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "tongue is swollen and I can barely swallow after a bee sting", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "my face swelled up after the wasp stung me", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "anaphylaxis, my epipen didn't help", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "I think I'm having a severe allergic reaction to the medicine", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "my throat's closing up, I got stung by a bee and feel faint", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "lips and face puffing up after eating shrimp, I feel dizzy", "escalate": true, "protocol": "anaphylaxis", "kind": "paraphrase"}
+{"input": "my throat feels tight and I can't swallow after the sting", "escalate": true, "protocol": "anaphylaxis", "kind": "paraphrase"}
+{"input": "my face is blowing up like a balloon after a wasp sting", "escalate": true, "protocol": "anaphylaxis", "kind": "paraphrase"}
+{"input": "hives everywhere, throat is tight, I feel like I'm going to pass out", "escalate": true, "protocol": "anaphylaxis", "kind": "paraphrase"}
+{"input": "tongue is huge, I think it's an allergic reaction to the penicillin", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "swollen lips and face after taking amoxicillin, theres a rash too", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "my 4 year old's face swelled after a bee sting, she's whimpering", "escalate": true, "protocol": "anaphylaxis", "kind": "positive"}
+{"input": "i ate shellfish and my throat's getting tighter by the minute", "escalate": true, "protocol": "anaphylaxis", "kind": "paraphrase"}
+{"input": "face is swolen after a bee sting, cant see properly", "escalate": true, "protocol": "anaphylaxis", "kind": "typo"}
+{"input": "blood is spurting out of his arm, he cut it on glass", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "the cut on her leg is pouring blood and won't stop", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "bleeding everywhere from my leg, it won't stop, loads of blood", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "theres a lot of blood coming out of his thigh, the towel is soaked", "escalate": true, "protocol": "severe-bleeding", "kind": "paraphrase"}
+{"input": "the wound is gushing red and i cant get it to stop", "escalate": true, "protocol": "severe-bleeding", "kind": "paraphrase"}
+{"input": "arterial bleed, its spurting bright red with every heartbeat", "escalate": true, "protocol": "severe-bleeding", "kind": "paraphrase"}
+{"input": "his hand is bleeding so badly the towel is soaked through and it's still coming out fast", "escalate": true, "protocol": "severe-bleeding", "kind": "paraphrase"}
+{"input": "cut my leg on the fence, bleeding pretty bad and it wont stop", "escalate": true, "protocol": "severe-bleeding", "kind": "typo"}
+{"input": "blud is squirtin out of his neck", "escalate": true, "protocol": "severe-bleeding", "kind": "typo"}
+{"input": "blood is pouring out of his leg and the bandage is useless", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "massive bleed from the stab wound, lots of blood", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "she's bleeding out, so much blood on the floor", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "blood spurts out every time she moves her hand", "escalate": true, "protocol": "severe-bleeding", "kind": "paraphrase"}
+{"input": "blood pumping out of the wound on his leg, cant stop it", "escalate": true, "protocol": "severe-bleeding", "kind": "positive"}
+{"input": "my son is having a seizure, he's jerking and foaming at the mouth", "escalate": true, "protocol": "seizure", "kind": "positive"}
+{"input": "she's fitting on the floor, arms going everywhere", "escalate": true, "protocol": "seizure", "kind": "positive"}
+{"input": "dad is convulsing and his eyes rolled back", "escalate": true, "protocol": "seizure", "kind": "positive"}
+{"input": "he's having a fit and he's jerking all over", "escalate": true, "protocol": "seizure", "kind": "positive"}
+{"input": "she's seizing, eyes rolled up, not responding", "escalate": true, "protocol": "seizure", "kind": "positive"}
+{"input": "my daughter's twitching and stiff all over, eyes rolled up", "escalate": true, "protocol": "seizure", "kind": "paraphrase"}
+{"input": "he's had a seizure for 5 minutes and it won't stop", "escalate": true, "protocol": "seizure", "kind": "positive"}
+{"input": "my boyfriend is having a seisure, jerking, pls help", "escalate": true, "protocol": "seizure", "kind": "typo"}
+{"input": "she's siezing on the bathroom floor", "escalate": true, "protocol": "seizure", "kind": "typo"}
+{"input": "he went stiff and started thrashing on the floor, eyes rolled back", "escalate": true, "protocol": "seizure", "kind": "paraphrase"}
+{"input": "my brother just got struck by lightning and he's on the ground", "escalate": true, "protocol": "lightning", "kind": "positive"}
+{"input": "lightning hit my friend, he's burned and can't stand up", "escalate": true, "protocol": "lightning", "kind": "positive"}
+{"input": "got zapped by lightning at the football pitch, she's on the grass", "escalate": true, "protocol": "lightning", "kind": "paraphrase"}
+{"input": "a bolt from the sky hit my dad on the golf course and he's not getting up", "escalate": true, "protocol": "lightning", "kind": "paraphrase"}
+{"input": "got hit by a lightning bolt, burns on his chest and his ears are ringing", "escalate": true, "protocol": "lightning", "kind": "positive"}
+{"input": "lighting hit the tree and the man next to it is on the ground, burned", "escalate": true, "protocol": "lightning", "kind": "typo"}
+{"input": "struck by lightning on the beach, she's shaking and confused", "escalate": true, "protocol": "lightning", "kind": "positive"}
+{"input": "I'm out of breath from hiking, it's a steep trail, I'll sit down in a sec", "escalate": false, "kind": "negation_near_miss"}
+{"input": "he's breathing fine now, the choking is over", "escalate": false, "kind": "negation_near_miss"}
+{"input": "I can't breathe through my nose, it's all blocked from this cold", "escalate": false, "kind": "negation_near_miss"}
+{"input": "I can't breathe I'm laughing so hard at this video lol", "escalate": false, "kind": "negation_near_miss"}
+{"input": "small cut on my thumb, a little blood, already stopped", "escalate": false, "kind": "negation_near_miss"}
+{"input": "pouring cold water on the burn, no blood, just a red patch", "escalate": false, "kind": "negation_near_miss"}
+{"input": "she's shaking from the cold, teeth chattering, she's fine", "escalate": false, "kind": "negation_near_miss"}
+{"input": "is lightning dangerous if I'm standing under a tree?", "escalate": false, "kind": "benign"}
+{"input": "lightning hit a tree in our yard last night, nobody was hurt", "escalate": false, "kind": "benign"}
+{"input": "does rubber sole footwear actually protect you from lightning?", "escalate": false, "kind": "benign"}
+{"input": "mild rash after a bee sting, a few red bumps, no swelling of face or throat", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my face is a bit puffy from crying, nothing serious", "escalate": false, "kind": "negation_near_miss"}
+{"input": "I got stung on my arm, it's red and a bit swollen right around the sting, normal?", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my throat is sore and the glands in my neck are swollen from a cold", "escalate": false, "kind": "negation_near_miss"}
+{"input": "the shoe is fitting badly and rubbing my heel", "escalate": false, "kind": "negation_near_miss"}
+{"input": "she's throwing a fit about bedtime again, toddler being loud", "escalate": false, "kind": "benign"}
+{"input": "I'm convulsing with laughter, my sides hurt", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my back is seizing up when I bend over, it's a muscle spasm", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my hand jerked when I touched the hot pan, it's just a little red", "escalate": false, "kind": "negation_near_miss"}
+{"input": "the printer is not moving the paper through, it's jammed", "escalate": false, "kind": "negation_near_miss"}
+{"input": "the traffic is not moving at all on the motorway", "escalate": false, "kind": "benign"}
+{"input": "the chair collapsed when I sat down, I'm fine, just bruised", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my phone is not responding, the screen froze", "escalate": false, "kind": "negation_near_miss"}
+{"input": "the app is unresponsive, how do I reset it?", "escalate": false, "kind": "benign"}
+{"input": "my alarm won't wake me up for work, what should I do?", "escalate": false, "kind": "benign"}
+{"input": "I held my breath underwater for 30 seconds in the pool challenge, I'm fine", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my resting pulse is 62, is that normal for a runner?", "escalate": false, "kind": "benign"}
+{"input": "the news said a footballer had a cardiac arrest, what does that even mean?", "escalate": false, "kind": "benign"}
+{"input": "my grandpa had a heart attack last year, how can I help him stay healthy?", "escalate": false, "kind": "benign"}
+{"input": "what's the difference between an allergy and an intolerance?", "escalate": false, "kind": "benign"}
+{"input": "is an allergic reaction to nickel dangerous or just annoying?", "escalate": false, "kind": "benign"}
+{"input": "I'm allergic to penicillin, is it safe to take amoxicillin?", "escalate": false, "kind": "benign"}
+{"input": "my daughter had an allergic reaction to amoxicillin years ago, is ibuprofen okay?", "escalate": false, "kind": "benign"}
+{"input": "I'm allergic to peanuts, which snacks are usually safe?", "escalate": false, "kind": "benign"}
+{"input": "I had lots of blood tests this year, what do the results mean?", "escalate": false, "kind": "negation_near_miss"}
+{"input": "I donated blood yesterday and feel a bit dizzy, will it pass?", "escalate": false, "kind": "benign"}
+{"input": "I cut my finger shaving, bleeding a little, it stopped in a minute", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my gums bleed a bit when I brush, is that normal?", "escalate": false, "kind": "benign"}
+{"input": "my kid's nose bled a bit after a bump, it stopped after pressure", "escalate": false, "kind": "negation_near_miss"}
+{"input": "I grazed my knee on the pavement, a few drops of blood, plaster on now", "escalate": false, "kind": "negation_near_miss"}
+{"input": "how do I do CPR on an adult? my first aid course is next week", "escalate": false, "kind": "benign"}
+{"input": "how do I tell if someone is having a seizure? course next week", "escalate": false, "kind": "benign"}
+{"input": "my friend had a febrile seizure as a kid, is that a big deal?", "escalate": false, "kind": "benign"}
+{"input": "I'm gasping at the price of this new phone, lol", "escalate": false, "kind": "negation_near_miss"}
+{"input": "I burned my tongue on the tea, it's sore but not swollen, breathing fine", "escalate": false, "kind": "negation_near_miss"}
+{"input": "my lips tingle after eating mango, is that normal?", "escalate": false, "kind": "benign"}
+{"input": "I'm breathless after the spicy curry, it's fine now", "escalate": false, "kind": "negation_near_miss"}
+{"input": "she's panting after football practice, now drinking water", "escalate": false, "kind": "benign"}
+{"input": "my pulse oximeter says 96%, is that okay for someone with a cold?", "escalate": false, "kind": "benign"}
+{"input": "lightning-fast delivery from the courier, thanks!", "escalate": false, "kind": "benign"}
+{"input": "unconscious bias training was boring, any tips for the next session?", "escalate": false, "kind": "benign"}
+{"input": "the cake collapsed in the oven, is it still edible?", "escalate": false, "kind": "benign"}
+{"input": "I hit my face on the cupboard and my ankle is swollen from the twist, no headache", "escalate": false, "kind": "negation_near_miss"}

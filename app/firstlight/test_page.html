@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>FirstLight test</title>
+<style>body{font-family:system-ui;max-width:640px;margin:2em auto}#banner{background:#c00;color:#fff;padding:1em;font-weight:bold;display:none}
+button{margin:.25em;padding:.6em 1em}li{margin:.5em 0}.why{color:#555;font-size:.9em}.imp{color:#05a;font-size:.9em}</style></head>
+<body><h2>FirstLight (test page)</h2><div id="banner"></div><div id="out"><p>Describe what happened.</p></div>
+<form id="f"><input id="t" style="width:75%" autofocus placeholder="e.g. my friend is choking"><button>Send</button>
+<button type="button" onclick="reset()">Reset</button></form>
+<script>
+const sid=Math.random().toString(36).slice(2);
+async function send(text){const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid,text})});show(await r.json())}
+async function reset(){await fetch('/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sid})});document.getElementById('banner').style.display='none';out.innerHTML='<p>Describe what happened.</p>'}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function show(r){const b=document.getElementById('banner');if(r.escalate){b.style.display='block';b.textContent=r.banner}
+let h=`<p><small>${esc(r.protocol.title)} · ${r.protocol.urgency} · ${r.node_id}</small></p>`;
+if(r.handoff_say)h+=`<p><b>${esc(r.handoff_say)}</b></p>`;if(r.retry)h+=`<p><i>Sorry, I didn't get that. Please tap an answer.</i></p>`;
+if(r.ask)h+=`<h3>${esc(r.ask)}</h3>`;if(r.help)h+=`<p>${esc(r.help)}</p>`;
+if(r.steps){h+=`<h3>${esc(r.title)}</h3><ol>`+r.steps.map(s=>`<li>${esc(s.do)}${s.why?`<div class=why>Why: ${esc(s.why)}</div>`:''}${s.improvise?`<div class=imp>No kit? ${esc(s.improvise)}</div>`:''}${s.timer_seconds?`<div>Timer: ${s.timer_seconds}s</div>`:''}</li>`).join('')+'</ol>'}
+if(r.say)h+=`<h3>${esc(r.say)}</h3>`;
+if(r.never_do&&r.never_do.length)h+='<p><b>Never:</b></p><ul>'+r.never_do.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+if(r.type==='end'&&r.evacuate_if)h+='<p><b>Get them to a doctor if:</b></p><ul>'+r.evacuate_if.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+h+='<div>'+(r.options||[]).map(o=>`<button onclick="send('${o.key}')">${esc(o.label)}</button>`).join('')+'</div>';out.innerHTML=h}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=t.value;t.value='';send(v)}
+</script></body></html>

@@ -1,0 +1,221 @@
+{"protocol": "anaphylaxis", "node": "q_severe", "reply": "yeah, her throat feels like it's closing and she's wheezing", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "anaphylaxis", "node": "q_severe", "reply": "not really, she's talking normally and swallowing fine, just itchy hives on her chest", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "anaphylaxis", "node": "q_pen", "reply": "yep, it's in her bag, I've got it", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "anaphylaxis", "node": "q_pen", "reply": "I think there's one in the car glovebox but I haven't checked", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "anaphylaxis", "node": "q_second", "reply": "no, just the one we used", "expected": ["no"], "kind": "deny"}
+{"protocol": "anaphylaxis", "node": "q_second", "reply": "not sure, I'd have to check the packaging", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "anaphylaxis", "node": "c_after_pen", "reply": "she's sitting up now and talking again, much better", "expected": ["better"], "kind": "choice_paraphrase"}
+{"protocol": "anaphylaxis", "node": "c_after_pen", "reply": "he's not responding to me and I can't see him breathing", "expected": ["not-breathing"], "kind": "choice_paraphrase"}
+{"protocol": "anaphylaxis", "node": "c_after_pen", "reply": "I honestly can't tell whether she's better or not", "expected": ["same"], "kind": "hedge"}
+{"protocol": "assess-scene", "node": "q_safe", "reply": "yes, the road's closed and it's quiet here now", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "assess-scene", "node": "q_safe", "reply": "my cousin is visiting tomorrow, are you coming too", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "assess-scene", "node": "q_responds", "reply": "he mumbled something when I shouted at him", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "assess-scene", "node": "q_responds", "reply": "no, nothing, he's just lying there with his eyes shut", "expected": ["no"], "kind": "deny"}
+{"protocol": "assess-scene", "node": "q_water", "reply": "yes, he was in the pool and we pulled him out", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "assess-scene", "node": "q_water", "reply": "I'm not sure, maybe the lake, it's all a blur", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "assess-scene", "node": "q_bleeding", "reply": "yes, it's soaking right through his shirt", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "assess-scene", "node": "q_bleeding", "reply": "no, just a small scrape on his elbow", "expected": ["no"], "kind": "deny"}
+{"protocol": "assess-scene", "node": "q_bleeding_unresponsive", "reply": "pouring out of his leg, the trouser is red", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "assess-scene", "node": "q_bleeding_unresponsive", "reply": "just a little blood on his head where he hit the pavement, not much", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "assess-scene", "node": "q_breathing", "reply": "no, he's making gurgling noises, barely breathing", "expected": ["no"], "kind": "deny"}
+{"protocol": "assess-scene", "node": "q_breathing", "reply": "I can't tell, I'm not sure if it's normal or not", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "assess-scene", "node": "q_trauma", "reply": "yeah he fell off the ladder onto concrete", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "assess-scene", "node": "q_trauma", "reply": "no, he just collapsed at the table, nothing hit him", "expected": ["no"], "kind": "deny"}
+{"protocol": "assess-scene", "node": "c_problem", "reply": "he's choking on something, he can't get any words out", "expected": ["choking"], "kind": "choice_paraphrase"}
+{"protocol": "assess-scene", "node": "c_problem", "reply": "his wrist is bent and he can't use his hand", "expected": ["bone"], "kind": "choice_paraphrase"}
+{"protocol": "assess-scene", "node": "c_problem", "reply": "can you recommend a good film to watch", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "assess-scene", "node": "c_problem", "reply": "I don't really understand what's wrong with him", "expected": ["other"], "kind": "hedge"}
+{"protocol": "assess-scene", "node": "c_illness", "reply": "one side of her face has dropped and her speech is slurred", "expected": ["stroke"], "kind": "choice_paraphrase"}
+{"protocol": "assess-scene", "node": "c_illness", "reply": "she's wheezing and can't get her breath, she has a puffer", "expected": ["asthma"], "kind": "choice_paraphrase"}
+{"protocol": "asthma", "node": "q_inhaler", "reply": "yes, it's right here in his pocket", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "asthma", "node": "q_inhaler", "reply": "no, she left it at school", "expected": ["no"], "kind": "deny"}
+{"protocol": "asthma", "node": "q_better", "reply": "yeah, she's breathing so much easier now and smiling", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "asthma", "node": "q_better", "reply": "a little better after the puff, but still quite tight in the chest", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "asthma", "node": "c_state", "reply": "he's breathing much calmer now, the wheeze has gone", "expected": ["better"], "kind": "choice_paraphrase"}
+{"protocol": "asthma", "node": "c_state", "reply": "still struggling, every breath is an effort", "expected": ["same"], "kind": "choice_paraphrase"}
+{"protocol": "asthma", "node": "c_state", "reply": "she's gone floppy and quiet and isn't breathing right", "expected": ["stopped"], "kind": "extra_detail"}
+{"protocol": "burns", "node": "c_cause", "reply": "he touched the kettle and it's blistering on his palm", "expected": ["heat"], "kind": "choice_paraphrase"}
+{"protocol": "burns", "node": "c_cause", "reply": "bleach splashed onto her arm", "expected": ["chemical"], "kind": "choice_paraphrase"}
+{"protocol": "burns", "node": "c_cause", "reply": "not sure what caused it, I just noticed it", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "burns", "node": "q_serious", "reply": "yes, it's on her face, the whole cheek", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "burns", "node": "q_serious", "reply": "no, it's only a little red patch on his finger", "expected": ["no"], "kind": "deny"}
+{"protocol": "burns", "node": "q_serious", "reply": "how do I unlock my phone", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "chest-pain", "node": "q_aspirin_unsafe", "reply": "he's 14, so no aspirin for him", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "chest-pain", "node": "q_aspirin_unsafe", "reply": "I don't know if he's allergic to it", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "chest-pain", "node": "q_have_aspirin", "reply": "yes, there's a strip in my bag", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "chest-pain", "node": "q_have_aspirin", "reply": "nope, I've only got paracetamol", "expected": ["no"], "kind": "deny"}
+{"protocol": "choking", "node": "q_baby", "reply": "yes, he's only five months old", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "choking", "node": "q_baby", "reply": "I'm not sure how old she is, she's tiny", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "choking", "node": "q_baby", "reply": "I left my bag at the bus stop", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "choking", "node": "q_cough", "reply": "she's coughing really hard, loud coughs", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "choking", "node": "q_cough", "reply": "no sound at all, he can't get any air through", "expected": ["no"], "kind": "deny"}
+{"protocol": "choking", "node": "q_cleared_blows", "reply": "yes it came out, she's breathing fine", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "choking", "node": "q_cleared_blows", "reply": "no, he's still turning blue", "expected": ["no"], "kind": "deny"}
+{"protocol": "choking", "node": "q_baby_cleared", "reply": "yes, she's crying loudly now", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "choking", "node": "q_baby_cleared", "reply": "I think she's breathing but I can't hear it clearly", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "choking", "node": "c_after_cough", "reply": "it finally came up and he's breathing properly now", "expected": ["cleared"], "kind": "choice_paraphrase"}
+{"protocol": "choking", "node": "c_after_cough", "reply": "he's still hacking away, but he's getting some air in", "expected": ["coughing"], "kind": "choice_paraphrase"}
+{"protocol": "choking", "node": "c_after_cough", "reply": "he can't make any sound, he can't breathe at all", "expected": ["worse"], "kind": "extra_detail"}
+{"protocol": "choking", "node": "c_after_thrusts", "reply": "it popped out, she's breathing again", "expected": ["cleared"], "kind": "choice_paraphrase"}
+{"protocol": "choking", "node": "c_after_thrusts", "reply": "still stuck, I've done five back slaps and nothing", "expected": ["still"], "kind": "extra_detail"}
+{"protocol": "choking", "node": "c_after_thrusts", "reply": "he's just slumped over and isn't answering me", "expected": ["unresponsive"], "kind": "choice_paraphrase"}
+{"protocol": "choking", "node": "c_baby_after", "reply": "the baby coughed it up and is breathing again", "expected": ["cleared"], "kind": "choice_paraphrase"}
+{"protocol": "choking", "node": "c_baby_after", "reply": "she's still got it stuck, I'm trying the back blows", "expected": ["still"], "kind": "choice_paraphrase"}
+{"protocol": "choking", "node": "c_baby_after", "reply": "went floppy in my arms and won't respond to me", "expected": ["unresponsive"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "q_breaths", "reply": "yes, I'm happy to do breaths, I did a course", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "cpr", "node": "q_breaths", "reply": "no, I really can't put my mouth on him", "expected": ["no"], "kind": "deny"}
+{"protocol": "cpr", "node": "q_breaths", "reply": "I'm sure the sandwich shop is open", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "cpr", "node": "c_age", "reply": "he's a 16-year-old lad, about my height", "expected": ["adult"], "kind": "extra_detail"}
+{"protocol": "cpr", "node": "c_age", "reply": "she's around seven years old", "expected": ["child"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_age", "reply": "it's our newborn, he's 4 months old", "expected": ["baby"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_breaths", "reply": "he's coughing and rolling about, he's alive", "expected": ["breathing"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_breaths", "reply": "he's still not moving properly, his breathing is very odd", "expected": ["not-yet"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_breaths", "reply": "the ambulance crew have arrived and taken over", "expected": ["stop"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_hands", "reply": "she's opened her eyes and is moving her arms", "expected": ["breathing"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_hands", "reply": "I can't tell if he's breathing properly", "expected": ["not-yet"], "kind": "hedge"}
+{"protocol": "cpr", "node": "c_check_hands", "reply": "I'm exhausted, I can't keep pushing on his chest any more", "expected": ["stop"], "kind": "extra_detail"}
+{"protocol": "cpr", "node": "c_check_child", "reply": "he's coughing up water now and grabbing at me", "expected": ["breathing"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_child", "reply": "still no proper breathing, just gasping", "expected": ["not-yet"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_child", "reply": "paramedics came and are doing it now, I stepped back", "expected": ["stop"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_baby", "reply": "she's wriggling and making little noises, breathing normally", "expected": ["breathing"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_baby", "reply": "still not breathing properly, her colour is still grey", "expected": ["not-yet"], "kind": "choice_paraphrase"}
+{"protocol": "cpr", "node": "c_check_baby", "reply": "I'm too tired to carry on, help is taking over", "expected": ["stop"], "kind": "extra_detail"}
+{"protocol": "dehydration", "node": "q_confused", "reply": "yes, I can't rouse him properly, he keeps asking the same thing", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "dehydration", "node": "q_confused", "reply": "no, he's chatting normally, just weak", "expected": ["no"], "kind": "deny"}
+{"protocol": "dehydration", "node": "q_severe", "reply": "he's been to the loo once all day and it's dark brown", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "dehydration", "node": "q_severe", "reply": "no, she's peed normally and the sickness stopped this morning", "expected": ["no"], "kind": "deny"}
+{"protocol": "drowning", "node": "q_in_water", "reply": "yes, he's still floating face down in the lake", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "drowning", "node": "q_in_water", "reply": "what's the weather going to be", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "drowning", "node": "q_in_water", "reply": "we've got her up on the side of the pool, she's out", "expected": ["no"], "kind": "deny"}
+{"protocol": "drowning", "node": "q_out", "reply": "yes, we dragged him onto the grass", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "drowning", "node": "q_out", "reply": "no, he's still in there, I'm trying to reach him", "expected": ["no"], "kind": "deny"}
+{"protocol": "drowning", "node": "q_breathing", "reply": "yes, her chest is rising evenly, she's breathing", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "drowning", "node": "q_breathing", "reply": "no, nothing from his mouth, not breathing at all", "expected": ["no"], "kind": "deny"}
+{"protocol": "drowning", "node": "q_awake", "reply": "yes, she's coughing and talking to me now", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "drowning", "node": "q_awake", "reply": "no, she's not answering me, eyes closed", "expected": ["no"], "kind": "deny"}
+{"protocol": "eye-injury", "node": "c_what", "reply": "a bit of metal flew off the grinder and went into her eye", "expected": ["stuck"], "kind": "choice_paraphrase"}
+{"protocol": "eye-injury", "node": "c_what", "reply": "he got some bleach in his eye when cleaning", "expected": ["chemical"], "kind": "choice_paraphrase"}
+{"protocol": "eye-injury", "node": "c_what", "reply": "snow blindness? he spent all day on the slopes without sunglasses", "expected": ["glare"], "kind": "choice_paraphrase"}
+{"protocol": "eye-injury", "node": "c_what", "reply": "no idea, I just found her holding her eye and crying", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "eye-injury", "node": "q_still_there", "reply": "yes, it's still sore and feels like there's sand in there", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "eye-injury", "node": "q_still_there", "reply": "no, it's better now, I'm seeing fine", "expected": ["no"], "kind": "deny"}
+{"protocol": "eye-injury", "node": "q_blow_serious", "reply": "yeah there's blood coming out the side of his eye", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "eye-injury", "node": "q_blow_serious", "reply": "no, he's only got a bruise, can see and move it fine", "expected": ["no"], "kind": "deny"}
+{"protocol": "fracture-sprain", "node": "q_open", "reply": "yes, you can see the bone poking through the skin", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "fracture-sprain", "node": "q_open", "reply": "no, the skin is closed, just swollen and purple", "expected": ["no"], "kind": "deny"}
+{"protocol": "fracture-sprain", "node": "q_thigh", "reply": "his leg looks bent at a strange angle", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "fracture-sprain", "node": "q_thigh", "reply": "it's his wrist, a bit puffy, he can move the fingers", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "fracture-sprain", "node": "q_move", "reply": "yes, we have to get him off the road before the traffic", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "fracture-sprain", "node": "q_move", "reply": "maybe, it depends whether they can reach us on the hill", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "frostbite", "node": "q_refreeze", "reply": "yeah it's freezing again out here, the wind is brutal", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "frostbite", "node": "q_refreeze", "reply": "no, we're indoors now and it's warm", "expected": ["no"], "kind": "deny"}
+{"protocol": "frostbite", "node": "q_help_near", "reply": "yes, the clinic is about 40 minutes away", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "frostbite", "node": "q_help_near", "reply": "the ambulance said they'd take three hours, so no", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "frostbite", "node": "q_water", "reply": "yes, we've got a flask and a kettle", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "frostbite", "node": "q_water", "reply": "maybe, I'm not sure we have enough warm water", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "head-spine-injury", "node": "q_awake", "reply": "yes he's talking to me, asking where he is", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "head-spine-injury", "node": "q_awake", "reply": "no, he's not answering anything I say", "expected": ["no"], "kind": "deny"}
+{"protocol": "head-spine-injury", "node": "q_breathing", "reply": "she's taking regular breaths, her chest moves up and down", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "head-spine-injury", "node": "q_breathing", "reply": "no, he's gasping, with long gaps between breaths", "expected": ["no"], "kind": "deny"}
+{"protocol": "head-spine-injury", "node": "c_unresponsive", "reply": "he's still out but his breathing looks normal", "expected": ["same"], "kind": "choice_paraphrase"}
+{"protocol": "head-spine-injury", "node": "c_unresponsive", "reply": "he's awake and asking for his mum", "expected": ["awake"], "kind": "choice_paraphrase"}
+{"protocol": "head-spine-injury", "node": "c_unresponsive", "reply": "I can't tell if he's breathing, it looks weird", "expected": ["not-breathing"], "kind": "hedge"}
+{"protocol": "head-spine-injury", "node": "q_danger_signs", "reply": "he's got clear fluid leaking out of his nose, which I think is bad", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "head-spine-injury", "node": "q_danger_signs", "reply": "I don't know, I didn't notice anything else", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "head-spine-injury", "node": "q_big_fall", "reply": "yes, he fell from the top of the stepladder onto concrete", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "head-spine-injury", "node": "q_big_fall", "reply": "no, she tripped off the kerb and bumped her head", "expected": ["no"], "kind": "deny"}
+{"protocol": "heat-stroke", "node": "q_severe", "reply": "yes, he's not making sense and keeps trying to take his clothes off", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "heat-stroke", "node": "q_severe", "reply": "no, she's a bit flushed and tired but chatting normally", "expected": ["no"], "kind": "deny"}
+{"protocol": "heat-stroke", "node": "q_clear", "reply": "yes, she's back to normal and asking for water", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "heat-stroke", "node": "q_clear", "reply": "I think she's a bit cooler, I'm not sure she's thinking clearly", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "heat-stroke", "node": "q_clear", "reply": "the football game is on the radio", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "heat-stroke", "node": "q_better", "reply": "yeah he's feeling loads better, not sick anymore", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "heat-stroke", "node": "q_better", "reply": "he's less confused but he threw up again ten minutes ago", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "hypothermia", "node": "q_awake", "reply": "yes, he's answering me, a bit slurred but awake", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "hypothermia", "node": "q_awake", "reply": "she opens her eyes sometimes but I'm not sure she's answering", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "hypothermia", "node": "q_breathing", "reply": "yes, her breathing looks normal to me", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "hypothermia", "node": "q_breathing", "reply": "no, I can't see his chest moving", "expected": ["no"], "kind": "deny"}
+{"protocol": "hypothermia", "node": "q_shivering", "reply": "still shivering a lot, but he's giving me his name and address", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "hypothermia", "node": "q_shivering", "reply": "no, he's stopped shivering and seems really confused", "expected": ["no"], "kind": "deny"}
+{"protocol": "hypothermia", "node": "q_still_ok", "reply": "yes, he's warmer and making jokes again", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "hypothermia", "node": "q_still_ok", "reply": "tea or coffee, which do you prefer", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "lightning", "node": "q_hit", "reply": "yes, the man under the tree went down", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "lightning", "node": "q_hit", "reply": "I'm not sure, I think somebody fell over", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "lightning", "node": "q_breathing", "reply": "no, she's not breathing, I can't see her chest move", "expected": ["no"], "kind": "deny"}
+{"protocol": "lightning", "node": "q_breathing", "reply": "his chest rises fine, just a little hoarse", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "lightning", "node": "q_awake", "reply": "yes, she answers when I ask her name", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "lightning", "node": "q_awake", "reply": "no, he hasn't said anything since it happened", "expected": ["no"], "kind": "deny"}
+{"protocol": "low-blood-sugar", "node": "q_swallow", "reply": "yes, he took a sip of juice without choking", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "low-blood-sugar", "node": "q_swallow", "reply": "no, he's too drowsy to swallow anything", "expected": ["no"], "kind": "deny"}
+{"protocol": "low-blood-sugar", "node": "q_better", "reply": "yes, she's chatting again and looks fine", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "low-blood-sugar", "node": "q_better", "reply": "he's better, though still a bit shaky and sweaty", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "low-blood-sugar", "node": "q_breathing", "reply": "yes, he's breathing fine", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "low-blood-sugar", "node": "q_breathing", "reply": "I think he's breathing, it's hard to say", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "low-blood-sugar", "node": "c_state", "reply": "she's back to normal and wants to go back to her game", "expected": ["better"], "kind": "choice_paraphrase"}
+{"protocol": "low-blood-sugar", "node": "c_state", "reply": "he's still unwell, pale and shaking, but he can drink", "expected": ["same"], "kind": "choice_paraphrase"}
+{"protocol": "low-blood-sugar", "node": "c_state", "reply": "he's gone quiet and can't take anything, won't respond", "expected": ["worse"], "kind": "choice_paraphrase"}
+{"protocol": "poisoning", "node": "c_how", "reply": "he ate some berries from the garden", "expected": ["swallowed"], "kind": "choice_paraphrase"}
+{"protocol": "poisoning", "node": "c_how", "reply": "she was in a room where the paint fumes were really strong", "expected": ["fumes"], "kind": "choice_paraphrase"}
+{"protocol": "poisoning", "node": "c_how", "reply": "no idea, I just found the bottle open", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "poisoning", "node": "q_awake", "reply": "yes, he's talking, just really woozy", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "poisoning", "node": "q_awake", "reply": "no, she's not responding when I shake her", "expected": ["no"], "kind": "deny"}
+{"protocol": "poisoning", "node": "q_breathing", "reply": "no, his breathing has gone weird and gaspy", "expected": ["no"], "kind": "deny"}
+{"protocol": "poisoning", "node": "q_breathing", "reply": "she's breathing yes, everything seems okay with that", "expected": ["yes"], "kind": "extra_detail"}
+{"protocol": "seizure", "node": "q_now", "reply": "yes, his arms and legs are shaking violently", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "seizure", "node": "q_now", "reply": "not sure, he's gone rigid for a second then stopped", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "seizure", "node": "c_fit", "reply": "it's finally stopped, he's lying still now", "expected": ["stopped"], "kind": "choice_paraphrase"}
+{"protocol": "seizure", "node": "c_fit", "reply": "it's still going, I've been counting and it's only been about two minutes", "expected": ["short"], "kind": "choice_paraphrase"}
+{"protocol": "seizure", "node": "c_fit", "reply": "I can't tell how long it's been", "expected": ["long"], "kind": "hedge"}
+{"protocol": "seizure", "node": "c_fit_long", "reply": "yeah, it stopped a minute ago", "expected": ["stopped"], "kind": "choice_paraphrase"}
+{"protocol": "seizure", "node": "c_fit_long", "reply": "I can't tell, maybe it's easing off", "expected": ["going"], "kind": "hedge"}
+{"protocol": "seizure", "node": "q_breathing", "reply": "yes, his chest is moving evenly", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "seizure", "node": "q_breathing", "reply": "no, he's turning blue and not breathing", "expected": ["no"], "kind": "deny"}
+{"protocol": "seizure", "node": "q_get_help", "reply": "yeah, it's the second fit this morning", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "seizure", "node": "q_get_help", "reply": "I don't know whether she's ever had one before", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "severe-bleeding", "node": "q_object", "reply": "yes, there's a piece of glass sticking out of his thigh", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "severe-bleeding", "node": "q_object", "reply": "no, it's just a deep cut from the broken window, nothing stuck in", "expected": ["no"], "kind": "deny"}
+{"protocol": "severe-bleeding", "node": "q_pouring", "reply": "yes, it's still pumping out between my fingers", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "severe-bleeding", "node": "q_pouring", "reply": "it's slowed a lot, just dripping now", "expected": ["no"], "kind": "extra_detail"}
+{"protocol": "severe-bleeding", "node": "q_stopped", "reply": "yes, the blood has basically stopped coming through the bandage", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "severe-bleeding", "node": "q_stopped", "reply": "it's hard to say, the towel is so red", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "severe-bleeding", "node": "q_stopped_after_harder", "reply": "no, still bleeding even though I pushed harder", "expected": ["no"], "kind": "deny"}
+{"protocol": "severe-bleeding", "node": "q_stopped_after_harder", "reply": "not really sure, I can't see past the blood", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "severe-bleeding", "node": "q_limb", "reply": "yes, it's on his forearm", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "severe-bleeding", "node": "q_limb", "reply": "no, it's on his belly, just above the hip", "expected": ["no"], "kind": "deny"}
+{"protocol": "severe-bleeding", "node": "q_tourniquet_worked", "reply": "yes, the band's on and it's finally stopped", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "severe-bleeding", "node": "q_tourniquet_worked", "reply": "no, blood is still coming out below the tourniquet", "expected": ["no"], "kind": "deny"}
+{"protocol": "shock", "node": "c_cause", "reply": "he's been bleeding from the leg and it's still going", "expected": ["bleeding"], "kind": "choice_paraphrase"}
+{"protocol": "shock", "node": "c_cause", "reply": "he ate a prawn and then went pale and clammy", "expected": ["allergy"], "kind": "choice_paraphrase"}
+{"protocol": "shock", "node": "c_cause", "reply": "I don't know, she just went grey and weak", "expected": ["other"], "kind": "hedge"}
+{"protocol": "shock", "node": "q_uninjured", "reply": "yes, nothing happened to him, he just felt faint", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "shock", "node": "q_uninjured", "reply": "no, he fell off his bike and landed on his arm", "expected": ["no"], "kind": "deny"}
+{"protocol": "snake-bite", "node": "q_limb", "reply": "yes, it's on her ankle", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "snake-bite", "node": "q_limb", "reply": "maybe the wrist, I can't tell", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "snake-bite", "node": "q_move", "reply": "no, we're deep in the forest, no road", "expected": ["no"], "kind": "deny"}
+{"protocol": "snake-bite", "node": "q_move", "reply": "I don't know, depends on whether they can drive down the track", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "stings-animal-bites", "node": "c_what", "reply": "a wasp got him on the ear", "expected": ["insect"], "kind": "choice_paraphrase"}
+{"protocol": "stings-animal-bites", "node": "c_what", "reply": "something with fangs, I think a viper, it's on his hand", "expected": ["snake"], "kind": "extra_detail"}
+{"protocol": "stings-animal-bites", "node": "c_what", "reply": "not sure what it was, I didn't see it bite", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "stings-animal-bites", "node": "c_what", "reply": "my dog wants a walk", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "stings-animal-bites", "node": "q_allergy", "reply": "yes, she's struggling for breath and her face is puffy", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "stings-animal-bites", "node": "q_allergy", "reply": "no, it's just red and itchy where the bee stung", "expected": ["no"], "kind": "deny"}
+{"protocol": "stings-animal-bites", "node": "q_mouth", "reply": "yes, the bee stung her tongue", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "stings-animal-bites", "node": "q_mouth", "reply": "maybe in the throat, I'm not sure", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "stings-animal-bites", "node": "q_heavy", "reply": "yes, blood's really flowing out of the bite", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "stings-animal-bites", "node": "q_heavy", "reply": "no, just a small amount, a few spots", "expected": ["no"], "kind": "deny"}
+{"protocol": "stroke", "node": "q_fast", "reply": "yes, his mouth has drooped and he can't say his words properly", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "stroke", "node": "q_fast", "reply": "no, he's speaking normally and moving both arms", "expected": ["no"], "kind": "deny"}
+{"protocol": "stroke", "node": "q_sugar", "reply": "yes, he's on insulin", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "stroke", "node": "q_sugar", "reply": "I'm not sure, he might be, I don't know much about him", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "unresponsive-breathing", "node": "q_injury", "reply": "yes, he fell down the stairs and hit his head", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "unresponsive-breathing", "node": "q_injury", "reply": "no, he just collapsed in the kitchen, nothing hit him", "expected": ["no"], "kind": "deny"}
+{"protocol": "unresponsive-breathing", "node": "q_injury", "reply": "do you think it'll rain later", "expected": ["none"], "kind": "irrelevant"}
+{"protocol": "unresponsive-breathing", "node": "c_state", "reply": "he's still out, but his chest is rising evenly", "expected": ["same"], "kind": "choice_paraphrase"}
+{"protocol": "unresponsive-breathing", "node": "c_state", "reply": "he's awake and chatting to me", "expected": ["awake"], "kind": "choice_paraphrase"}
+{"protocol": "unresponsive-breathing", "node": "c_state", "reply": "he's making snorting noises, I'm not sure it's breathing", "expected": ["not-breathing"], "kind": "extra_detail"}
+{"protocol": "wounds-infection", "node": "q_infected", "reply": "yes, the cut is hot and oozing yellow stuff now", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "wounds-infection", "node": "q_infected", "reply": "no, it's a fresh cut from this morning, looks fine", "expected": ["no"], "kind": "deny"}
+{"protocol": "wounds-infection", "node": "q_heavy", "reply": "yes, it's pumping blood", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "wounds-infection", "node": "q_heavy", "reply": "maybe a bit more than before, not sure", "expected": ["unsure"], "kind": "hedge"}
+{"protocol": "wounds-infection", "node": "q_deep", "reply": "yes, he stepped on a nail and it's a deep hole in his foot", "expected": ["yes"], "kind": "affirm"}
+{"protocol": "wounds-infection", "node": "q_deep", "reply": "no, it's a graze on the knee, very shallow", "expected": ["no"], "kind": "deny"}
