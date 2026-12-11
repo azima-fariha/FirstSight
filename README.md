@@ -1,4 +1,4 @@
-# FirstLight
+# FirstSight
 
 **First-aid guidance that works with no signal.** A small language model running on a laptop, with no network, turns a panicked message into the right first-aid protocol, then walks you through it one step at a time. Every question and every step you see was written and checked by people. Code, not the model, decides when a situation is life-threatening.
 
@@ -296,7 +296,8 @@ app/run               one-word launcher: ./run local | ./run remote
 
 ## Team
 
-_TODO: team names and roles._ Corpus: Azima. Core app: jon.
+<jonathan <cannon: <software <engineer
+<azima <islam <fariha: <data <scientist
 
 ## Diagrams
 
