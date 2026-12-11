@@ -126,7 +126,7 @@ def ev_self_copy(c):
 
 
 SUITES = {"classify": ev_classify, "map_answer": ev_map_answer, "red_flag": ev_red_flag, "e2e": ev_e2e,
-          "who": ev_who, "classify_hard": ev_classify, "classify_hard_c": ev_classify, "self_copy": ev_self_copy}
+          "who": ev_who, "classify_hard": ev_classify, "classify_hard_c": ev_classify, "classify_new200": ev_classify, "self_copy": ev_self_copy}
 
 
 def load_cases(suite):
