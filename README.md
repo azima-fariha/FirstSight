@@ -296,8 +296,10 @@ app/run               one-word launcher: ./run local | ./run remote
 
 ## Team
 
-<jonathan <cannon: <software <engineer
-<azima <islam <fariha: <data <scientist
+Jonathan Cannon: Software Engineer
+Azima Islam Fariha: Data Scientist
+Ahmet Sevinc: Software Engineer
+Yiting Huang: Product Designer (UXUI)
 
 ## Diagrams
 
