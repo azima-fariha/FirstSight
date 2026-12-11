@@ -113,6 +113,27 @@ Pictures of the flow, the corpus schema, the protocol map and a full decision tr
 
 ### The state graph
 
+One graph run per user message. Blue nodes may call the local model; everything else is plain code.
+
+```mermaid
+flowchart TD
+    START([START: user message]) --> RF[red_flag_check<br/>deterministic rules, sets 112 banner]
+    RF -->|"answering 'Which is closest?'"| PICK[pick]
+    RF -->|first-turn red flag names a protocol| SW[switch]
+    RF -->|no protocol yet| CL[classify<br/>text → protocol id, unsure or none]
+    RF -->|inside a protocol| MA[map_answer<br/>typed reply → listed answer key]
+    PICK --> RES[resolve<br/>follow handoffs between protocols]
+    SW --> RES
+    CL --> RES
+    MA --> RES
+    RES --> REN[render<br/>corpus text only → JSON]
+    REN --> END([END: question, steps, 'Which is closest?', or off-topic reply])
+    classDef model fill:#0A84FF,color:#fff,stroke:#0A84FF;
+    class CL,MA,PICK model;
+```
+
+The same graph as text:
+
 ```
 START
   └─> red_flag_check            code: deterministic rules on every message
