@@ -31,7 +31,7 @@ nodes:
 
   q_aspirin_unsafe:
     type: question
-    ask: "Are they allergic to aspirin, under 16, bleeding, or told by a doctor not to take it?"
+    ask: "Are they allergic to aspirin, under 16, bleeding or have a bleeding disorder, or told by a doctor not to take it?"
     help: "Also answer YES if they have just taken their usual aspirin, or have signs of a stroke."
     answers: { "yes": p_watch, "no": q_have_aspirin, "unsure": p_watch }
 
@@ -81,5 +81,5 @@ review:
   reviewer: null
   date: null
   check:
-    - "Giving aspirin from an app with no clinician. The exclusions asked here (under 16, bleeding, stroke signs) go beyond the two IFRC lists."
+    - "Giving aspirin from an app with no clinician. The exclusions asked here (under 16, stroke signs, doctor's advice) go beyond what IFRC lists: allergy, bleeding disorder, dose already taken."
     - "Moving a person with suspected heart attack when no help can reach them."
