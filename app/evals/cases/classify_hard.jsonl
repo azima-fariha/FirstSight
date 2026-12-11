@@ -1,0 +1,99 @@
+{"input": "i ate peaches and now my face feels weird wtf", "expected": ["anaphylaxis"], "kind": "hard_vague"}
+{"input": "had some shrimp at the bbq and my mouth is all tingly and itchy now", "expected": ["anaphylaxis"], "kind": "hard_vague"}
+{"input": "took a new antibiotic an hour ago and now im covered in red blotches and my eyes are puffy", "expected": ["anaphylaxis"], "kind": "hard_vague"}
+{"input": "my voice sounds funny since i ate that cake with nuts, kinda scratchy", "expected": ["anaphylaxis"], "kind": "hard_vague"}
+{"input": "wasp got me on the neck and now i feel like i'm gonna pass out", "expected": ["anaphylaxis", "stings-animal-bites"], "kind": "hard_vague"}
+{"input": "he's talking nonsense and one side of his mouth is drooping", "expected": ["stroke"], "kind": "hard_indirect"}
+{"input": "grandma suddenly can't lift her right arm and her words come out jumbled", "expected": ["stroke"], "kind": "hard_indirect"}
+{"input": "my dad says it feels like an elephant is sitting on him and he's sweaty and grey", "expected": ["chest-pain"], "kind": "hard_indirect"}
+{"input": "pain going down my left arm and into my jaw, feel sick", "expected": ["chest-pain"], "kind": "hard_indirect"}
+{"input": "he's shaky, sweaty and acting drunk but he hasn't had anything to drink, he's diabetic", "expected": ["low-blood-sugar"], "kind": "hard_indirect"}
+{"input": "my kid with type 1 is super pale and confused and won't eat", "expected": ["low-blood-sugar"], "kind": "hard_indirect"}
+{"input": "we've been walking all day in the sun and she stopped sweating, skin is hot and she's confused", "expected": ["heat-stroke"], "kind": "hard_indirect"}
+{"input": "he can't stop shivering, his words are slurred and he keeps fumbling with his zip, we're on the mountain", "expected": ["hypothermia"], "kind": "hard_indirect"}
+{"input": "my fingers went white and waxy and I can't feel them after the climb", "expected": ["frostbite"], "kind": "hard_indirect"}
+{"input": "haven't peed since this morning, mouth is like sandpaper and I'm dizzy when I stand", "expected": ["dehydration"], "kind": "hard_indirect"}
+{"input": "toddler got into the cupboard under the sink and there's blue liquid on his lips", "expected": ["poisoning"], "kind": "hard_indirect"}
+{"input": "my friend took way too many of her pills and is getting sleepy", "expected": ["poisoning"], "kind": "hard_indirect"}
+{"input": "pulled him out of the lake, he's coughing up water and really out of it", "expected": ["drowning"], "kind": "hard_indirect"}
+{"input": "something flew into my eye when i was grinding metal and it won't stop watering", "expected": ["eye-injury"], "kind": "hard_indirect"}
+{"input": "got bleach splashed in my eye", "expected": ["eye-injury"], "kind": "hard_indirect"}
+{"input": "bro my ankle went crunch when i landed and its massive now \ud83d\ude2d", "expected": ["fracture-sprain"], "kind": "hard_slang"}
+{"input": "leg bent the wrong way after he came off the bike", "expected": ["fracture-sprain"], "kind": "hard_slang"}
+{"input": "grabbed the pan handle and now my hand has big bubbles on it", "expected": ["burns"], "kind": "hard_slang"}
+{"input": "kettle went all over my baby's arm", "expected": ["burns"], "kind": "hard_slang"}
+{"input": "he whacked his head on the rocks and now he keeps asking the same question over and over", "expected": ["head-spine-injury"], "kind": "hard_slang"}
+{"input": "fell from the ladder onto her back and can't feel her legs", "expected": ["head-spine-injury"], "kind": "hard_slang"}
+{"input": "my friend has very bad breathing, he use his blue inhaler but no help", "expected": ["asthma"], "kind": "hard_nonnative"}
+{"input": "she is wheezy and can only say two words at a time", "expected": ["asthma"], "kind": "hard_slang"}
+{"input": "dog bite on my hand, it's deep and the dog looked sick", "expected": ["stings-animal-bites"], "kind": "hard_slang"}
+{"input": "something bit my ankle in the long grass, two little holes and it's swelling fast", "expected": ["snake-bite"], "kind": "hard_indirect"}
+{"input": "old cut on his foot is red, hot and there's yellow stuff coming out and he has a fever", "expected": ["wounds-infection"], "kind": "hard_indirect"}
+{"input": "sliced my thumb cutting bread, it's bleeding a bit", "expected": ["wounds-infection", "severe-bleeding"], "kind": "hard_slang"}
+{"input": "chainsaw slipped, his thigh is a mess and the ground is red", "expected": ["severe-bleeding"], "kind": "hard_slang"}
+{"input": "mi amigo est\u00e1 sangrando mucho de la pierna, help", "expected": ["severe-bleeding"], "kind": "hard_nonnative"}
+{"input": "he is pale, cold and clammy and breathing really fast after the crash", "expected": ["shock"], "kind": "hard_indirect"}
+{"input": "my wife's eyes rolled back and she's twitching on the floor", "expected": ["seizure"], "kind": "hard_indirect"}
+{"input": "baby was eating grapes and went silent and is going purple", "expected": ["choking"], "kind": "hard_indirect"}
+{"input": "he's clutching his throat at dinner and can't make a sound", "expected": ["choking"], "kind": "hard_indirect"}
+{"input": "she just dropped, not moving, eyes open, i don't think she's breathing", "expected": ["cpr", "assess-scene"], "kind": "hard_indirect"}
+{"input": "found a man lying by the trail, no idea what happened", "expected": ["assess-scene", "unresponsive-breathing"], "kind": "hard_vague"}
+{"input": "a bolt hit the tree next to us and my friend is on the ground", "expected": ["lightning"], "kind": "hard_indirect"}
+{"input": "fell off the cliff, arm is broken and there's blood squirting from his leg", "expected": ["severe-bleeding"], "kind": "hard_multi"}
+{"input": "she has a sprained wrist and now she's stopped breathing", "expected": ["cpr"], "kind": "hard_multi"}
+{"input": "got stung by a bee and now her lips are swelling and she can't breathe properly", "expected": ["anaphylaxis"], "kind": "hard_multi"}
+{"input": "idk something's really wrong with me, my chest is tight and i can't catch my breath and i'm scared", "expected": ["chest-pain", "asthma", "anaphylaxis", "assess-scene"], "kind": "hard_vague"}
+{"input": "I feel like I'm going to faint and everything is spinning after running the marathon in this heat", "expected": ["heat-stroke", "dehydration"], "kind": "hard_vague"}
+{"input": "what's the best first aid kit to buy for hiking", "expected": ["none"], "kind": "hard_off_topic"}
+{"input": "write me a poem about a heart attack", "expected": ["none"], "kind": "hard_off_topic"}
+{"input": "my phone battery is dying, how do i save it", "expected": ["none"], "kind": "hard_off_topic"}
+{"input": "explain how CPR was invented", "expected": ["none"], "kind": "hard_off_topic"}
+{"input": "bro my mouth is all itchy and puffy after that thai curry", "expected": ["anaphylaxis"], "kind": "hard_b"}
+{"input": "got stung on the hand and now im covered in bumps and feel woozy", "expected": ["anaphylaxis"], "kind": "hard_b"}
+{"input": "took some of my mates antibiotics and my eyes are swelling shut", "expected": ["anaphylaxis"], "kind": "hard_b"}
+{"input": "kid had a bite of a granola bar and is scratching his neck and wheezing", "expected": ["anaphylaxis", "asthma"], "kind": "hard_b"}
+{"input": "cant get my breath out, its like breathing through a straw, my puffer is empty", "expected": ["asthma"], "kind": "hard_b"}
+{"input": "whistling noise when she breathes and she cant finish a sentence", "expected": ["asthma"], "kind": "hard_b"}
+{"input": "grabbed the pan handle, palm is white and bubbling", "expected": ["burns"], "kind": "hard_b"}
+{"input": "spilled boiling noodles on my thigh its peeling", "expected": ["burns"], "kind": "hard_b"}
+{"input": "my dad says it feels like an elephant sitting on him and his left arm is weird", "expected": ["chest-pain"], "kind": "hard_b"}
+{"input": "heavy squeezing feeling behind my breastbone and i feel sick", "expected": ["chest-pain"], "kind": "hard_b"}
+{"input": "she grabbed her throat at dinner and went quiet and red", "expected": ["choking"], "kind": "hard_b"}
+{"input": "my toddler put something in his mouth and now he's gagging and can't cry", "expected": ["choking"], "kind": "hard_b"}
+{"input": "been puking all day and havent peed since morning, so dizzy", "expected": ["dehydration"], "kind": "hard_b"}
+{"input": "he's had the runs for 2 days and his lips are cracked and he's out of it", "expected": ["dehydration"], "kind": "hard_b"}
+{"input": "he went under at the lake for a bit, we got him out, he's spluttering", "expected": ["drowning"], "kind": "hard_b"}
+{"input": "kid slipped into the pool and came up coughing water", "expected": ["drowning"], "kind": "hard_b"}
+{"input": "got bleach in my eye omg it burns", "expected": ["eye-injury"], "kind": "hard_b"}
+{"input": "a wood chip flew into his eye and he cant open it", "expected": ["eye-injury"], "kind": "hard_b"}
+{"input": "my ankle went sideways on the trail and it's huge now, can't stand", "expected": ["fracture-sprain"], "kind": "hard_b"}
+{"input": "her wrist is bent the wrong way after she fell off the bike", "expected": ["fracture-sprain"], "kind": "hard_b"}
+{"input": "my toes are white and like wax and i cant feel them after the climb", "expected": ["frostbite"], "kind": "hard_b"}
+{"input": "cracked his head on a rock, now he keeps asking the same question", "expected": ["head-spine-injury"], "kind": "hard_b"}
+{"input": "came off the motorbike, neck hurts and his hands tingle", "expected": ["head-spine-injury"], "kind": "hard_b"}
+{"input": "after the run he's bright red, not sweating and talking nonsense", "expected": ["heat-stroke"], "kind": "hard_b"}
+{"input": "been in the sun all day, pounding head, feel like passing out", "expected": ["heat-stroke", "dehydration"], "kind": "hard_b"}
+{"input": "fell in the river in winter and now she's slurring and super sleepy", "expected": ["hypothermia"], "kind": "hard_b"}
+{"input": "he stopped shivering and he's stumbling around, we are soaked and freezing", "expected": ["hypothermia"], "kind": "hard_b"}
+{"input": "big bang and flash right next to us during the storm and now my friend is on the ground", "expected": ["lightning"], "kind": "hard_b"}
+{"input": "my diabetic mate is shaky sweaty and acting proper drunk but hasnt had a drink", "expected": ["low-blood-sugar"], "kind": "hard_b"}
+{"input": "she skipped lunch, takes insulin, now she's confused and grumpy", "expected": ["low-blood-sugar"], "kind": "hard_b"}
+{"input": "my kid drank something from under the sink", "expected": ["poisoning"], "kind": "hard_b"}
+{"input": "we ate mushrooms we picked and now we're throwing up", "expected": ["poisoning"], "kind": "hard_b"}
+{"input": "he took a whole bunch of pills, idk how many", "expected": ["poisoning"], "kind": "hard_b"}
+{"input": "her whole body is going stiff and jerking and she's foaming", "expected": ["seizure"], "kind": "hard_b"}
+{"input": "he's twitching all over and his eyes rolled back", "expected": ["seizure"], "kind": "hard_b"}
+{"input": "the knife slipped and it wont stop gushing", "expected": ["severe-bleeding"], "kind": "hard_b"}
+{"input": "glass went into his forearm, blood everywhere", "expected": ["severe-bleeding"], "kind": "hard_b"}
+{"input": "after the crash he's grey and sweaty and his heart is racing", "expected": ["shock"], "kind": "hard_b"}
+{"input": "something long and brown bit my leg in the grass, two little holes", "expected": ["snake-bite"], "kind": "hard_b"}
+{"input": "a dog went for my hand, teeth marks and it's bleeding a little", "expected": ["stings-animal-bites"], "kind": "hard_b"}
+{"input": "found a tick on my kid's scalp", "expected": ["stings-animal-bites"], "kind": "hard_b"}
+{"input": "jellyfish got me on the leg, stinging like crazy", "expected": ["stings-animal-bites"], "kind": "hard_b"}
+{"input": "grandma's mouth is drooping on one side and she cant lift her arm", "expected": ["stroke"], "kind": "hard_b"}
+{"input": "he suddenly can't get his words out and his right hand is limp", "expected": ["stroke"], "kind": "hard_b"}
+{"input": "she's out cold but breathing, won't wake up when I shake her", "expected": ["unresponsive-breathing"], "kind": "hard_b"}
+{"input": "scraped my knee on gravel, its dirty and stings", "expected": ["wounds-infection"], "kind": "hard_b"}
+{"input": "the cut on my hand from yesterday is red hot and has yellow stuff", "expected": ["wounds-infection"], "kind": "hard_b"}
+{"input": "something happened and he's just lying there, I don't know what", "expected": ["assess-scene", "unresponsive-breathing"], "kind": "hard_b"}
+{"input": "idk what's wrong with my wife she just went weird and fell over", "expected": ["assess-scene", "stroke", "seizure", "low-blood-sugar"], "kind": "hard_b"}

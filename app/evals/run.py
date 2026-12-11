@@ -52,6 +52,13 @@ def ev_e2e(c):
     sid = "eval-" + uuid.uuid4().hex
     r = graph.ask(sid, c["input"])
     banner_seen = r["escalate"]
+    picked = None
+    if r["type"] == "pick_protocol":  # model unsure: user taps the closest offered protocol
+        offered = [o["key"] for o in r["options"]]
+        ok = [p for p in as_list(c.get("protocol_ok") or c["protocol"]) if p in offered]
+        picked = bool(ok)
+        r = graph.ask(sid, ok[0] if ok else "assess-scene")
+        banner_seen = banner_seen or r["escalate"]
     first_protocol = r["protocol"]["id"]
     # Acceptable alternative protocol (red-flag fast path, or another valid label): the labeled
     # path no longer applies, so only protocol choice and banner are checked.
@@ -84,6 +91,8 @@ def ev_e2e(c):
         "Did it end on the labeled node?": c["ends_at"] in nodes,
         "Did every typed reply map without a re-ask?": retries == 0,
     }
+    if picked is not None:
+        q["When unsure, was the labeled protocol among the offered choices?"] = picked
     if "escalate" in c:
         q["Was the 112 banner shown exactly when labeled?"] = banner_seen == c["escalate"]
     return q, {"path": st["path"], "first_protocol": first_protocol}
@@ -117,7 +126,7 @@ def ev_self_copy(c):
 
 
 SUITES = {"classify": ev_classify, "map_answer": ev_map_answer, "red_flag": ev_red_flag, "e2e": ev_e2e,
-          "who": ev_who, "self_copy": ev_self_copy}
+          "who": ev_who, "classify_hard": ev_classify, "classify_hard_c": ev_classify, "self_copy": ev_self_copy}
 
 
 def load_cases(suite):

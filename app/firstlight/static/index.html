@@ -86,7 +86,7 @@
 </div>
 </template>
 
-<!-- PICK SCENARIO -->
+<!-- PICK SCENARIO: free text first, tap cards below (max half the screen) -->
 <template x-if="screen === 'pick'">
 <div class="screen" style="gap:14px">
   <h1>What happened?</h1>
@@ -95,21 +95,24 @@
     <button class="mid" style="flex:1" :class="who === 'other' ? 'w' : 'd'" @click="setWho('other')">Someone else</button>
   </div>
   <div class="note" x-show="notice" x-text="notice"></div>
-  <div class="lead" style="font-size:16px">Tap the closest match, or describe it.</div>
-  <div class="grid2">
+  <form class="hero-input" @submit.prevent="sendText()">
+    <textarea x-model="text" rows="3" placeholder="Describe what's happening, in your own words…" aria-label="Describe what happened" :disabled="loading"
+      x-init="$nextTick(() => $el.focus())"
+      x-effect="text; $nextTick(() => { $el.style.height = 'auto'; $el.style.height = Math.min(Math.max($el.scrollHeight, 132), 260) + 'px' })"
+      @keydown.enter="if (!$event.shiftKey && !$event.isComposing) { $event.preventDefault(); sendText() }"></textarea>
+    <button :disabled="loading || !text.trim()">Get help</button>
+  </form>
+  <div class="loading" x-show="loading"><span class="bars"><i></i><i></i><i></i><i></i></span>Thinking on-device…</div>
+  <div class="err" x-show="error" x-text="error"></div>
+  <div class="lead" style="font-size:15px">Or tap the closest match</div>
+  <div class="grid2 pick-grid">
     <template x-for="c in cards" :key="c.label">
       <button class="sc-card" @click="pick(c)" :disabled="loading">
-        <span class="sc-ic" :style="'background:' + c.color" x-html="svg(c.icon,24,2.3)"></span>
+        <span class="sc-ic" :style="'background:' + c.color" x-html="svg(c.icon,22,2.3)"></span>
         <span class="l" x-text="c.label"></span>
       </button>
     </template>
   </div>
-  <form class="input-row" @submit.prevent="sendText()">
-    <input x-model="text" placeholder="Describe what you see…" aria-label="Describe what happened" :disabled="loading">
-    <button :disabled="loading">Go</button>
-  </form>
-  <div class="loading" x-show="loading"><span class="bars"><i></i><i></i><i></i><i></i></span>Thinking on-device…</div>
-  <div class="err" x-show="error" x-text="error"></div>
 </div>
 </template>
 
@@ -183,7 +186,7 @@
   </template>
 
   <!-- QUESTION / CHOICE -->
-  <template x-if="r.type === 'question' || r.type === 'choice'">
+  <template x-if="r.type === 'question' || r.type === 'choice' || r.type === 'pick_protocol'">
     <div class="screen" style="gap:14px">
       <div class="main-card" style="flex:none">
         <div class="kicker" :style="'color:' + accent">QUICK CHECK</div>
@@ -198,7 +201,9 @@
         </template>
       </div>
       <form class="input-row" @submit.prevent="sendText()">
-        <input x-model="text" placeholder="Or say what you see…" :disabled="loading">
+        <textarea x-model="text" rows="1" placeholder="Or say what you see…" aria-label="Say what you see" :disabled="loading"
+      x-effect="text; $nextTick(() => { $el.style.height = 'auto'; $el.style.height = Math.min($el.scrollHeight, 180) + 'px' })"
+      @keydown.enter="if (!$event.shiftKey && !$event.isComposing) { $event.preventDefault(); sendText() }"></textarea>
         <button :disabled="loading">Send</button>
       </form>
       <div class="spacer"></div>

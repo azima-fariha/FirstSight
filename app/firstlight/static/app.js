@@ -133,7 +133,7 @@ function fl() {
       this.r = r; if (r.who) this.who = r.who; this.step = 0; this.stepStart = Date.now(); this.screen = 'guide'; this.sheet = null;
       if (!this.reassessAt) this.reassessAt = Date.now() + CHECKIN_MS;
       if (r.escalate && !this.log.some(l => l.esc)) { this.log.push({ t: this.clock(Date.now()), text: 'Red flag: ' + (r.red_flag || 'emergency'), c: '#FF375F', esc: true }); }
-      if (r.protocol.id !== prevProto) this.addLog('Protocol: ' + r.protocol.title, this.accent);
+      if (r.protocol.id && r.protocol.id !== prevProto) this.addLog('Protocol: ' + r.protocol.title, this.accent);
       if (r.type === 'procedure') { this.addLog(r.title || 'Steps', this.accent); this.speakStep(); }
       else if (r.type === 'end') { this.addLog('Finished: ' + (r.say || r.protocol.title), '#A3F33A'); this.lastStatus = 'Steps complete'; this.say(r.say); }
       else { this.say([r.handoff_say, r.ask].filter(Boolean).join('. ')); }

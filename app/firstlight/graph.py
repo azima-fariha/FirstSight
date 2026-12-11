@@ -29,6 +29,7 @@ class State(TypedDict, total=False):
     handoff_say: Optional[str]
     response: dict
     off_topic: bool
+    candidates: Optional[list]
     who: Optional[str]          # "self" | "other" | None (unknown -> helper wording)
 
 
@@ -88,11 +89,29 @@ def red_flag_check(s: State) -> State:
 
 
 def route(s: State) -> str:
+    if s.get("candidates") and not s.get("protocol_id") and not s.get("pending_switch"):
+        return "pick"
     if s.get("pending_switch"):
         return "switch"
     if not s.get("protocol_id"):
         return "classify"
     return "map_answer"
+
+
+PICK_OTHER = "assess-scene"
+
+
+def pick(s: State) -> State:
+    """Answer to the 'which is closest?' question: a tapped protocol id/title, else classify again."""
+    t = (s.get("text") or "").strip().lower()
+    for pid in s["candidates"] + [PICK_OTHER]:
+        if t in (pid, kb.get(pid)["title"].lower()):
+            start = kb.get(pid)["start"]
+            return {"candidates": None, "protocol_id": pid, "node_id": start,
+                    "path": s.get("path", []) + [f"{pid}/{start}"]}
+    out = classify({**s, "candidates": None})
+    out.setdefault("candidates", None)
+    return out
 
 
 def switch(s: State) -> State:
@@ -135,6 +154,22 @@ def looks_medical(text: str) -> bool:
     return False
 
 
+def candidates(text: str, k: int = 3) -> list:
+    """Top-k protocols by word-stem overlap with title, signs and match phrases (no model)."""
+    words = {w[:5] for w in re.findall(r"[a-z']+", (text or "").lower()) if len(w) > 2 and w not in _STOP}
+    scored = []
+    for pid, p in kb.protocols().items():
+        if pid in ("assess-scene", "cpr"):
+            continue
+        blob = " ".join([p["title"], getattr(prompts, "SIGNS", {}).get(pid, "")] + p["match"]["phrases"]).lower()
+        vocab = {w[:5] for w in re.findall(r"[a-z']+", blob) if len(w) > 2 and w not in _STOP}
+        score = len(words & vocab)
+        if score:
+            scored.append((score, pid))
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [pid for _, pid in scored[:k]]
+
+
 def classify_text(text: str) -> str:
     sys_, user = prompts.classify_messages(text)
     raw = llm.chat(sys_, user, max_tokens=24).strip().strip('"`.').lower()
@@ -155,6 +190,10 @@ def classify(s: State) -> State:
         return {"classified_as": label, "off_topic": True, "protocol_id": None, "node_id": None}
     if label == "none":
         label = "unsure"
+    if label == "unsure" and not s.get("red_flag_protocol"):
+        cands = candidates(s.get("text", ""))
+        if cands:  # let the person pick instead of dropping into the general scene check
+            return {"classified_as": label, "candidates": cands, "protocol_id": None, "node_id": None}
     pid = label if label != "unsure" else (s.get("red_flag_protocol") or kb.START_PROTOCOL)
     start = kb.get(pid)["start"]
     return {"classified_as": label, "protocol_id": pid, "node_id": start,
@@ -194,7 +233,7 @@ def map_answer(s: State) -> State:
 
 def resolve(s: State) -> State:
     """Follow handoffs into the target protocol's start node."""
-    if s.get("off_topic"):
+    if s.get("off_topic") or (s.get("candidates") and not s.get("protocol_id")):
         return {}
     out: State = {}
     pid, nid, path = s["protocol_id"], s["node_id"], list(s.get("path", []))
@@ -216,6 +255,16 @@ OFF_TOPIC_SAY = ("I can only help with first aid and emergencies. Tell me what h
 
 
 def render(s: State) -> State:
+    if s.get("candidates") and not s.get("protocol_id"):
+        opts = [{"key": pid, "label": kb.get(pid)["title"]} for pid in s["candidates"]]
+        opts.append({"key": PICK_OTHER, "label": "Something else / not sure"})
+        esc = bool(s.get("escalated"))
+        return {"response": {"type": "pick_protocol", "escalate": esc, "banner": redflags.BANNER if esc else None,
+                             "red_flag": s.get("red_flag") if esc else None,
+                             "protocol": {"id": None, "title": "FirstLight", "urgency": None},
+                             "node_id": None, "handoff_say": None, "retry": False,
+                             "ask": "Which is closest to what is happening?", "help": None, "options": opts,
+                             "title": None, "steps": None, "say": None, "never_do": None, "evacuate_if": None}}
     if s.get("off_topic"):
         return {"response": {"type": "off_topic", "escalate": False, "banner": None, "red_flag": None,
                              "protocol": {"id": None, "title": "FirstLight", "urgency": None},
@@ -255,11 +304,11 @@ def _logged(name, fn):
 def build():
     g = StateGraph(State)
     for name, fn in [("red_flag_check", red_flag_check), ("switch", switch), ("classify", classify),
-                     ("map_answer", map_answer), ("resolve", resolve), ("render", render)]:
+                     ("map_answer", map_answer), ("pick", pick), ("resolve", resolve), ("render", render)]:
         g.add_node(name, _logged(name, fn))
     g.add_edge(START, "red_flag_check")
-    g.add_conditional_edges("red_flag_check", route, ["switch", "classify", "map_answer"])
-    for n in ("switch", "classify", "map_answer"):
+    g.add_conditional_edges("red_flag_check", route, ["switch", "classify", "map_answer", "pick"])
+    for n in ("switch", "classify", "map_answer", "pick"):
         g.add_edge(n, "resolve")
     g.add_edge("resolve", "render")
     g.add_edge("render", END)

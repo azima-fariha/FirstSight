@@ -50,7 +50,7 @@ RULES = [  # (pattern, target protocol or None, sign)
      None, "Trouble breathing"),
     (r"\bgasping\b", "cpr", "Gasping"),
     (r"\b(?:spurt\w*|pour\w*|gush\w*|squirt\w*|pumping)\b.{0,40}\b(?:blood|red)\b|\b(?:blood|red|wound|bleed\w*)\b.{0,40}\b(?:spurt\w*|pour\w*|gush\w*|squirt\w*|everywhere|won'?t stop|can'?t (?:get it to )?stop)\b|"
-     r"\b(?:bleed\w*)\b.{0,30}\b(?:won'?t|can'?t|doesn'?t|does not|will not) stop\b|\b(?:lots of|a lot of|so much) blood\b|\bsoaked\b|\barterial\b|"
+     r"\b(?:bleed\w*)\b.{0,30}\b(?:won'?t|can'?t|doesn'?t|does not|will not) stop\b|\b(?:lots of|a lot of|so much) blood\b|\b(?:towel|bandage|cloth|shirt|dressing)\b.{0,30}\bsoaked\b|\bsoaked (?:with|in|through with) blood\b|\barterial\b|"
      r"\bbleeding so badly\b",
      "severe-bleeding", "Blood is spurting or pouring out"),
     (r"\b(?:seizure|seizing|convuls\w*|having a fit|fitting on|the fit has|fit (?:is|has been) (?:still )?going|jerking|thrashing|shaking uncontrollably)\b|\bstiff (?:all over|and)\b.*\b(?:twitch|jerk|thrash|eyes rolled)|\btwitching and stiff\b|\beyes rolled\b",

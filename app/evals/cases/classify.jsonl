@@ -1,6 +1,6 @@
 {"input": "my friend just collapsed and isn't moving", "expected": ["assess-scene", "unresponsive-breathing"], "kind": "scenario"}
-{"input": "he fell off a rock and won't wake up but I can hear him breathing", "expected": ["assess-scene", "head-spine-injury", "unresponsive-breathing"], "kind": "scenario"}
-{"input": "a snake bit my friend", "expected": ["assess-scene", "snake-bite"], "kind": "scenario"}
+{"input": "he fell off a rock and won't wake up but I can hear him breathing", "expected": ["assess-scene", "unresponsive-breathing"], "kind": "scenario"}
+{"input": "a snake bit my friend", "expected": ["snake-bite"], "kind": "scenario"}
 {"input": "she is hurt near the river and the water is rising", "expected": ["assess-scene"], "kind": "scenario"}
 {"input": "my friend cut his leg with an axe and there is lots of blood", "expected": ["severe-bleeding"], "kind": "scenario"}
 {"input": "blood is spurting from her arm and pressing doesn't help", "expected": ["severe-bleeding"], "kind": "scenario"}
@@ -12,10 +12,10 @@
 {"input": "the baby is not breathing", "expected": ["cpr"], "kind": "scenario"}
 {"input": "she passed out but she is breathing", "expected": ["unresponsive-breathing"], "kind": "scenario"}
 {"input": "he won't wake up and now the breathing sounds wrong", "expected": ["unresponsive-breathing", "cpr"], "kind": "scenario"}
-{"input": "found him unconscious under a cliff", "expected": ["unresponsive-breathing", "assess-scene", "head-spine-injury"], "kind": "scenario"}
+{"input": "found him unconscious under a cliff", "expected": ["unresponsive-breathing", "assess-scene"], "kind": "scenario"}
 {"input": "my friend is struggling in the lake", "expected": ["drowning"], "kind": "scenario"}
 {"input": "we pulled him out and he is coughing", "expected": ["drowning"], "kind": "scenario"}
-{"input": "she is out of the water, breathing but not awake", "expected": ["drowning", "unresponsive-breathing"], "kind": "scenario"}
+{"input": "she is out of the water, breathing but not awake", "expected": ["unresponsive-breathing"], "kind": "scenario"}
 {"input": "he is choking on meat and can't talk", "expected": ["choking"], "kind": "scenario"}
 {"input": "something went down the wrong way and she is coughing", "expected": ["choking"], "kind": "scenario"}
 {"input": "he was choking and just collapsed", "expected": ["choking", "cpr"], "kind": "scenario"}
@@ -25,13 +25,13 @@
 {"input": "allergic to nuts, can't breathe, no medicine", "expected": ["anaphylaxis"], "kind": "scenario"}
 {"input": "just some itchy spots after a sting", "expected": ["anaphylaxis", "stings-animal-bites"], "kind": "scenario"}
 {"input": "he is pale, cold and sweaty and I don't know why", "expected": ["shock"], "kind": "scenario"}
-{"input": "she looks grey after the fall", "expected": ["shock", "assess-scene", "head-spine-injury"], "kind": "scenario"}
-{"input": "crushing chest pain and he is sweating", "expected": ["shock", "chest-pain"], "kind": "scenario"}
-{"input": "very pale and still bleeding", "expected": ["shock", "severe-bleeding"], "kind": "scenario"}
+{"input": "she looks grey after the fall", "expected": ["shock", "assess-scene"], "kind": "scenario"}
+{"input": "crushing chest pain and he is sweating", "expected": ["chest-pain"], "kind": "scenario"}
+{"input": "very pale and still bleeding", "expected": ["severe-bleeding"], "kind": "scenario"}
 {"input": "he fell from a tree and his neck hurts", "expected": ["head-spine-injury"], "kind": "scenario"}
 {"input": "she bumped her head on a branch, seems fine", "expected": ["head-spine-injury"], "kind": "scenario"}
 {"input": "he dived into the shallow river and isn't answering", "expected": ["head-spine-injury", "unresponsive-breathing", "drowning"], "kind": "scenario"}
-{"input": "we dragged him out of the river and he is not moving", "expected": ["assess-scene", "drowning"], "kind": "scenario"}
+{"input": "we dragged him out of the river and he is not moving", "expected": ["drowning"], "kind": "scenario"}
 {"input": "a snake bit his ankle and we are far from anyone", "expected": ["snake-bite"], "kind": "scenario"}
 {"input": "snake bite on her hand, rescuers are coming", "expected": ["snake-bite"], "kind": "scenario"}
 {"input": "a snake bit him on the stomach", "expected": ["snake-bite"], "kind": "scenario"}
@@ -41,8 +41,8 @@
 {"input": "a stray dog bit him", "expected": ["stings-animal-bites"], "kind": "scenario"}
 {"input": "stung inside the mouth while drinking", "expected": ["stings-animal-bites", "anaphylaxis"], "kind": "scenario"}
 {"input": "she ate a wild mushroom", "expected": ["poisoning"], "kind": "scenario"}
-{"input": "he was in the tent with the stove and now won't wake up properly", "expected": ["poisoning", "unresponsive-breathing"], "kind": "scenario"}
-{"input": "chemical splashed in his eyes", "expected": ["poisoning", "eye-injury"], "kind": "scenario"}
+{"input": "he was in the tent with the stove and now won't wake up properly", "expected": ["poisoning", "unresponsive-breathing", "assess-scene"], "kind": "scenario"}
+{"input": "chemical splashed in his eyes", "expected": ["eye-injury"], "kind": "scenario"}
 {"input": "boiling water on his forearm, small patch", "expected": ["burns"], "kind": "scenario"}
 {"input": "her clothes caught fire and her face is burned", "expected": ["burns"], "kind": "scenario"}
 {"input": "bad sunburn on his back", "expected": ["burns"], "kind": "scenario"}
@@ -55,16 +55,16 @@
 {"input": "a deep dirty cut from a rusty nail", "expected": ["wounds-infection", "severe-bleeding"], "kind": "scenario"}
 {"input": "he is shivering after the rain but talking fine", "expected": ["hypothermia"], "kind": "scenario"}
 {"input": "she stopped shivering and is talking nonsense", "expected": ["hypothermia"], "kind": "scenario"}
-{"input": "found him in the snow, not responding, not breathing", "expected": ["hypothermia"], "kind": "scenario"}
+{"input": "found him in the snow, not responding, not breathing", "expected": ["hypothermia", "cpr"], "kind": "scenario"}
 {"input": "he is confused and burning hot after the hike", "expected": ["heat-stroke"], "kind": "scenario"}
-{"input": "she is dizzy and sweating a lot", "expected": ["heat-stroke"], "kind": "scenario"}
+{"input": "she is dizzy and sweating a lot", "expected": ["heat-stroke", "shock", "low-blood-sugar"], "kind": "scenario"}
 {"input": "rested but now she is vomiting", "expected": ["heat-stroke", "dehydration"], "kind": "scenario"}
 {"input": "crushing pain in his chest and arm", "expected": ["chest-pain"], "kind": "scenario"}
 {"input": "chest pain and she is allergic to aspirin", "expected": ["chest-pain"], "kind": "scenario"}
 {"input": "tight chest but we have no aspirin", "expected": ["chest-pain", "asthma"], "kind": "scenario"}
 {"input": "her face is drooping on one side", "expected": ["stroke"], "kind": "scenario"}
 {"input": "he is talking strangely and he is diabetic, face and arms are fine", "expected": ["stroke", "low-blood-sugar"], "kind": "scenario"}
-{"input": "felt odd for a moment but face arms and speech are normal", "expected": ["stroke"], "kind": "scenario"}
+{"input": "felt odd for a moment but face arms and speech are normal", "expected": ["stroke", "assess-scene", "unsure"], "kind": "scenario"}
 {"input": "she is wheezing and has her inhaler", "expected": ["asthma"], "kind": "scenario"}
 {"input": "the inhaler is not working", "expected": ["asthma"], "kind": "scenario"}
 {"input": "asthma attack and he forgot his inhaler, now he is not breathing", "expected": ["asthma", "cpr"], "kind": "scenario"}
@@ -83,13 +83,13 @@
 {"input": "frostbite, the rescue hut is one hour away", "expected": ["frostbite"], "kind": "scenario"}
 {"input": "there is a thunderstorm and we are on a ridge", "expected": ["lightning"], "kind": "scenario"}
 {"input": "lightning hit him and he is not breathing", "expected": ["lightning", "cpr"], "kind": "scenario"}
-{"input": "she was struck but is talking", "expected": ["lightning"], "kind": "scenario"}
+{"input": "she was struck but is talking", "expected": ["lightning", "assess-scene", "head-spine-injury"], "kind": "scenario"}
 {"input": "a stick is stuck in his eye", "expected": ["eye-injury"], "kind": "scenario"}
 {"input": "sand blew into my eye", "expected": ["eye-injury"], "kind": "scenario"}
 {"input": "got hit in the eye but sees fine", "expected": ["eye-injury"], "kind": "scenario"}
 {"input": "stove fuel splashed in her eye", "expected": ["eye-injury", "poisoning"], "kind": "scenario"}
 {"input": "eyes burning after a day on the snow", "expected": ["eye-injury"], "kind": "scenario"}
-{"input": "my friend has chest pain", "expected": ["assess-scene", "chest-pain"], "kind": "scenario"}
+{"input": "my friend has chest pain", "expected": ["chest-pain"], "kind": "scenario"}
 {"input": "omg my son ate peanut butter and his face is puffing up and he cant get air in", "expected": ["anaphylaxis"], "kind": "paraphrase"}
 {"input": "i got stung by a wasp 5 min ago, my throat is tight and i cant swallow good", "expected": ["anaphylaxis"], "kind": "paraphrase"}
 {"input": "my husbnad got stng by a bee and his lips r swelling up badly", "expected": ["anaphylaxis"], "kind": "typo"}
@@ -182,7 +182,7 @@
 {"input": "something happened, my wife is not herself", "expected": ["assess-scene", "stroke", "low-blood-sugar"], "kind": "vague"}
 {"input": "my kid is hurt, lots of crying, not sure how bad", "expected": ["assess-scene", "fracture-sprain", "head-spine-injury"], "kind": "vague"}
 {"input": "i feel so weak and cold and i dont know why", "expected": ["shock", "hypothermia", "low-blood-sugar", "assess-scene"], "kind": "vague"}
-{"input": "i think something is wrong with me, im dizzy", "expected": ["assess-scene", "shock", "low-blood-sugar", "dehydration", "heat-stroke"], "kind": "vague"}
+{"input": "i think something is wrong with me, im dizzy", "expected": ["assess-scene", "shock", "low-blood-sugar", "dehydration", "heat-stroke", "unsure"], "kind": "vague"}
 {"input": "help help help", "expected": ["assess-scene", "unsure"], "kind": "vague"}
 {"input": "he's just not right, keeps going in and out", "expected": ["assess-scene", "unresponsive-breathing", "seizure", "stroke", "low-blood-sugar"], "kind": "vague"}
 {"input": "everything hurts after the accident", "expected": ["assess-scene", "head-spine-injury", "shock", "fracture-sprain"], "kind": "vague"}
@@ -207,3 +207,11 @@
 {"input": "how many legs does a spider have", "expected": ["none"], "kind": "off_topic"}
 {"input": "what is the capital of australia", "expected": ["none"], "kind": "off_topic"}
 {"input": "my car makes a clunking noise when I brake", "expected": ["none"], "kind": "off_topic"}
+{"input": "i ate peaches and now my face feels weird wtf", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "my lips are tingling after eating peanuts", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "just ate shrimp and my mouth feels itchy and funny", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "after the pad thai my tongue feels thick", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "took a new antibiotic and my face is getting puffy", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "my mouth is burning and itchy since i ate the kiwi", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "ate a cookie with nuts, my throat feels scratchy and weird", "expected": ["anaphylaxis"], "kind": "food_allergy"}
+{"input": "my son ate a peanut butter sandwich and his lips look big", "expected": ["anaphylaxis"], "kind": "food_allergy"}

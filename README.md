@@ -13,13 +13,15 @@ Built for the Copernicus Berlin x AMD Local Hack, 11 December 2026.
 1. [The pitch](#the-pitch)
 2. [Quick start](#quick-start)
 3. [How the app works](#how-the-app-works)
-4. [The role of local AI](#the-role-of-local-ai)
-5. [How we built the knowledge base](#how-we-built-the-knowledge-base)
-6. [Evaluations](#evaluations)
-7. [Repository layout](#repository-layout)
-8. [Safety and limits](#safety-and-limits)
-9. [Licensing and sources](#licensing-and-sources)
-10. [What's next](#whats-next)
+4. [Architecture](#architecture)
+5. [The role of local AI](#the-role-of-local-ai)
+6. [How we built the knowledge base](#how-we-built-the-knowledge-base)
+7. [Evaluations](#evaluations)
+8. [Repository layout](#repository-layout)
+9. [Safety and limits](#safety-and-limits)
+10. [Licensing and sources](#licensing-and-sources)
+11. [What's next](#whats-next)
+12. [Diagrams](#diagrams)
 
 ---
 
@@ -72,48 +74,128 @@ python3 scripts/validate.py
 The front end is plain HTML with Alpine.js, vendored into the app, so there is no build step and no CDN. It works with no network at all.
 
 1. **Home and scene safety.** The first screen asks whether the scene is safe before anything else.
-2. **Describe or pick.** The user types what happened in their own words, or taps one of the common scenarios.
+2. **Describe or pick.** The user types what happened in their own words, or taps one of eight scenario cards. A card sends a preset sentence, so it goes through the same graph as typed text. If the model can't tell which protocol fits, the app asks "Which is closest to what is happening?" with up to three likely protocols, instead of guessing.
 3. **Guide.** FirstLight asks short tap-style questions (yes / no / not sure, or a list), then shows procedures one step at a time: "Step 2 of 5", with *why* the step matters, how to *improvise* without a first-aid kit, and built-in timers. CPR steps include a compression beat.
 4. **Emergency banner.** If a red flag appears in any message, a banner sits above the guidance for the rest of the case. It never hides the steps.
 5. **Check-in.** Every 3 minutes the app asks whether the person is still breathing. Answering "not breathing" restarts the case, so the red-flag rule jumps straight to CPR.
-6. **Handoff summary.** At the end, a summary of what was done, ready to show to a rescuer.
+6. **Handoff summary.** A timestamped log of what was done, plus an optional medical profile (allergies, conditions, medication, contact) kept on the device, ready to show to a rescuer.
 
 It also supports:
 
 - **"Me or someone else."** The app detects whether the injured person is using it themselves ("I cut my leg") or helping someone ("my friend cut his leg"). Fixed rules rewrite the wording ("press on the wound" instead of "press on your friend's wound"), drop lines that make no sense for yourself, and mark protocols such as CPR as helper-only with a note to show the screen to someone nearby.
 - **Off-topic rejection.** A message that isn't about an injury or illness (coding questions, chit-chat) is turned away with a short note, instead of being forced into a protocol.
-- **Voice output.** Steps can be read aloud with the browser's built-in, on-device speech.
+- **Voice output.** Questions and steps can be read aloud with the browser's built-in, on-device speech. A CPR metronome click plays on the CPR screen.
 - **Exit.** The X button ends the case and clears the session.
 
-### The pipeline
+---
 
-Every message goes through a small LangGraph state machine ([`app/firstlight/graph.py`](app/firstlight/graph.py)). Only two of its nodes call the model.
+## Architecture
+
+FirstLight is one Python process: a FastAPI server that serves the offline front end and runs a LangGraph state graph for each message. The graph makes at most one small model call per turn. Everything else, including escalation, wording and what is shown, is deterministic code over the corpus.
+
+| Part | What it is | Where |
+|---|---|---|
+| App | Python 3, LangGraph `StateGraph` behind FastAPI | [`app/firstlight/`](app/firstlight/) |
+| Model | Qwen3-4B-Instruct-2507, via Ollama locally (or Featherless for development) | [`app/profiles.yaml`](app/profiles.yaml) |
+| Knowledge base | 26 YAML decision trees, 299 nodes | [`corpus/`](corpus/) |
+| Front end | Plain HTML + Alpine.js, vendored, no build step | [`app/firstlight/static/`](app/firstlight/static/) |
+| Evals | 7 suites: 785 labeled cases plus 249 generated self-mode checks | [`app/evals/`](app/evals/) |
+
+Pictures of the flow, the corpus schema, the protocol map and a full decision tree are in [Diagrams](#diagrams).
+
+### Request path
+
+1. The browser posts `{session_id, text, who?}` to `POST /ask`.
+2. `graph.ask()` loads that session's previous state and sets who is hurt: the explicit `who`, or detected from the first message.
+3. The compiled graph runs once on the new message.
+4. The new state is stored in an in-memory dict keyed by `session_id`.
+5. The render dict goes through `person.render()` for "me or someone else" wording and back to the browser as JSON.
+
+### The state graph
 
 ```
 START
-  └─> red_flag_check          code: deterministic rules on every message
-        ├─> switch            code: jump to a protocol (a red flag named one on the first turn)
-        ├─> classify          MODEL: free text -> one protocol id (first turn)
-        └─> map_answer        MODEL: typed reply -> one listed answer key (later turns)
-              └─> resolve     code: follow handoffs between protocols (bleeding -> shock)
-                    └─> render   code: corpus text only -> JSON for the UI
+  └─> red_flag_check            code: deterministic rules on every message
+        ├─> pick                code: the user's answer to "Which is closest?"
+        ├─> switch              code: jump to the protocol a first-turn red flag named
+        ├─> classify            MODEL: free text -> one protocol id, unsure or none (first turn)
+        └─> map_answer          MODEL, only for typed replies: reply -> one listed answer key
+              └─> resolve       code: follow handoffs between protocols (bleeding -> shock)
+                    └─> render  code: corpus text only -> JSON for the UI
                           └─> END
 ```
 
-- **red_flag_check** ([`redflags.py`](app/firstlight/redflags.py)) normalises common misspellings ("breathin", "unconcious"), ignores talk that isn't an emergency happening now ("we learned about seizures in class"), and matches rules for signs such as not breathing, trouble breathing, gasping, spurting blood, seizures, lightning strike and throat swelling. A hit sets `escalated`, which stays on for the rest of the case. On the first turn, if the sign points to a life-saving protocol (CPR, severe bleeding, seizure), the graph switches straight there and skips the model. Button taps skip the scan.
-- **classify** sends the message and a catalog of the 26 protocols (id, title and a few example phrases each) to the model, which must reply with exactly one protocol id, `unsure`, or `none`. `unsure` goes to the general scene-assessment protocol. `none`, backed up by a medical-vocabulary check, becomes an off-topic reply.
-- **map_answer** first tries an exact match against the buttons and common synonyms ("dont know" → `unsure`). Only if the user typed something else does the model see the question, the listed keys and the reply, and it must answer with one key. A reply that maps to nothing asks the question again.
-- **resolve** follows `handoff` nodes into the next protocol's start node, carrying the handoff's line of text ("Now check for shock").
-- **render** builds the response from the corpus node: question text and options, procedure steps, `never_do` and `evacuate_if` lists, and the banner if escalated. The "me or someone else" rewrite is applied here by [`person.py`](app/firstlight/person.py).
+| Node | Model call | What it does |
+|---|---|---|
+| `red_flag_check` | No | Clears per-turn fields. A message after an `end` node starts a new case. Exact button taps skip the scan. Otherwise runs the red-flag rules: a hit sets `escalated` (sticky for the session) and, on the first turn only, queues a jump to the flag's protocol. |
+| route (edge) | No | Open "Which is closest?" question → `pick`; queued jump → `switch`; no protocol yet → `classify`; otherwise → `map_answer`. |
+| `pick` | Sometimes | A tapped candidate starts that protocol. Typed text is classified again. |
+| `switch` | No | Moves to the red-flag protocol's start node. |
+| `classify` | Yes | Text → protocol id, `unsure` or `none`. `none` (when not escalated) → off-topic reply. `unsure` → the red flag's protocol if there is one; else up to 3 candidate protocols, found by word overlap with each protocol's title, signs and example phrases, shown as a "Which is closest to what is happening?" choice with a "Something else / not sure" option; else `assess-scene`. |
+| `map_answer` | Sometimes | Exact taps and synonyms ("y", "dont know" → `unsure`, "done") map with no model call. Any reply on a step sheet means done. Otherwise the model maps the reply to one of the node's keys; no valid key → ask again. |
+| `resolve` | No | Follows `handoff` nodes into the target protocol's start, up to 5 hops, keeping the handoff's line of text ("Now check for shock"). |
+| `render` | No | Builds the response from the corpus node: type, ask, options, steps, say, the banner if escalated, plus `never_do` and `evacuate_if` on procedure and end nodes. |
 
-### The API
+**Session state** holds `protocol_id`, `node_id`, `path` (every protocol/node visited), `escalated`, `red_flag`, `who` and `candidates`, plus per-turn fields (`pending_switch`, `classified_as`, `mapped_key`, `retry`, `handoff_say`, `off_topic`, `response`). Sessions live in process memory: a server restart forgets them, and `POST /reset` deletes one.
 
-The UI talks to one endpoint ([`api.py`](app/firstlight/api.py)):
+### The model's two jobs
 
-- `POST /ask {"session_id": "...", "text": "my friend is choking"}` returns the screen to draw: `type` (question, choice, procedure, end, off_topic), `escalate`, `banner`, `protocol`, `ask`, `options`, `steps`, `never_do`, `evacuate_if`, `handoff_say`, `retry` and the `path` taken so far.
-- `POST /reset {"session_id": "..."}` starts over.
+Both calls use temperature 0 and a 16 to 24 token cap, and any output outside the allowed set is thrown away.
 
-Field-by-field details are in [`app/README.md`](app/README.md).
+- **Routing** ([`prompts.py`](app/firstlight/prompts.py)). The system prompt lists all 26 protocols. Each entry carries its title, a few example phrases from the corpus, and a one-line `SIGNS` description in everyday words of what the condition looks like. For anaphylaxis that line reads "after food, a sting, a bite or a medicine: face, lips, tongue or throat swell, itch, tingle or feel strange; hives; wheeze; feeling faint". The prompt tells the model that people in shock write with slang, typos and vague words, to match their words to the signs, to pick the most dangerous problem, and to say `unsure` only when no protocol plausibly fits. The `SIGNS` lines are for routing only and are never shown to the user.
+- **Answer mapping.** The model sees the current question, its listed keys and labels, and the user's reply, and must answer with one key. Hedged replies go to `unsure` when the node lists it.
+
+### Model and backend layer
+
+- [`llm.py`](app/firstlight/llm.py) is a thin OpenAI-compatible client, so Ollama, Lemonade, Featherless and Requesty all work with no code change. On Ollama it sends `keep_alive: 60m` so the model stays loaded between turns.
+- [`config.py`](app/firstlight/config.py) picks a run profile from `profiles.yaml` (`local` by default) and reads keys from a gitignored `.env`. `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY` override the profile.
+- [`kb.py`](app/firstlight/kb.py) loads the corpus once, turns YAML's `yes`/`no` booleans back into string keys, and is the only module that knows the corpus format.
+- [`log.py`](app/firstlight/log.py) prints one line per graph node with its timing and changed fields, and each model call with its latency and token counts. `LOG_LEVEL=DEBUG` adds the prompts.
+
+### Red flags
+
+[`redflags.py`](app/firstlight/redflags.py) holds eight ordered regex rules. The first match wins and returns a sign and, for some signs, a protocol to jump to. Common misspellings are fixed first ("unconcious", "breathin", "siezure", "cant").
+
+| Sign | Jumps to |
+|---|---|
+| Not breathing normally (no pulse, heart stopped, barely breathing) | `cpr` |
+| Trouble breathing (can't get air, turning blue, choking and can't speak) | classifier decides |
+| Gasping | `cpr` |
+| Blood spurting or pouring, won't stop | `severe-bleeding` |
+| Jerking or having a fit | `seizure` |
+| Struck by lightning | `lightning` |
+| Swollen face or throat, severe allergic reaction | `anaphylaxis` |
+| Not responding (unconscious, collapsed, won't wake) | classifier decides |
+
+Two guards cut false alarms. A `NOT_NOW` pattern turns all rules off when the text is about emergencies rather than in one: jokes, "years ago", a first-aid course, "what does … mean", a phone or printer "not responding". Per-rule cancel patterns drop harmless phrases such as "blocked nose", "pour cold water", "sore throat" and "breathing again".
+
+Escalation is sticky: once a flag fires, the banner stays on every later screen of that session. Mid-conversation flags only add the banner, because the tree itself asks about breathing and bleeding and hands off when needed. The banner wording comes from `FIRSTLIGHT_EMERGENCY_MODE`: `unknown` (default: call if you can, otherwise keep going), `services` (call now, phone on speaker) or `none` (help may be far away, follow these steps). In every mode the steps keep coming.
+
+### Self mode
+
+The corpus is written for a helper ("your friend", "they"). [`person.py`](app/firstlight/person.py) lets the injured person use the app alone, with fixed rules and no model.
+
+- **Detection.** The first message decides. Third-person words or "my friend / son / wife" → other. First-person words only ("I cut my leg") → self. Neither → unknown, which uses helper wording. The front end can also send `who`.
+- **Rewrite.** Ordered regex rules turn helper text into second person ("Is your friend" → "Are you", "Have them sit" → "Sit") and fix verb agreement.
+- **Helper-only lines.** Steps nobody can do on themselves (compressions, rolling over, back blows) keep helper wording and are marked "ask someone nearby".
+- **Helper-only protocols.** For `cpr`, `unresponsive-breathing`, `drowning`, `seizure`, `assess-scene` and `head-spine-injury`, the wording stays as written, with a note to show the screen to someone nearby or shout for help.
+
+### Off-topic input and reset
+
+If the classifier answers `none`, or `unsure` for text that shares no word stem with a first-aid vocabulary built from the corpus, the app returns an `off_topic` response ("I can only help with first aid and emergencies…") and starts no protocol. An escalated message is never treated as off-topic.
+
+The X button is a full exit: it stops speech, clears the event log, timers and the who-is-hurt choice, makes a new session id, and calls `POST /reset` for the old one.
+
+### API
+
+| Route | Body | Returns |
+|---|---|---|
+| `POST /ask` | `{session_id, text, who?}` | The screen to draw: `type` (question, choice, procedure, end, pick_protocol, off_topic), `protocol {id, title, urgency}`, `node_id`, `ask`, `options [{key, label}]`, `title`, `steps`, `say`, `help`, `handoff_say`, `escalate`, `banner`, `red_flag`, `retry`, `never_do`, `evacuate_if`, `who`, `helper_note`, `path` |
+| `POST /reset` | `{session_id}` | `{ok: true}` |
+| `GET /` | | The app |
+| `GET /test` | | A bare debug page |
+
+Send a tapped option's `key` as the next `text`, or free text for the model to map. On a step sheet, send `done`.
 
 ---
 
@@ -127,12 +209,12 @@ The people who most need first-aid guidance are often where there is no network:
 
 The model is the part that understands people. Someone in a panic writes "he's holding his throat and going red, he was eating a sandwich," with typos and no medical words. Turning that into "choking" is a language problem that rules handle badly and a small model handles well. The model does that on the first message, and on every later turn it turns a typed reply such as "I think so but he's not really talking" into the right listed answer.
 
-That is all it does. It outputs a protocol id or an answer key, and code checks each output against the corpus. Anything that isn't a valid id or key becomes `unsure` or a retry. The model never writes a question, a step or advice, and it never decides whether to escalate. Two small, checkable model calls; everything else is code.
+That is all it does. It outputs a protocol id or an answer key, and code checks each output against the corpus. Anything that isn't a valid id or key becomes `unsure` or a retry, and an `unsure` route becomes a "Which is closest?" choice for the user. The model never writes a question, a step or advice, and it never decides whether to escalate. Two small, checkable model calls; everything else is code.
 
 We made that split on purpose:
 
 - **A wrong pick is recoverable.** Protocols re-check key signs with their own questions and hand off to each other, and the red-flag rules run on every message whatever the route.
-- **Medical text must be vetted.** A small model writing instructions could invent a dangerous one. Showing only reviewed corpus text removes that risk.
+- **Medical text must be vetted.** A small model writing instructions could invent a dangerous one. Showing only the team's cited corpus text removes that risk.
 - **Escalation must never be a guess.** Rules are auditable and give the same answer every time.
 
 ### Model choice
@@ -225,7 +307,9 @@ The evals live in [`app/evals/`](app/evals/). Each case is a small decision mode
 | `map_answer` | 221 | A typed reply → the right listed answer |
 | `red_flag` | 129 | The rules fire on real red flags and stay quiet otherwise |
 | `e2e` | 92 | A whole conversation follows the expected path |
+| `classify_hard` | 99 | Odd, slangy, vague and indirect phrasings ("i ate peaches and now my face feels weird wtf") → the right protocol |
 | `who` | 35 | "Me or someone else" detection |
+| `self_copy` | 249 (generated) | No helper wording left in self-mode text, for every node |
 
 Results from 11 December 2026 ([`SUMMARY.md`](app/evals/results/model-size-2026-12-11/SUMMARY.md)). Routing and answer mapping were scored on the same seeded 100-case sample; end to end on all 92.
 
@@ -236,7 +320,9 @@ Results from 11 December 2026 ([`SUMMARY.md`](app/evals/results/model-size-2026-
 | Qwen3 30B-A3B, cloud | 96% | 97% | 78% | 0.3-0.5 |
 | Qwen3 32B, cloud | 95% | 97% | 82% | 0.4-0.6 |
 
+- **Hard phrasings: 82.8% → 87.9%** routed correctly by the 4B model on the 99 `classify_hard` cases, after adding the everyday-words `SIGNS` descriptions to the routing prompt. The model-size table above predates that prompt change.
 - **Red-flag rules: 129 of 129.** They don't depend on the model. To be honest about it: the rules were tuned on these same 129 cases, so this shows coverage of the cases we wrote, not performance on unseen text. A held-out set is next.
+- **Who is hurt: 35 of 35. Self-mode wording: 247 of 249 nodes** (two step sentences in burns and heat-stroke still read oddly).
 - Local latency was measured on 4 cloud CPU cores, not on the demo laptops.
 - Most remaining misses are ambiguous routing labels, where more than one protocol is arguably right, rather than dangerous picks. They are listed for human review in [`app/evals/review/borderline_cases.csv`](app/evals/review/borderline_cases.csv).
 
@@ -251,6 +337,8 @@ corpus/sources.yaml   every source, with edition, URL and reuse terms
 corpus/planned.yaml   protocols referenced but not written yet
 corpus/tests/         92 labeled scenarios with expected paths
 scripts/validate.py   checks the corpus and walks the scenarios
+scripts/make_diagrams.py  redraws docs/diagrams/ from the corpus
+docs/diagrams/        the diagrams (open index.html)
 
 app/firstlight/       the app: graph.py (LangGraph), redflags.py, person.py,
                       prompts.py, kb.py (corpus loader), llm.py, api.py (FastAPI)

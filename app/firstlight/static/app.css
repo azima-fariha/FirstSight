@@ -30,7 +30,19 @@ h1{margin:0;font-size:40px;line-height:1.08;font-weight:900;letter-spacing:-.8px
 .sc-card{height:112px;border-radius:28px;background:var(--card);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left}
 .sc-ic{width:46px;height:46px;border-radius:23px;color:#000;display:flex;align-items:center;justify-content:center}
 .sc-card span.l{font-size:17px;font-weight:900}
-.input-row{display:flex;gap:8px}
+/* picker: big free-text box first, cards capped at half the screen */
+.hero-input{display:flex;flex-direction:column;gap:10px}
+.hero-input textarea{width:100%;min-height:132px;max-height:260px;resize:none;overflow-y:auto;border-radius:24px;border:2px solid var(--cyan);background:var(--card);color:#fff;padding:18px 20px;font-size:20px;line-height:1.4;font-family:inherit;display:block;box-sizing:border-box}
+.hero-input textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(50,215,230,.35)}
+.hero-input button{height:60px;border-radius:30px;background:var(--cyan);color:#000;font-weight:900;font-size:18px}
+.hero-input button:disabled{opacity:.45}
+.pick-grid{max-height:50vh;overflow-y:auto;flex-shrink:1}
+.pick-grid .sc-card{height:84px;padding:12px 14px;border-radius:22px}
+.pick-grid .sc-ic{width:36px;height:36px;border-radius:18px}
+.pick-grid .sc-card span.l{font-size:15px}
+.input-row{display:flex;gap:8px;align-items:flex-end}
+.input-row textarea{flex:1;min-width:0;min-height:56px;max-height:180px;resize:none;overflow-y:auto;border-radius:24px;border:2px solid var(--line);background:var(--card);color:#fff;padding:15px 20px;font-size:17px;line-height:1.35;font-family:inherit;display:block}
+.input-row textarea:focus{outline:none;border-color:var(--cyan)}
 .input-row input{flex:1;min-width:0;height:56px;border-radius:28px;border:2px solid var(--line);background:var(--card);color:#fff;padding:0 20px;font-size:17px;font-family:inherit}
 .input-row input:focus{outline:none;border-color:var(--cyan)}
 .input-row button{height:56px;padding:0 20px;border-radius:28px;background:var(--cyan);color:#000;font-weight:900;font-size:16px}

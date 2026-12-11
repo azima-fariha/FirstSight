@@ -1,0 +1,50 @@
+{"input": "ok so i ate the pad thai at the new place and my tongue feels fat and my throat is kinda closing up?? im at work", "expected": ["anaphylaxis"], "kind": "hard_c"}
+{"input": "mi hijo se comió cacahuate y ya le salieron ronchas por todo el cuerpo y le cuesta tragar", "expected": ["anaphylaxis"], "kind": "hard_c"}
+{"input": "my neighbour's been sat on the bench since like 3, doesnt reply when i say hi, his bag is on the ground, not sure if hes drunk or what", "expected": ["assess-scene", "unresponsive-breathing"], "kind": "hard_c"}
+{"input": "chest's doing the whistly thing again, the blue puffer does nothing, she's had 4 puffs already and the nebuliser at home is broken", "expected": ["asthma"], "kind": "hard_c"}
+{"input": "touched the oven rack w my forearm lol, skin is shiny and kinda white in patches, not hurting much tho", "expected": ["burns"], "kind": "hard_c"}
+{"input": "uh so i've had this pressure thing in my chest since i got up, went away when i sat but came back, left shoulder is achy and im sweating a bit, im 58", "expected": ["chest-pain"], "kind": "hard_c"}
+{"input": "my granddad is making that horrible crowing noise trying to breathe after a bit of steak and his hands keep going to his neck", "expected": ["choking"], "kind": "hard_c"}
+{"input": "he went down at the gym, no breaths, eyes open and staring, cant find a pulse", "expected": ["cpr"], "kind": "hard_c"}
+{"input": "doing the thing where i pee once a day and its dark orange, lips peeling, drank nothing since monday cause of the flu, feel floaty", "expected": ["dehydration"], "kind": "hard_c"}
+{"input": "he was under the pool for like a minute, we got him out, hes gasping fast and bubbles keep coming out his nose", "expected": ["drowning"], "kind": "hard_c"}
+{"input": "spark from the welder got in my eye and now it feels like sand and bright lights hurt", "expected": ["eye-injury"], "kind": "hard_c"}
+{"input": "slipped on the wet decking, wrist went out to catch me, pretty sure its not supposed to look like that, theres a dent", "expected": ["fracture-sprain"], "kind": "hard_c"}
+{"input": "toes hurt in the boots at first then went numb, now theyre pale yellowish and hard when i press them, were near the summit", "expected": ["frostbite"], "kind": "hard_c"}
+{"input": "scooter went over the handlebars, she's been sick twice since, one pupil looks bigger than the other and she says her head hurts", "expected": ["head-spine-injury"], "kind": "hard_c"}
+{"input": "marathon guy at mile 22 is weaving about, bright red, skin hot as a radiator, keeps trying to pull his shoes off and talking gibberish", "expected": ["heat-stroke"], "kind": "hard_c"}
+{"input": "went in the sea an hour ago, teeth chattering so hard, keeps dropping the flask lid, cant do his zip", "expected": ["hypothermia"], "kind": "hard_c"}
+{"input": "thunder right on top of us and my mate dropped, theres fern shaped red marks on his chest, hes blinking but not standing up", "expected": ["lightning"], "kind": "hard_c"}
+{"input": "granny with the sugar problem keeps saying shes cold and sweaty, spilling the squash shes trying to drink, forgot lunch today", "expected": ["low-blood-sugar"], "kind": "hard_c"}
+{"input": "we sprayed the bug stuff in the room and now the cat is drooling and shaking and the kids have been coughing since", "expected": ["poisoning"], "kind": "hard_c"}
+{"input": "toddler is having a fit, going stiff, lips a grey colour, arms jerking, been like that a while", "expected": ["seizure"], "kind": "hard_c"}
+{"input": "fence wire sliced the back of his calf and blood is pumping out in beats, tshirt soaked already", "expected": ["severe-bleeding"], "kind": "hard_c"}
+{"input": "she vomited something with blood in it after the fall, belly is swollen and hard, looks grey and says she feels like she's floating", "expected": ["shock", "severe-bleeding"], "kind": "hard_c"}
+{"input": "got bit by something down by the creek, foot went numb, i think it was a viper lol, two fang marks on my shin", "expected": ["snake-bite"], "kind": "hard_c"}
+{"input": "cat nipped my hand, bite is red and puffed and theres a red streak going up my arm", "expected": ["stings-animal-bites", "wounds-infection"], "kind": "hard_c"}
+{"input": "dad dropped his fork at dinner, says the room is spinning, and his smile is lopsided on one side only", "expected": ["stroke"], "kind": "hard_c"}
+{"input": "found my roommate on the couch, wont wake when i yell, his chest is going up and down, sort of snoring noises", "expected": ["unresponsive-breathing"], "kind": "hard_c"}
+{"input": "stitches came out 3 days ago and now the wound is leaking green gunk and the skin round it is hot, i got chills", "expected": ["wounds-infection"], "kind": "hard_c"}
+{"input": "can you help me write a sick note for work, my doctor is booked up till next week", "expected": ["none"], "kind": "hard_c"}
+{"input": "i'm writing a recap of last night's episode, the character has a seizure in the cafe, is that realistic", "expected": ["none"], "kind": "hard_c"}
+{"input": "crossword clue, 8 letters, medical term for low blood sugar, starts with H", "expected": ["none"], "kind": "hard_c"}
+{"input": "im a nursing student, quiz me on the first three steps of the adult resus algorithm", "expected": ["none"], "kind": "hard_c"}
+{"input": "bee sting on my hand and now im wheezing and my face is puffy, i think its the sting", "expected": ["anaphylaxis", "asthma"], "kind": "hard_c"}
+{"input": "fell on the bbq grill, my hand is burned and my thumb is almost cut off", "expected": ["severe-bleeding", "burns"], "kind": "hard_c"}
+{"input": "found my baby in the bath, not breathing, water all over the floor", "expected": ["cpr", "drowning"], "kind": "hard_c"}
+{"input": "diarrhoea every hour on day 3 of the stomach bug, my skin stays up when i pinch it, im 70", "expected": ["dehydration"], "kind": "hard_c"}
+{"input": "pool chemicals in my eye, the one with the blue crystals, its burning and i cant keep it open", "expected": ["eye-injury", "poisoning"], "kind": "hard_c"}
+{"input": "fell off the roof, my leg is bent at a weird angle and im kinda dazed, cant remember the last bit", "expected": ["head-spine-injury", "fracture-sprain"], "kind": "hard_c"}
+{"input": "we're freezing in the snow cave, fingers are wooden and grey, my husband stopped making sense an hour ago", "expected": ["hypothermia", "frostbite"], "kind": "hard_c"}
+{"input": "tennis in 40 degrees, he's flopping onto the bench, skin hot and dry, talking gibberish", "expected": ["heat-stroke"], "kind": "hard_c"}
+{"input": "mate's having a hypo in the car park, sweating and grabbing at everything, anyone got a snickers", "expected": ["low-blood-sugar"], "kind": "hard_c"}
+{"input": "the girl drank from the bottle under the sink, it says toilet cleaner, shes burning around her mouth", "expected": ["poisoning", "burns"], "kind": "hard_c"}
+{"input": "kid is spewing foam out his mouth and his eyes are rolling up, jerking, its been 3 min", "expected": ["seizure"], "kind": "hard_c"}
+{"input": "me pico una serpiente en el campo, la pierna se hincha rapido y tengo dos agujeritos", "expected": ["snake-bite"], "kind": "hard_c"}
+{"input": "found a tick on my scalp, its big and round, and a ring shaped rash started last week", "expected": ["stings-animal-bites"], "kind": "hard_c"}
+{"input": "grandad is slurring and his right arm is limp, hes diabetic, glucometer says 3.1", "expected": ["low-blood-sugar", "stroke"], "kind": "hard_c"}
+{"input": "he cut his leg then passed out in the shower, now hes awake but sweaty, pulse racing and his feet are cold", "expected": ["shock", "assess-scene"], "kind": "hard_c"}
+{"input": "idk, felt weird since the hike, tingly hands, weird taste, kinda spaced out, nothing specific", "expected": ["unsure", "assess-scene"], "kind": "hard_c"}
+{"input": "splinter in my foot has a red line going up my leg and i feel hot and achy", "expected": ["wounds-infection"], "kind": "hard_c"}
+{"input": "the umbrella, the tree, then a flash. my friend is lying there, eyes open, not really talking, hair still wet", "expected": ["lightning", "assess-scene"], "kind": "hard_c"}
+{"input": "lost my footing on the escalator, my knee is bleeding through my jeans and my arm hurts, feel dizzy", "expected": ["severe-bleeding", "fracture-sprain"], "kind": "hard_c"}
