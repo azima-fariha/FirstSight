@@ -6,23 +6,32 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# One switch: FIRSTLIGHT_BACKEND=ollama | requesty | lemonade. LLM_BASE_URL / LLM_MODEL /
-# LLM_API_KEY override the preset if set.
-PRESETS = {
-    "ollama":   {"base_url": "http://localhost:11434/v1", "model": "qwen3:4b-instruct", "key_env": None},
-    "requesty": {"base_url": "https://router.requesty.ai/v1", "model": os.getenv("REQUESTY_MODEL", "nebius/qwen/qwen3-30b-a3b-instruct-2507"), "key_env": "REQUESTY_API_KEY"},
-    # Same open weights as Ollama's qwen3:4b / qwen3:8b. Needs OPENROUTER_API_KEY.
-    "openrouter": {"base_url": "https://openrouter.ai/api/v1", "model": "qwen/qwen3-8b", "key_env": "OPENROUTER_API_KEY"},
-    "lemonade": {"base_url": "http://localhost:13305/api/v1", "model": "Qwen3-4B-GGUF", "key_env": None},
-}
-BACKEND = os.getenv("FIRSTLIGHT_BACKEND", "ollama")
-_p = PRESETS[BACKEND]
+# Load ROOT/.env (KEY=value lines) without overriding vars already set in the shell.
+_env = ROOT / ".env"
+if _env.is_file():
+    for _line in _env.read_text().splitlines():
+        _line = _line.strip()
+        if _line and not _line.startswith("#") and "=" in _line:
+            _k, _v = _line.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip().strip('"').strip("'"))
+
+# Run profiles live in ROOT/profiles.yaml. Pick one with PROFILE=<name> (shell or .env).
+# LLM_BASE_URL / LLM_MODEL / LLM_API_KEY still override the profile if set.
+import yaml
+_cfg = yaml.safe_load((ROOT / "profiles.yaml").read_text())
+PROFILE = os.getenv("PROFILE") or os.getenv("FIRSTLIGHT_BACKEND") or _cfg.get("default", "local")
+if PROFILE not in _cfg["profiles"]:
+    raise SystemExit(f"Unknown PROFILE {PROFILE!r}. Choose one of: {', '.join(_cfg['profiles'])}")
+_p = _cfg["profiles"][PROFILE]
+BACKEND = PROFILE
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", _p["base_url"])
 LLM_MODEL = os.getenv("LLM_MODEL", _p["model"])
-LLM_API_KEY = os.getenv("LLM_API_KEY") or (os.getenv(_p["key_env"]) if _p["key_env"] else None) or "local"
+LLM_API_KEY = os.getenv("LLM_API_KEY") or (os.getenv(_p["key_env"]) if _p.get("key_env") else None) or "local"
 LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
-# Qwen3 thinks by default; "/no_think" in the prompt turns it off (faster, label-only output).
-LLM_NO_THINK = os.getenv("LLM_NO_THINK", "1") == "1"
+# How to turn Qwen3 thinking off: "off" (model doesn't think), "reasoning_effort", or "prompt" (/no_think).
+NO_THINK = str(os.getenv("LLM_NO_THINK_MODE", _p.get("no_think", "off")))
+if NO_THINK in ("False", "false"):  # YAML reads bare `off` as False
+    NO_THINK = "off"
 
 
 # In-repo corpus (repo/corpus) first, then a sibling first-aid-ai clone.

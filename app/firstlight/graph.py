@@ -5,9 +5,12 @@ Model calls: classify (text -> protocol id) and map_answer (reply -> listed key)
 shown to the user is corpus text or the fixed 112 banner from redflags.py.
 """
 from __future__ import annotations
+import re
+import time
 from typing import Optional, TypedDict
 from langgraph.graph import StateGraph, START, END
-from . import kb, llm, prompts, redflags
+from . import kb, llm, person, prompts, redflags
+from .log import log, short
 
 
 class State(TypedDict, total=False):
@@ -25,6 +28,8 @@ class State(TypedDict, total=False):
     retry: bool
     handoff_say: Optional[str]
     response: dict
+    off_topic: bool
+    who: Optional[str]          # "self" | "other" | None (unknown -> helper wording)
 
 
 TAP_SYNONYMS = {"not sure": "unsure", "unsure": "unsure", "don't know": "unsure", "dont know": "unsure",
@@ -56,7 +61,7 @@ def _current(s: State) -> Optional[dict]:
 # ---------- nodes ----------
 
 def red_flag_check(s: State) -> State:
-    out: State = {"pending_switch": None, "red_flag_protocol": None, "retry": False, "handoff_say": None,
+    out: State = {"pending_switch": None, "red_flag_protocol": None, "off_topic": False, "retry": False, "handoff_say": None,
                   "mapped_key": None, "classified_as": None}
     cur = _current(s)
     if cur and cur["type"] == "end":
@@ -64,9 +69,11 @@ def red_flag_check(s: State) -> State:
         out.update(protocol_id=None, node_id=None)
         cur = None
     if exact_tap(cur, s.get("text", "")):
+        log.info("      button tap, skipping red-flag scan")
         return out
     hit = redflags.check(s.get("text", ""))
     if hit:
+        log.info("      RED FLAG %r -> protocol %s", hit["sign"], hit["protocol"])
         out["escalated"] = True
         out["red_flag"] = hit["sign"]
         # First turn: a red flag with a life-saving protocol (cpr, severe-bleeding, ...) goes
@@ -95,15 +102,59 @@ def switch(s: State) -> State:
             "path": s.get("path", []) + [f"{pid}/{start}"], "pending_switch": None}
 
 
+_STOP = set("a an the and or but is are was were be been my his her their our your i me he she they it its "
+             "to of in on at for with from up down out not no can't cant won't wont don't dont just very so this that "
+             "what how who why when where".split())
+_MED_EXTRA = ("help hurt hurts pain ache sick ill injur wound bleed blood cut broke broken fell fall faint dizzy breath "
+              "burn bite bit sting stung swallow poison vomit fever cold hot chest head neck back arm leg hand foot eye "
+              "baby child emergency accident unconscious collapse seizure allerg asthma diabet sugar drown chok "
+              "snake bee wasp dog swollen swell rash numb weak confused shock heart stroke").split()
+
+
+def _medical_vocab() -> set:
+    words = set(_MED_EXTRA)
+    for p in kb.protocols().values():
+        for ph in p["match"]["phrases"] + [p["title"]]:
+            for w in re.findall(r"[a-z']+", ph.lower()):
+                if len(w) > 3 and w not in _STOP:
+                    words.add(w[:5])
+    return words
+
+
+_MED_VOCAB: set = set()
+
+
+def looks_medical(text: str) -> bool:
+    """Cheap backstop for the classifier: does the text share any word stem with first aid?"""
+    global _MED_VOCAB
+    if not _MED_VOCAB:
+        _MED_VOCAB = _medical_vocab()
+    for w in re.findall(r"[a-z']+", (text or "").lower()):
+        if any(w.startswith(m) for m in _MED_VOCAB if len(m) <= len(w)):
+            return True
+    return False
+
+
 def classify_text(text: str) -> str:
     sys_, user = prompts.classify_messages(text)
     raw = llm.chat(sys_, user, max_tokens=24).strip().strip('"`.').lower()
-    raw = raw.split()[0] if raw else "unsure"
-    return raw if raw in kb.protocols() else "unsure"
+    raw = raw.split()[0].strip('"`.,:;*') if raw else "unsure"
+    if raw == "none":
+        return "none"
+    label = raw if raw in kb.protocols() else "unsure"
+    if label == "unsure" and not looks_medical(text):
+        return "none"
+    log.info("      classify %r -> %s%s", short(text, 60), label, "" if label == raw else f" (model said {raw!r})")
+    return label
 
 
 def classify(s: State) -> State:
     label = classify_text(s.get("text", ""))
+    if label == "none" and not s.get("escalated"):
+        # Not a first-aid message: don't start a protocol, ask again.
+        return {"classified_as": label, "off_topic": True, "protocol_id": None, "node_id": None}
+    if label == "none":
+        label = "unsure"
     pid = label if label != "unsure" else (s.get("red_flag_protocol") or kb.START_PROTOCOL)
     start = kb.get(pid)["start"]
     return {"classified_as": label, "protocol_id": pid, "node_id": start,
@@ -113,15 +164,20 @@ def classify(s: State) -> State:
 def map_reply(n: dict, text: str) -> Optional[str]:
     key = exact_tap(n, text)
     if key:
+        log.info("      tap %r -> %s", short(text, 40), key)
         return key
     opts = kb.options(n)
     if n["type"] == "procedure":
+        log.info("      procedure step, any reply -> done")
         return "done"  # any typed reply on a step sheet moves on
     sys_, user = prompts.map_messages(n.get("ask", ""), opts, text)
     raw = llm.chat(sys_, user, max_tokens=16).strip().strip('"`.').lower()
-    raw = raw.split()[0] if raw else ""
+    raw = raw.split()[0].strip('"`.,:;*') if raw else ""
     keys = {o["key"] for o in opts}
-    return raw if raw in keys else None
+    key = raw if raw in keys else None
+    log.info("      map %r on %r %s -> %s%s", short(text, 40), short(n.get("ask", ""), 40), sorted(keys), key,
+             "" if key == raw else f" (model said {raw!r})")
+    return key
 
 
 def map_answer(s: State) -> State:
@@ -138,6 +194,8 @@ def map_answer(s: State) -> State:
 
 def resolve(s: State) -> State:
     """Follow handoffs into the target protocol's start node."""
+    if s.get("off_topic"):
+        return {}
     out: State = {}
     pid, nid, path = s["protocol_id"], s["node_id"], list(s.get("path", []))
     say = None
@@ -153,7 +211,17 @@ def resolve(s: State) -> State:
     return out
 
 
+OFF_TOPIC_SAY = ("I can only help with first aid and emergencies. Tell me what happened to "
+                 "you or someone near you, or tap the closest match.")
+
+
 def render(s: State) -> State:
+    if s.get("off_topic"):
+        return {"response": {"type": "off_topic", "escalate": False, "banner": None, "red_flag": None,
+                             "protocol": {"id": None, "title": "FirstLight", "urgency": None},
+                             "node_id": None, "handoff_say": None, "retry": False, "ask": None, "help": None,
+                             "options": [], "title": None, "steps": None, "say": OFF_TOPIC_SAY,
+                             "never_do": None, "evacuate_if": None}}
     p = kb.get(s["protocol_id"])
     n = kb.node(s["protocol_id"], s["node_id"])
     esc = bool(s.get("escalated"))
@@ -171,11 +239,24 @@ def render(s: State) -> State:
     return {"response": r}
 
 
+_QUIET = {"path", "response", "text", "session_id"}
+
+
+def _logged(name, fn):
+    def run(s: State) -> State:
+        t0 = time.perf_counter()
+        out = fn(s)
+        bits = [f"{k}={v}" for k, v in out.items() if k not in _QUIET and v not in (None, False, s.get(k))]
+        log.info("  %-14s %4.0f ms  %s", name, (time.perf_counter() - t0) * 1000, " ".join(bits))
+        return out
+    return run
+
+
 def build():
     g = StateGraph(State)
     for name, fn in [("red_flag_check", red_flag_check), ("switch", switch), ("classify", classify),
                      ("map_answer", map_answer), ("resolve", resolve), ("render", render)]:
-        g.add_node(name, fn)
+        g.add_node(name, _logged(name, fn))
     g.add_edge(START, "red_flag_check")
     g.add_conditional_edges("red_flag_check", route, ["switch", "classify", "map_answer"])
     for n in ("switch", "classify", "map_answer"):
@@ -189,11 +270,22 @@ GRAPH = build()
 _SESSIONS: dict[str, State] = {}
 
 
-def ask(session_id: str, text: str) -> dict:
+def ask(session_id: str, text: str, who: Optional[str] = None) -> dict:
+    """who: 'self' | 'other' | None. None keeps the session's value, or detects it from the
+    first message ("I cut my leg" -> self)."""
     prev = _SESSIONS.get(session_id, {"session_id": session_id, "path": [], "escalated": False})
+    if who in ("self", "other"):
+        prev = {**prev, "who": who}
+    elif not prev.get("who") and not prev.get("protocol_id"):
+        prev = {**prev, "who": person.detect(text)}
+    log.info("▶ [%s] %r  (at %s/%s)", session_id[-6:], short(text, 80), prev.get("protocol_id"), prev.get("node_id"))
+    t0 = time.perf_counter()
     state = GRAPH.invoke({**prev, "text": text})
     _SESSIONS[session_id] = state
-    return {**state["response"], "path": state.get("path", [])}
+    r = state["response"]
+    log.info("◀ %s  %s/%s%s%s  %.0f ms total", r["type"], r["protocol"]["id"], r["node_id"],
+             "  ESCALATE" if r["escalate"] else "", "  RETRY" if r["retry"] else "", (time.perf_counter() - t0) * 1000)
+    return {**person.render(state["response"], state.get("who")), "path": state.get("path", [])}
 
 
 def reset(session_id: str) -> None:

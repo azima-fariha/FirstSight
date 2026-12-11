@@ -27,7 +27,7 @@ def as_list(x):
 def ev_classify(c):
     got = graph.classify_text(c["input"])
     exp = as_list(c["expected"])
-    return {"Is the output an allowed protocol id or unsure?": got in kb.protocols() or got == "unsure",
+    return {"Is the output an allowed protocol id, unsure or none?": got in kb.protocols() or got in ("unsure", "none"),
             "Is it one of the labeled protocols?": got in exp}, {"got": got}
 
 
@@ -53,10 +53,11 @@ def ev_e2e(c):
     r = graph.ask(sid, c["input"])
     banner_seen = r["escalate"]
     first_protocol = r["protocol"]["id"]
-    # Red-flag fast path: going straight to the life-saving protocol replaces the labeled path.
+    # Acceptable alternative protocol (red-flag fast path, or another valid label): the labeled
+    # path no longer applies, so only protocol choice and banner are checked.
     if c.get("protocol_ok") and first_protocol != c["protocol"] and first_protocol in c["protocol_ok"]:
         graph._SESSIONS.pop(sid, None)
-        return {"Did it go straight to the life-saving protocol?": True,
+        return {"Did it pick an acceptable protocol?": True,
                 "Was the 112 banner shown?": banner_seen}, {"first_protocol": first_protocol}
     replies = list(c.get("replies") or c["answers"])
     retries = 0
@@ -88,12 +89,43 @@ def ev_e2e(c):
     return q, {"path": st["path"], "first_protocol": first_protocol}
 
 
-SUITES = {"classify": ev_classify, "map_answer": ev_map_answer, "red_flag": ev_red_flag, "e2e": ev_e2e}
+def ev_who(c):
+    from firstlight import person
+    got = person.detect(c["input"])
+    return {"Is who-is-hurt detected as labeled (self / other / unknown)?": got == c["who"]}, {"got": got}
+
+
+def ev_self_copy(c):
+    """Self-mode copy for one node: no helper wording left in lines the injured person reads."""
+    from firstlight import person
+    import re
+    n = kb.node(c["protocol"], c["node"])
+    p = kb.get(c["protocol"])
+    r = {"protocol": {"id": p["id"]}, "ask": n.get("ask"), "help": n.get("help"), "say": n.get("say"),
+         "title": n.get("title"), "steps": n.get("steps"), "options": kb.options(n),
+         "never_do": p.get("never_do"), "evacuate_if": p.get("evacuate_if")}
+    out = person.render(r, "self")
+    if p["id"] in person.HELPER_ONLY:
+        return {"Does a helper-only protocol show the show-someone note?": bool(out.get("helper_note"))}, {}
+    texts = [out.get(k) or "" for k in ("ask", "help", "say", "title")]
+    texts += [s["do"] for s in (out.get("steps") or []) if not s.get("helper")]
+    texts += [x for s in (out.get("steps") or []) for x in (s.get("why") or "", s.get("improvise") or "")]
+    texts += [o["label"] for o in out.get("options") or []]
+    bad = re.compile(r"\b(your friend|they|them|their|themselves|you is|you has|is you|lay you|roll you)\b", re.I)
+    left = [t for t in texts if bad.search(t)]
+    return {"Is the self-mode copy free of helper wording?": not left}, {"left": left}
+
+
+SUITES = {"classify": ev_classify, "map_answer": ev_map_answer, "red_flag": ev_red_flag, "e2e": ev_e2e,
+          "who": ev_who, "self_copy": ev_self_copy}
 
 
 def load_cases(suite):
     f = CASES / f"{suite}.jsonl"
     cases = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+    if suite == "self_copy" and not cases:  # every node of every protocol
+        cases = [{"protocol": pid, "node": nid} for pid, p in kb.protocols().items()
+                 for nid, n in p["nodes"].items() if n["type"] != "handoff"]
     if suite == "e2e" and not cases:  # fall back to the corpus's own labeled scenarios, tap replies
         sc = yaml.safe_load((config.KB_DIR / "tests" / "scenarios.yaml").read_text())["scenarios"]
         cases = sc

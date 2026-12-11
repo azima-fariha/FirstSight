@@ -1,0 +1,34 @@
+# Run profiles. Pick one with PROFILE=<name> (shell or .env), or ./run.sh <name>.
+# Keys never go here: key_env names the variable in .env that holds the key.
+# no_think: how to switch Qwen3 thinking off -> off (model doesn't think),
+#           reasoning_effort (Ollama qwen3:8b), prompt (append /no_think).
+default: local
+
+profiles:
+  local:            # Ollama on this machine. firstlight-4b = qwen3:4b-instruct pinned to a 4k
+    base_url: http://localhost:11434/v1   # context (ollama/*.Modelfile); run.sh creates it.
+    model: firstlight-4b
+    no_think: off
+  remote:           # Featherless, same weights as qwen3:4b-instruct
+    base_url: https://api.featherless.ai/v1
+    model: Qwen/Qwen3-4B-Instruct-2507
+    key_env: FEATHERLESS_API_KEY
+    no_think: off
+  local-8b:
+    base_url: http://localhost:11434/v1
+    model: firstlight-8b
+    no_think: reasoning_effort
+  remote-8b:
+    base_url: https://api.featherless.ai/v1
+    model: Qwen/Qwen3-8B
+    key_env: FEATHERLESS_API_KEY
+    no_think: prompt
+  requesty:
+    base_url: https://router.requesty.ai/v1
+    model: nebius/qwen/qwen3-30b-a3b-instruct-2507
+    key_env: REQUESTY_API_KEY
+    no_think: prompt
+  lemonade:
+    base_url: http://localhost:13305/api/v1
+    model: Qwen3-4B-GGUF
+    no_think: prompt

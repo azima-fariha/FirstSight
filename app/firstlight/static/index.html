@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>FirstLight · offline first aid</title>
+<link rel="stylesheet" href="static/app.css">
+<script src="static/app.js"></script>
+<script defer src="static/vendor/alpine.min.js"></script>
+</head>
+<body>
+<div class="app" x-data="fl()" x-cloak>
+
+<!-- SETUP / MEDICAL PROFILE -->
+<template x-if="screen === 'setup'">
+<div class="screen">
+  <div class="row between" style="height:48px">
+    <button class="icon-btn" aria-label="Back" @click="back()" x-html="svg('back',22,2.6)"></button>
+    <div class="status"><span class="dot"></span>Ready offline</div>
+  </div>
+  <div class="kicker" style="color:var(--green)">SET UP ONCE</div>
+  <h1 style="font-size:36px">Get ready before you need it</h1>
+  <div class="lead">The AI model and first-aid content run on this device. No internet needed.</div>
+  <div class="card">
+    <div class="row between"><b style="font-size:17px">Medical profile</b><span style="font-size:12px;font-weight:700;color:var(--mute)">Shared only in handoff</span></div>
+    <template x-for="p in profile" :key="p.k">
+      <label class="kv"><span x-text="p.k"></span><input x-model="p.v" placeholder="—"></label>
+    </template>
+  </div>
+  <div class="spacer"></div>
+  <button class="mid g" @click="saveProfile()">Save · works offline</button>
+</div>
+</template>
+
+<!-- HOME / LAUNCH -->
+<template x-if="screen === 'home'">
+<div class="screen" style="gap:20px">
+  <div class="row between" style="height:48px">
+    <div class="status"><span class="dot"></span>Ready offline</div>
+    <button class="icon-btn" aria-label="Edit medical profile" @click="screen='setup'" x-html="svg('user',22)"></button>
+  </div>
+  <h1>Someone hurt?<br><span style="color:var(--red)">Start here.</span></h1>
+  <div class="sos-wrap"><div class="sos"><span class="ring"></span>
+    <button @click="startEmergency()"><span x-html="svg('heart',52,2.4)"></span><span>Emergency<br>mode</span></button>
+  </div></div>
+  <div style="text-align:center;font-size:15px;font-weight:700;color:var(--mute)">Tap to start. No login, no internet needed.</div>
+</div>
+</template>
+
+<!-- shared emergency top bar -->
+<template x-if="['safety','unsafe','pick'].includes(screen)">
+  <div class="row between" style="height:48px;margin-bottom:16px">
+    <button class="icon-btn" aria-label="Back" @click="back()" x-html="svg('back',22,2.6)"></button>
+    <div class="pill em">EMERGENCY MODE</div>
+    <button class="icon-btn" :class="voice && 'on'" :aria-label="voice ? 'Turn voice off' : 'Turn voice on'" @click="toggleVoice()" x-html="svg(voice ? 'voiceOn' : 'voiceOff',22)"></button>
+  </div>
+</template>
+
+<!-- SAFETY -->
+<template x-if="screen === 'safety'">
+<div class="screen">
+  <div class="step-ic" style="width:72px;height:72px;border-radius:36px;background:var(--cyan)" x-html="svg('shield',36)"></div>
+  <h1 style="font-size:44px">Is the scene safe?</h1>
+  <div class="lead" style="font-size:18px">Look around for traffic, fire or smoke, electrical wires, deep water or falling objects.</div>
+  <div class="spacer"></div>
+  <button class="big g" @click="markSafe()">Yes, it's safe</button>
+  <button class="big r" @click="markUnsafe()">No, it's not safe</button>
+</div>
+</template>
+
+<!-- UNSAFE -->
+<template x-if="screen === 'unsafe'">
+<div class="screen">
+  <div class="step-ic" style="width:72px;height:72px;border-radius:36px;background:var(--red)" x-html="svg('alert',36)"></div>
+  <h1 style="font-size:44px">Get to safety first</h1>
+  <template x-for="(t,i) in ['Stop. Do not rush in. Move yourself away from the danger.','Remove the danger only if you can do it without risk.','Talk to them from a safe place and call for help if you can.']">
+    <div class="card" style="flex-direction:row;gap:14px;align-items:flex-start;border-radius:24px;padding:16px 18px">
+      <div class="sc-ic" style="width:32px;height:32px;background:var(--red);font-weight:900;flex:none" x-text="i+1"></div>
+      <div style="font-size:18px;line-height:1.35;font-weight:800;padding-top:3px" x-text="t"></div>
+    </div>
+  </template>
+  <div class="spacer"></div>
+  <button class="big g" @click="nowSafe()">We're safe now</button>
+</div>
+</template>
+
+<!-- PICK SCENARIO -->
+<template x-if="screen === 'pick'">
+<div class="screen" style="gap:14px">
+  <h1>What happened?</h1>
+  <div style="display:flex;gap:10px" role="group" aria-label="Who is hurt">
+    <button class="mid" style="flex:1" :class="who === 'self' ? 'w' : 'd'" @click="setWho('self')">It's me</button>
+    <button class="mid" style="flex:1" :class="who === 'other' ? 'w' : 'd'" @click="setWho('other')">Someone else</button>
+  </div>
+  <div class="note" x-show="notice" x-text="notice"></div>
+  <div class="lead" style="font-size:16px">Tap the closest match, or describe it.</div>
+  <div class="grid2">
+    <template x-for="c in cards" :key="c.label">
+      <button class="sc-card" @click="pick(c)" :disabled="loading">
+        <span class="sc-ic" :style="'background:' + c.color" x-html="svg(c.icon,24,2.3)"></span>
+        <span class="l" x-text="c.label"></span>
+      </button>
+    </template>
+  </div>
+  <form class="input-row" @submit.prevent="sendText()">
+    <input x-model="text" placeholder="Describe what you see…" aria-label="Describe what happened" :disabled="loading">
+    <button :disabled="loading">Go</button>
+  </form>
+  <div class="loading" x-show="loading"><span class="bars"><i></i><i></i><i></i><i></i></span>Thinking on-device…</div>
+  <div class="err" x-show="error" x-text="error"></div>
+</div>
+</template>
+
+<!-- GUIDE (renders the /ask response) -->
+<template x-if="screen === 'guide' && r">
+<div class="screen" style="gap:14px">
+  <div class="row between" style="height:48px;gap:12px">
+    <button class="icon-btn" aria-label="Exit" @click="endSession()" x-html="svg('x',20,2.4)"></button>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center">
+      <div style="font-size:17px;font-weight:800" x-text="r.protocol.title"></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--green)"><span class="dot"></span>Offline · On-device AI</div>
+    </div>
+    <button class="icon-btn" :class="voice && 'on'" :aria-label="voice ? 'Turn voice off' : 'Turn voice on'" @click="toggleVoice()" x-html="svg(voice ? 'voiceOn' : 'voiceOff',22)"></button>
+  </div>
+
+  <!-- Red-flag banner: always shown above the guidance, never instead of it. -->
+  <div class="banner" role="status" x-show="r.escalate" x-text="r.banner"></div>
+  <div class="note" x-show="r.handoff_say" x-text="r.handoff_say"></div>
+  <div class="note" x-show="r.helper_note" x-text="r.helper_note"></div>
+  <div class="note" x-show="r.retry">Sorry, I didn't get that. Tap one of the answers.</div>
+
+  <!-- PROCEDURE: one step at a time -->
+  <template x-if="r.type === 'procedure'">
+    <div class="screen" style="gap:14px">
+      <div class="segs"><template x-for="(s,i) in steps"><span :style="'background:' + (i < step ? accent : (i === step ? '#fff' : '#3A3A3C'))"></span></template></div>
+      <div class="main-card">
+        <div class="row between">
+          <div class="step-ic" :style="'background:' + accent" x-html="svg(isCpr ? 'heart' : pIcon,32)"></div>
+          <div style="font-size:15px;font-weight:800;letter-spacing:.5px" :style="'color:' + accent" x-text="'STEP ' + (step+1) + ' / ' + steps.length"></div>
+        </div>
+        <div class="kicker" style="color:var(--mute)" x-text="(r.title || '').toUpperCase()"></div>
+        <div class="kicker" style="color:var(--orange)" x-show="cur.helper">ASK SOMEONE NEARBY TO</div>
+        <div class="step-text" x-text="cur.do"></div>
+        <div class="step-sub" x-show="cur.why" x-text="cur.why"></div>
+        <div class="improv" x-show="cur.improvise" x-text="cur.improvise"></div>
+        <div class="visual" x-show="hasTimer || isCpr">
+          <template x-if="isCpr">
+            <div class="cpr">
+              <div class="beat-wrap"><span class="rip"></span><span class="beat"><b x-text="beatNo"></b><small>/ 30</small></span></div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <div style="font-size:34px;font-weight:900;line-height:1">110</div>
+                <div style="font-size:13px;font-weight:700;color:var(--mute)">per minute</div>
+                <div style="font-size:13px;font-weight:700;color:var(--mute)">5–6 cm deep</div>
+                <div style="font-size:13px;font-weight:700;color:var(--yellow)">Push to the beat</div>
+              </div>
+            </div>
+          </template>
+          <template x-if="hasTimer && !isCpr">
+            <div class="timer">
+              <svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="#3A3A3C" stroke-width="14"></circle>
+                <circle cx="80" cy="80" r="68" fill="none" :stroke="accent" stroke-width="14" stroke-linecap="round" stroke-dasharray="427.3" :stroke-dashoffset="ringOffset"></circle>
+              </svg>
+              <div class="t"><b x-text="timerText"></b><small>Keep going</small></div>
+            </div>
+          </template>
+        </div>
+        <div class="spacer"></div>
+        <div class="voice-ind" x-show="voice"><span class="bars"><i></i><i></i><i></i><i></i></span>Reading aloud · hands free</div>
+      </div>
+      <div class="checkin">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><div class="lbl">Next check-in</div><div class="val" x-text="reassessText"></div></div>
+        <button class="sm c" @click="openCheckin()">Check now</button>
+        <button class="sm w" @click="openHandoff()">Handoff</button>
+      </div>
+      <div class="nav">
+        <button class="prev" aria-label="Previous step" @click="prev()" :disabled="step === 0" x-html="svg('back',26,2.6)"></button>
+        <button class="mid next" :style="'background:' + accent" @click="next()" :disabled="loading" x-text="loading ? '…' : nextLabel"></button>
+      </div>
+    </div>
+  </template>
+
+  <!-- QUESTION / CHOICE -->
+  <template x-if="r.type === 'question' || r.type === 'choice'">
+    <div class="screen" style="gap:14px">
+      <div class="main-card" style="flex:none">
+        <div class="kicker" :style="'color:' + accent">QUICK CHECK</div>
+        <div class="step-text" style="font-size:32px" x-text="r.ask"></div>
+        <div class="step-sub" x-show="r.help" x-text="r.help"></div>
+      </div>
+      <div class="opt-list">
+        <template x-for="o in r.options" :key="o.key">
+          <button @click="tap(o)" :disabled="loading"
+            :style="'background:' + ({yes:'#A3F33A', no:'#FF375F', unsure:'#2C2C2E'}[o.key] || '#fff') + (o.key === 'unsure' ? ';color:#fff' : '')"
+            x-text="o.label"></button>
+        </template>
+      </div>
+      <form class="input-row" @submit.prevent="sendText()">
+        <input x-model="text" placeholder="Or say what you see…" :disabled="loading">
+        <button :disabled="loading">Send</button>
+      </form>
+      <div class="spacer"></div>
+      <div class="checkin">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><div class="lbl">Next check-in</div><div class="val" x-text="reassessText"></div></div>
+        <button class="sm c" @click="openCheckin()">Check now</button>
+        <button class="sm w" @click="openHandoff()">Handoff</button>
+      </div>
+    </div>
+  </template>
+
+  <!-- END: keep caring -->
+  <template x-if="r.type === 'end'">
+    <div class="screen" style="gap:14px">
+      <div class="main-card" style="flex:none">
+        <div class="kicker" style="color:var(--green)">STEPS DONE · KEEP CARING</div>
+        <div class="step-text" x-text="r.say || 'Stay with them and keep watching.'"></div>
+      </div>
+      <div class="card" x-show="r.evacuate_if && r.evacuate_if.length">
+        <div class="kicker" style="color:var(--orange)">GET THEM TO A DOCTOR IF</div>
+        <ul class="plain"><template x-for="x in r.evacuate_if"><li x-text="x"></li></template></ul>
+      </div>
+      <div class="card" x-show="r.never_do && r.never_do.length">
+        <div class="kicker" style="color:var(--red)">NEVER</div>
+        <ul class="plain"><template x-for="x in r.never_do"><li x-text="x"></li></template></ul>
+      </div>
+      <div class="spacer"></div>
+      <div class="nav">
+        <button class="mid d" style="flex:1" @click="newCase()">New problem</button>
+        <button class="mid w" style="flex:1" @click="helpHere()">Help is here</button>
+      </div>
+    </div>
+  </template>
+
+  <div class="loading" x-show="loading"><span class="bars"><i></i><i></i><i></i><i></i></span>Thinking on-device…</div>
+  <div class="err" x-show="error" x-text="error"></div>
+</div>
+</template>
+
+<!-- HANDOFF -->
+<template x-if="screen === 'handoff'">
+<div class="screen" style="gap:14px">
+  <div class="row between" style="height:48px">
+    <button class="icon-btn" aria-label="Back to guide" @click="screen = r ? 'guide' : 'pick'" x-html="svg('back',22,2.6)"></button>
+    <div style="font-size:17px;font-weight:900">Handoff summary</div>
+    <div style="width:44px"></div>
+  </div>
+  <div class="card" style="gap:6px">
+    <div class="kicker" style="font-size:12px;color:var(--mute)">FOR RESPONDERS</div>
+    <div style="font-size:28px;font-weight:900" :style="'color:' + accent" x-text="r ? r.protocol.title : 'Emergency'"></div>
+    <div style="display:flex;gap:18px;font-size:14px;font-weight:700;color:var(--mute)"><span x-text="'Started ' + clock(emStart)"></span><span x-text="'Elapsed ' + fmt((now - emStart)/1000)"></span></div>
+    <div style="font-size:14px;font-weight:700" x-text="'Last check-in: ' + lastStatus"></div>
+    <div style="font-size:14px;font-weight:800;color:var(--red)" x-show="r && r.escalate" x-text="'Red flag: ' + (r && r.red_flag || '')"></div>
+  </div>
+  <div class="card" style="padding:14px 18px;gap:8px" x-show="filledProfile().length">
+    <template x-for="p in filledProfile()" :key="p.k"><div class="kv" style="border:0;padding:0;font-size:14px"><span x-text="p.k"></span><span x-text="p.v"></span></div></template>
+  </div>
+  <div class="kicker" style="font-size:12px;color:var(--mute)">TIMELINE</div>
+  <div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px">
+    <template x-for="(e,i) in log" :key="i">
+      <div class="tl"><div class="t" x-text="e.t"></div><span class="d" :style="'background:' + e.c"></span><div class="x" x-text="e.text"></div></div>
+    </template>
+  </div>
+  <div class="nav">
+    <button class="mid d" style="width:110px" @click="endSession()">End</button>
+    <button class="mid w" style="flex:1" @click="screen = r ? 'guide' : 'pick'">Back to guide</button>
+  </div>
+</div>
+</template>
+
+<!-- CHECK-IN SHEET -->
+<template x-if="sheet && screen === 'guide'">
+  <div class="sheet-bg">
+    <div class="sheet" role="dialog" aria-label="Check-in">
+      <template x-if="sheet === 'q1'">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="kicker" style="color:var(--cyan)">CHECK-IN · EVERY 3 MIN</div>
+          <div style="font-size:34px;line-height:1.15;font-weight:900" x-text="checkinQ"></div>
+          <div class="lead" style="font-size:16px" x-text="isSelf ? 'Tap No if you feel faint, worse, or short of breath.' : 'Watch the chest rise for up to 10 seconds.'"></div>
+          <div style="display:flex;gap:12px">
+            <button class="big g" style="height:72px" @click="breathingYes()">Yes</button>
+            <button class="big r" style="height:72px" @click="breathingNo()">No</button>
+          </div>
+        </div>
+      </template>
+      <template x-if="sheet === 'care'">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="kicker" style="color:var(--green)">STABLE · KEEP CARING</div>
+          <div style="font-size:30px;line-height:1.2;font-weight:900">While you wait for help</div>
+          <div class="grid2" style="gap:10px">
+            <div class="tile"><b style="color:var(--orange)">Keep warm</b><small x-text="isSelf ? 'Cover up, insulate from the ground' : 'Cover them, insulate from the ground'"></small></div>
+            <div class="tile"><b style="color:var(--cyan)">No food</b><small>Nothing to eat or drink</small></div>
+            <div class="tile"><b style="color:var(--green)">Stay still</b><small x-text="isSelf ? 'Don\'t move unless needed' : 'Don\'t move them unless needed'"></small></div>
+            <div class="tile"><b style="color:var(--red)">Watch for shock</b><small>Cold pale skin, fast breathing, confusion</small></div>
+          </div>
+          <div style="display:flex;gap:12px">
+            <button class="mid d" style="flex:1" @click="helpHere()">Help is here</button>
+            <button class="mid w" style="flex:1" @click="sheet = null">Keep going</button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>
+
+</div>
+</body>
+</html>

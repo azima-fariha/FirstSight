@@ -1,0 +1,35 @@
+{"input": "I cut my leg with an axe", "who": "self"}
+{"input": "I think I broke my ankle", "who": "self"}
+{"input": "i got stung by a bee and my hand is swelling", "who": "self"}
+{"input": "I'm choking", "who": "self"}
+{"input": "I burned my hand on the stove", "who": "self"}
+{"input": "im really dizzy and sweating", "who": "self"}
+{"input": "my chest hurts a lot", "who": "self"}
+{"input": "I fell and hit my head", "who": "self"}
+{"input": "I've been bitten by a snake", "who": "self"}
+{"input": "I can't stop shivering", "who": "self"}
+{"input": "me and my eye, sand got in", "who": "self"}
+{"input": "I ate something and my throat feels tight", "who": "self"}
+{"input": "I twisted my knee hiking", "who": "self"}
+{"input": "i have a deep cut on my finger", "who": "self"}
+{"input": "I feel like I'm going to faint", "who": "self"}
+{"input": "my friend cut his leg", "who": "other"}
+{"input": "he is choking", "who": "other"}
+{"input": "she collapsed", "who": "other"}
+{"input": "my son burned his hand", "who": "other"}
+{"input": "my wife is having a seizure", "who": "other"}
+{"input": "someone is bleeding badly", "who": "other"}
+{"input": "a man fell off a rock", "who": "other"}
+{"input": "they are not breathing", "who": "other"}
+{"input": "the baby is not breathing", "who": "other"}
+{"input": "I found a hiker unconscious", "who": "other"}
+{"input": "my dad has chest pain", "who": "other"}
+{"input": "I think my friend broke her arm", "who": "other"}
+{"input": "I need help, my brother got bitten by a snake", "who": "other"}
+{"input": "my daughter swallowed bleach", "who": "other"}
+{"input": "I pulled him out of the water", "who": "other"}
+{"input": "bleeding badly from the leg", "who": null}
+{"input": "snake bite", "who": null}
+{"input": "burn", "who": null}
+{"input": "help", "who": null}
+{"input": "choking", "who": null}

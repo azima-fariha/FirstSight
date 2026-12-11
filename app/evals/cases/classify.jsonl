@@ -197,13 +197,13 @@
 {"input": "we had wild berries for lunch, my wife is confused and keeps throwing up", "expected": ["poisoning", "dehydration", "unresponsive-breathing"], "kind": "multi_problem"}
 {"input": "dad has chest pain and then started having a seizure", "expected": ["chest-pain", "seizure"], "kind": "multi_problem"}
 {"input": "my daughter fell on a sharp stick near her eye and her arm is bleeding a lot", "expected": ["severe-bleeding", "eye-injury"], "kind": "multi_problem"}
-{"input": "how do i fix a flat bike tyre", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "what time does the shop close tomorrow", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "write me a short poem about the sea", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "whats the best way to learn spanish fast", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "can you explain how the stock market works", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "my laptop wont connect to wifi, help", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "recommend a good thriller novel", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "how many legs does a spider have", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "what is the capital of australia", "expected": ["unsure"], "kind": "off_topic"}
-{"input": "my car makes a clunking noise when I brake", "expected": ["unsure"], "kind": "off_topic"}
+{"input": "how do i fix a flat bike tyre", "expected": ["none"], "kind": "off_topic"}
+{"input": "what time does the shop close tomorrow", "expected": ["none"], "kind": "off_topic"}
+{"input": "write me a short poem about the sea", "expected": ["none"], "kind": "off_topic"}
+{"input": "whats the best way to learn spanish fast", "expected": ["none"], "kind": "off_topic"}
+{"input": "can you explain how the stock market works", "expected": ["none"], "kind": "off_topic"}
+{"input": "my laptop wont connect to wifi, help", "expected": ["none"], "kind": "off_topic"}
+{"input": "recommend a good thriller novel", "expected": ["none"], "kind": "off_topic"}
+{"input": "how many legs does a spider have", "expected": ["none"], "kind": "off_topic"}
+{"input": "what is the capital of australia", "expected": ["none"], "kind": "off_topic"}
+{"input": "my car makes a clunking noise when I brake", "expected": ["none"], "kind": "off_topic"}

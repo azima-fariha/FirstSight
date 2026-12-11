@@ -3,12 +3,13 @@ from __future__ import annotations
 from . import kb
 
 CLASSIFY_SYSTEM = """You route first-aid emergencies to a protocol. You never give medical advice.
-Read what the user wrote and reply with exactly one protocol id from the list, or "unsure".
+Read what the user wrote and reply with exactly one protocol id from the list, "unsure", or "none".
 Rules:
 - Reply with the id only. No other words.
 - Pick the protocol for the most dangerous problem mentioned.
 - If someone collapsed or is hurt and the cause is unclear, reply assess-scene.
-- If the message is not about an injury or illness, reply unsure.
+- If it is about an injury or illness but you cannot tell which protocol, reply unsure.
+- If the message is not about an injury, illness or emergency at all (coding, chit-chat, general questions), reply none.
 
 Protocols:
 {catalog}"""
