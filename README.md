@@ -1,8 +1,20 @@
-# FirstSight
+# FirstLight
 
 **First-aid guidance that works with no signal.** A small language model running on a laptop, with no network, turns a panicked message into the right first-aid protocol, then walks you through it one step at a time. Every question and every step you see was written and checked by people. Code, not the model, decides when a situation is life-threatening.
 
 Built for the Copernicus Berlin x AMD Local Hack, 11 December 2026.
+
+## Run it
+
+Prerequisites: [Ollama](https://ollama.com) (installed and running) and Python 3.9+. Nothing else.
+
+```bash
+cd app
+./run local          # first run creates .venv, installs packages, pulls the model (needs internet once)
+# then open http://localhost:8000
+```
+
+After the first run it works fully offline. No API key or `.env` is needed for `./run local`.
 
 > **Not for real emergencies yet.** No protocol has been reviewed by a medical professional. See [Safety and limits](#safety-and-limits).
 
@@ -33,7 +45,7 @@ Built for the Copernicus Berlin x AMD Local Hack, 11 December 2026.
 
 **Why it is different.**
 
-- **Runs fully offline** on a laptop, with a 4B model served locally by Ollama, or by Lemonade on AMD Ryzen AI machines.
+- **Runs fully offline** on a laptop, with a 4B model served locally by Ollama, or by Lemonade on AMD Ryzen AI machines (that profile is configured but untested on Ryzen hardware).
 - **The model never writes medical text.** It does two narrow jobs: pick a protocol, and map a typed reply to one of the listed answers. Everything shown on screen is verbatim text from a vetted corpus with cited sources.
 - **Escalation is deterministic and measured.** Red flags such as "not breathing" or "blood spurting" are caught by auditable rules, not by the model, and scored on 129 labeled cases.
 - **Designed for places without help.** The emergency banner never replaces the steps, and a "no emergency services" mode changes its wording for when calling 112 isn't possible.
@@ -47,19 +59,18 @@ Built for the Copernicus Berlin x AMD Local Hack, 11 December 2026.
 
 The app lives in [`app/`](app/) and reads the corpus from [`corpus/`](corpus/) next to it. Full run guide: [`app/README.md`](app/README.md).
 
+Prerequisites: Ollama (installed and running) and Python 3.9+. `./run` sets up everything else on first run: it creates `app/.venv`, installs `requirements.txt`, pulls `qwen3:4b-instruct` and creates the `firstlight-4b` Ollama model. The first run needs internet; after that it runs offline.
+
 ```bash
 cd app
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-ollama pull qwen3:4b-instruct      # once, while online
-
 ./run local                        # local model via Ollama, fully offline
-./run remote                       # same Qwen3 4B weights in the cloud (needs FEATHERLESS_API_KEY in app/.env)
+./run remote                       # optional: same Qwen3 4B weights in the cloud (needs FEATHERLESS_API_KEY in app/.env)
 # open http://localhost:8000
 ```
 
-Other profiles (`local-8b`, `lemonade`, `remote-8b`, `requesty`) work the same way, for example `./run lemonade` for Lemonade Server on an AMD Ryzen AI machine. See [`app/README.md`](app/README.md).
+Other profiles (`local-8b`, `lemonade`, `remote-8b`, `requesty`) work the same way, for example `./run lemonade` for Lemonade Server on an AMD Ryzen AI machine (configured, untested on Ryzen hardware). See [`app/README.md`](app/README.md).
 
-Check the corpus:
+Check the corpus (from the repo root):
 
 ```bash
 python3 scripts/validate.py
@@ -99,7 +110,7 @@ FirstLight is one Python process: a FastAPI server that serves the offline front
 | Model | Qwen3-4B-Instruct-2507, via Ollama locally (or Featherless for development) | [`app/profiles.yaml`](app/profiles.yaml) |
 | Knowledge base | 26 YAML decision trees, 299 nodes | [`corpus/`](corpus/) |
 | Front end | Plain HTML + Alpine.js, vendored, no build step | [`app/firstlight/static/`](app/firstlight/static/) |
-| Evals | 7 suites: 785 labeled cases plus 249 generated self-mode checks | [`app/evals/`](app/evals/) |
+| Evals | 7 suites: 793 labeled cases plus 249 generated self-mode checks | [`app/evals/`](app/evals/) |
 
 Pictures of the flow, the corpus schema, the protocol map and a full decision tree are in [Diagrams](#diagrams).
 
@@ -269,7 +280,6 @@ We built the corpus from the first-aid guidance itself, not from other projects.
 
 We looked at prior-art projects (AI-dy, Pocket RAG, HandsOnAid, OASIS) for ideas about structure and to compare approaches, but the content of the corpus comes from the guidelines above, written in our own words.
 
-> _TODO (Azima/jon): describe how the protocol list was chosen (for example, which IFRC chapters were included or left out, and why these 26), and the step-by-step writing workflow: who drafted, whether any drafting was AI-assisted, and how drafts were checked against the guidelines._
 
 ### Why decision trees, not retrieval
 
@@ -324,7 +334,7 @@ The evals live in [`app/evals/`](app/evals/). Each case is a small decision mode
 
 | Suite | Cases | What it checks |
 |---|---|---|
-| `classify` | 209 | Free text → the right protocol (or `none` for off-topic) |
+| `classify` | 217 | Free text → the right protocol (or `none` for off-topic) |
 | `map_answer` | 221 | A typed reply → the right listed answer |
 | `red_flag` | 129 | The rules fire on real red flags and stay quiet otherwise |
 | `e2e` | 92 | A whole conversation follows the expected path |
@@ -332,7 +342,7 @@ The evals live in [`app/evals/`](app/evals/). Each case is a small decision mode
 | `who` | 35 | "Me or someone else" detection |
 | `self_copy` | 249 (generated) | No helper wording left in self-mode text, for every node |
 
-Results from 11 December 2026 ([`SUMMARY.md`](app/evals/results/model-size-2026-12-11/SUMMARY.md)). Routing and answer mapping were scored on the same seeded 100-case sample; end to end on all 92.
+Results from 11 December 2026. Routing and answer mapping were scored on the same seeded 100-case sample; end to end on all 92.
 
 | Model | Routing | Answer mapping | End to end | Seconds per call |
 |---|---|---|---|---|
@@ -341,11 +351,12 @@ Results from 11 December 2026 ([`SUMMARY.md`](app/evals/results/model-size-2026-
 | Qwen3 30B-A3B, cloud | 96% | 97% | 78% | 0.3-0.5 |
 | Qwen3 32B, cloud | 95% | 97% | 82% | 0.4-0.6 |
 
+- **Routing, full standard set: 93.1%** of the 217 `classify` cases routed correctly by the 4B model, with the current routing prompt.
 - **Hard phrasings: 82.8% → 87.9%** routed correctly by the 4B model on the 99 `classify_hard` cases, after adding the everyday-words `SIGNS` descriptions to the routing prompt. The model-size table above predates that prompt change.
 - **Red-flag rules: 129 of 129.** They don't depend on the model. To be honest about it: the rules were tuned on these same 129 cases, so this shows coverage of the cases we wrote, not performance on unseen text. A held-out set is next.
 - **Who is hurt: 35 of 35. Self-mode wording: 247 of 249 nodes** (two step sentences in burns and heat-stroke still read oddly).
 - Local latency was measured on 4 cloud CPU cores, not on the demo laptops.
-- Most remaining misses are ambiguous routing labels, where more than one protocol is arguably right, rather than dangerous picks. They are listed for human review in [`app/evals/review/borderline_cases.csv`](app/evals/review/borderline_cases.csv).
+- Most remaining misses are ambiguous routing labels, where more than one protocol is arguably right, rather than dangerous picks.
 
 ---
 
@@ -388,7 +399,6 @@ app/run               one-word launcher: ./run local | ./run remote
 - **ERC, St John Ambulance:** copyrighted; cited only, no text copied.
 - **NHS:** Open Government Licence v3.0, with attribution.
 - **CDC, NWS:** reuse terms not checked; cited only.
-- **Code licence:** _TODO (jon/Azima): choose a licence for the code and corpus._
 - Vendored: Alpine.js (MIT).
 
 ---

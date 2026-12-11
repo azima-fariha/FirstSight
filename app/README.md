@@ -5,14 +5,19 @@ Offline first-aid assistant (LangGraph + FastAPI + a plain HTML front end). The 
 Every question and step shown is corpus text. Red flags are detected in code (`firstlight/redflags.py`).
 For how it all works, see the [project README](../README.md).
 
-## Setup (once)
+## Setup
+
+Prerequisites: [Ollama](https://ollama.com) (installed and running) and Python 3.9+. Nothing else.
 
 ```bash
 cd app
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-ollama pull qwen3:4b-instruct     # for ./run local (plain qwen3:4b is thinking-only)
-cp .env.example .env              # only needed for remote profiles; add your key
+./run local
 ```
+
+The first run creates `.venv`, installs `requirements.txt`, pulls `qwen3:4b-instruct` and creates
+the `firstlight-4b` Ollama model (needs internet once). After that it runs fully offline.
+The local profile needs no API key and no `.env`. Remote profiles need a key in `app/.env`,
+e.g. `FEATHERLESS_API_KEY=...`.
 
 The corpus is read from `../corpus` (this repo). Outside the repo it falls back to a sibling
 `first-aid-ai/corpus`, or set `KB_DIR=/path/to/corpus`.
@@ -54,7 +59,6 @@ Profiles are defined in `profiles.yaml`:
 | `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` | Override the profile's model, endpoint or key |
 | `LOG_LEVEL` | `INFO` (default, one line per graph step), `DEBUG` (adds prompts), `WARNING` (quiet) |
 
-Note: `.env.example` sets `PROFILE=remote`. Delete that line (or run `./run local`) to stay offline.
 
 ## Context length (speed)
 
