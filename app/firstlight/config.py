@@ -25,4 +25,7 @@ LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "60"))
 LLM_NO_THINK = os.getenv("LLM_NO_THINK", "1") == "1"
 
 
-KB_DIR = Path(os.getenv("KB_DIR", str(ROOT.parent / "first-aid-ai" / "corpus")))
+# In-repo corpus (repo/corpus) first, then a sibling first-aid-ai clone.
+_REPO_CORPUS = ROOT.parent / "corpus"
+_DEFAULT_KB = _REPO_CORPUS if _REPO_CORPUS.is_dir() else ROOT.parent / "first-aid-ai" / "corpus"
+KB_DIR = Path(os.getenv("KB_DIR", str(_DEFAULT_KB)))
