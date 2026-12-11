@@ -6,7 +6,7 @@ An offline first aid helper for remote places. You describe what happened, it as
 
 ## Current state
 
-Only the corpus exists. There is no app yet.
+The corpus is written. A first version of the app (FirstLight, a LangGraph app) is in `app/`; see `app/README.md`.
 
 | Protocol | Status |
 |---|---|
@@ -36,6 +36,14 @@ Only the corpus exists. There is no app yet.
 | `frostbite` | written, unreviewed |
 | `lightning` | written, unreviewed |
 | `eye-injury` | written, unreviewed |
+
+## Diagrams
+
+Open `docs/diagrams/index.html` to see how the app will work, the corpus schema, the protocol map, the severe bleeding decision tree and the review flow. After changing the corpus, redraw them:
+
+```bash
+python3 scripts/make_diagrams.py
+```
 
 ## Design rule
 
