@@ -14,7 +14,7 @@ cd app
 # then open http://localhost:8000
 ```
 
-After the first run it works fully offline. No API key or `.env` is needed for `./run local`.
+After the first run it works fully offline. No API key or `.env` is needed for `./run local`. The first request after you start it takes about 20 seconds while Ollama loads the model into memory; replies are much faster after that.
 
 > **Not for real emergencies yet.** No protocol has been reviewed by a medical professional. See [Safety and limits](#safety-and-limits).
 

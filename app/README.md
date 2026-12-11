@@ -16,7 +16,7 @@ cd app
 
 The first run creates `.venv`, installs `requirements.txt`, pulls `qwen3:4b-instruct` and creates
 the `firstlight-4b` Ollama model (needs internet once). After that it runs fully offline.
-The local profile needs no API key and no `.env`. Remote profiles need a key in `app/.env`,
+The local profile needs no API key and no `.env`. The first request after you start it takes about 20 seconds while Ollama loads the model into memory; replies are much faster after that. Remote profiles need a key in `app/.env`,
 e.g. `FEATHERLESS_API_KEY=...`.
 
 The corpus is read from `../corpus` (this repo). Outside the repo it falls back to a sibling
