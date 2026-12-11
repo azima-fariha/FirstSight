@@ -1,0 +1,193 @@
+id: severe-bleeding
+title: Severe bleeding
+urgency: critical
+
+match:
+  phrases:
+    - "lots of blood"
+    - "bleeding won't stop"
+    - "deep cut"
+    - "cut with an axe or knife"
+    - "blood is spurting"
+    - "something stabbed into the leg"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+
+start: q_object
+
+nodes:
+  q_object:
+    type: question
+    ask: "Is something stuck in the wound, like a knife, stick or metal?"
+    help: "Look quickly. Do not dig into the wound."
+    answers: { "yes": p_object, "no": p_pressure, "unsure": p_object }
+
+  p_pressure:
+    type: procedure
+    title: Press on the wound
+    steps:
+      - do: "Press hard, directly on the wound, right now."
+        why: "Firm pressure is the fastest way to stop bleeding."
+        improvise: "Use a T-shirt, towel or any clean cloth. Use your bare hand if you have nothing."
+      - do: "If your friend is able, have them press while you cover your hands."
+        improvise: "No gloves? Use a plastic bag."
+      - do: "Help your friend lie down."
+      - do: "Send someone for help, or use your phone's emergency SOS."
+        improvise: "No signal and alone? Keep pressing. Stopping the bleeding comes first."
+      - do: "Keep pressing hard. Do not lift the cloth to look."
+        why: "Lifting it breaks the clot that is forming."
+    next: q_pouring
+
+  p_object:
+    type: procedure
+    title: Press around the object
+    steps:
+      - do: "Do NOT pull the object out."
+        why: "It may be plugging the wound."
+      - do: "Press hard on both sides of the object, not on top of it."
+        improvise: "Use rolled-up clothing."
+      - do: "Build padding around the object so it cannot move."
+      - do: "Help your friend lie down and keep the injured part still."
+      - do: "Keep pressing hard."
+    next: q_pouring
+
+  q_pouring:
+    type: question
+    ask: "While you press, is blood still pouring or spurting out?"
+    help: "Answer now. Do not wait, and do not lift the cloth."
+    answers: { "yes": q_limb, "no": p_hold, "unsure": p_press_harder }
+
+  p_hold:
+    type: procedure
+    title: Hold the pressure
+    steps:
+      - do: "Keep pressing without a break for 10 minutes. If blood starts pouring out, press harder."
+        timer_seconds: 600
+    next: q_stopped
+
+  q_stopped:
+    type: question
+    ask: "Has the bleeding stopped or almost stopped?"
+    answers: { "yes": p_bandage, "no": p_press_harder, "unsure": p_press_harder }
+
+  p_press_harder:
+    type: procedure
+    title: Press harder
+    steps:
+      - do: "If blood has soaked through, put another cloth on top. Do not remove the first one."
+      - do: "Press harder, using both hands and your body weight. If an object is stuck in the wound, press beside it."
+      - do: "If you have a haemostatic (blood-stopping) dressing, put it right on the bleeding spot and press on it."
+      - do: "Keep pressing for 1 minute."
+        timer_seconds: 60
+    next: q_stopped_after_harder
+
+  q_stopped_after_harder:
+    type: question
+    ask: "Has the bleeding stopped or almost stopped now?"
+    answers: { "yes": p_bandage, "no": q_limb, "unsure": q_limb }
+
+  q_limb:
+    type: question
+    ask: "Is the wound on an arm or a leg?"
+    help: "Answer NO if it is on the head, neck, chest, belly, back, groin or armpit."
+    answers: { "yes": p_tourniquet, "no": p_keep_pressing, "unsure": p_keep_pressing }
+
+  p_tourniquet:
+    type: procedure
+    title: Apply a tourniquet
+    steps:
+      - do: "Wrap the tourniquet around the arm or leg, 5 to 7 cm (about three fingers) above the wound. Never on a knee or elbow."
+        improvise: "No tourniquet? Fold cloth into a band at least 5 cm wide. Do not use rope, wire or a shoelace."
+      - do: "Tie it, put a strong stick on the knot, and tie the stick in place with a second knot."
+        why: "With a manufactured tourniquet, pull the strap tight and use its own rod."
+      - do: "Twist the stick until the bleeding stops. It will hurt a lot. This is expected."
+      - do: "Fix the stick so it cannot unwind."
+      - do: "Write the time on your friend's forehead or next to the tourniquet."
+        why: "Doctors need to know how long it has been on."
+        improvise: "No pen? Save a note with the time on your phone."
+      - do: "Leave it on and uncovered. Do NOT loosen it."
+    next: q_tourniquet_worked
+
+  q_tourniquet_worked:
+    type: question
+    ask: "Has the bleeding stopped?"
+    answers: { "yes": p_shock, "no": p_second_tourniquet, "unsure": p_second_tourniquet }
+
+  p_second_tourniquet:
+    type: procedure
+    title: Tighten more
+    steps:
+      - do: "Twist the tourniquet tighter."
+      - do: "If it still bleeds, put a second tourniquet just above the first."
+      - do: "Press hard on the wound as well, and do not stop."
+    next: p_shock
+
+  p_keep_pressing:
+    type: procedure
+    title: Keep pressing - do not use a tourniquet here
+    steps:
+      - do: "Push cloth into a deep wound on the groin, armpit or shoulder until it is filled. Never push anything into the chest, belly, neck or head. Leave any stuck object in place."
+        why: "Packing presses on the bleeding spot from inside."
+      - do: "Press down hard on top with both hands. On the head, press gently if the skull feels soft or broken."
+      - do: "Do not stop pressing until medical help takes over."
+        improvise: "Getting tired? Take turns, or kneel and use your body weight."
+    next: p_shock
+
+  p_bandage:
+    type: procedure
+    title: Bandage the wound
+    steps:
+      - do: "Keep the cloth in place and wrap it firmly with a bandage."
+        improvise: "Use a scarf, strips of clothing or a belt, snug but not cutting off blood."
+      - do: "Check the fingers or toes below the bandage. They should be warm and have normal colour."
+      - do: "If they turn pale, blue, cold or numb, loosen the bandage a little."
+    next: p_shock
+
+  p_shock:
+    type: procedure
+    title: Prevent shock and get help
+    steps:
+      - do: "Keep your friend lying down and as still as possible."
+      - do: "Cover them, and put something between them and the ground."
+        why: "People who lose blood get cold quickly."
+        improvise: "Use jackets, a sleeping bag, a backpack or dry leaves."
+      - do: "Do not give food or drink."
+      - do: "Get medical help. If you must go for it, make sure your friend is warm and on their side, and mark where they are."
+      - do: "Every 5 minutes, check that they are breathing, awake, and not bleeding again."
+        timer_seconds: 300
+    next: e_monitor
+
+  e_monitor:
+    type: end
+    say: "Stay with your friend and keep checking until help arrives. If bleeding starts again, press hard again. If they stop responding, check their breathing and start CPR if it is not normal."
+
+never_do:
+  - "Do not pull out an object stuck in the wound."
+  - "Do not lift the cloth to check while you are pressing."
+  - "Do not loosen or remove a tourniquet. Only a medical professional should."
+  - "Do not put a tourniquet on the neck, chest or belly, or over a joint."
+  - "Do not use ice or press on 'pressure points' to stop bleeding."
+
+evacuate_if:
+  - "Any bleeding that needed hard pressure or a tourniquet. This is always an emergency."
+  - "Bleeding does not stop or starts again."
+  - "Skin is pale, cold or sweaty, or your friend is dizzy, confused or sleepy."
+
+sources:
+  - { id: ifrc-2025, section: "Severe bleeding (p. 256-258)" }
+  - { id: erc-fa-2025, section: "Control of life-threatening bleeding; tourniquet application" }
+  - { id: sja-bleed, section: "Tourniquet and improvised tourniquet" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Timings: pouring blood goes straight to the tourniquet; slower bleeding gets 10 minutes of pressure, then 1 minute of harder pressure. The cited sources give no fixed times."
+    - "Wound packing steps and which body areas are safe to pack."
+    - "Tourniquet when help is many hours or days away. The corpus says never loosen."
+    - "Improvised tourniquet width (5 cm) and the knot-and-stick method."
+    - "'No food or drink' when evacuation may take more than a day."
+    - "Bandage circulation check, shock care and gentle pressure on a possible skull fracture are general first aid practice, not checked against the cited sections."

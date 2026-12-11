@@ -1,0 +1,107 @@
+id: lightning
+title: Lightning strike
+urgency: critical
+
+match:
+  phrases:
+    - "struck by lightning"
+    - "lightning hit my friend"
+    - "thunderstorm and we are outside"
+    - "lightning is close, what do we do"
+
+red_flags:
+  - sign: "Fell or was thrown, with neck or back pain"
+    protocol: head-spine-injury
+
+start: q_hit
+
+nodes:
+  q_hit:
+    type: question
+    ask: "Has someone been struck?"
+    answers: { "yes": p_safe, "no": p_shelter, "unsure": p_safe }
+
+  p_shelter:
+    type: procedure
+    title: Reduce your risk
+    steps:
+      - do: "Get inside a building or a hard-topped vehicle if you can. A tent does not protect you."
+      - do: "If you cannot, leave hilltops, ridges and open ground. Keep away from lone tall trees, water and metal."
+      - do: "In a forest, stay among the lower trees."
+      - do: "Spread out from each other. Do not lie flat on the ground."
+        why: "If one is struck, the others can still help."
+      - do: "Wait 30 minutes after the last thunder."
+    next: e_shelter
+
+  p_safe:
+    type: procedure
+    title: Help safely
+    steps:
+      - do: "It is safe to touch them. They hold no electricity."
+      - do: "If the storm is still on you, move them and yourself to a safer spot, carefully."
+      - do: "If several people are struck, go first to anyone who is not moving or breathing."
+        why: "Quick CPR can restart them."
+      - do: "Get emergency help."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+    next: p_check
+
+  p_check:
+    type: procedure
+    title: Check breathing
+    steps:
+      - do: "Ask loudly: 'Are you OK?'"
+      - do: "Tilt the head back, lift the chin, and look, listen and feel for breathing for up to 10 seconds."
+        timer_seconds: 10
+    next: q_breathing
+
+  q_breathing:
+    type: question
+    ask: "Are they breathing normally?"
+    answers: { "yes": q_awake, "no": h_cpr, "unsure": h_cpr }
+
+  q_awake:
+    type: question
+    ask: "Are they awake and answering?"
+    answers: { "yes": p_care, "no": h_recovery, "unsure": h_recovery }
+
+  p_care:
+    type: procedure
+    title: Check for injuries
+    steps:
+      - do: "Look for burns and other injuries."
+      - do: "Cool any burns with water and cover them."
+      - do: "Keep them warm, with something between them and the wet ground."
+      - do: "Get them to medical care, even if they seem fine."
+        why: "Lightning can damage the heart and nerves without visible marks."
+    next: e_care
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now. Give rescue breaths if you can." }
+  h_recovery: { type: handoff, protocol: unresponsive-breathing, say: "Put them on their side and watch their breathing." }
+
+  e_shelter:
+    type: end
+    say: "Stay watchful until the storm has fully passed. If anyone is struck, come back here."
+
+  e_care:
+    type: end
+    say: "Keep checking their breathing and alertness until a medical professional takes over."
+
+never_do:
+  - "Do not shelter under a lone tree, in a tent, or under a rock overhang."
+  - "Do not lie flat on the ground."
+  - "Do not stay in or near water."
+
+evacuate_if:
+  - "Anyone struck by lightning."
+
+sources:
+  - { id: cdc-lightning, section: "First aid recommendations; outdoor safety" }
+  - { id: nws-lightning, section: "Outdoors with no safe shelter" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Treating the unmoving casualty first (reverse triage) is wilderness medicine practice, not on the cited pages."
+    - "The cited pages were read as summaries; check the originals."

@@ -1,0 +1,101 @@
+id: low-blood-sugar
+title: Low blood sugar (diabetes)
+urgency: critical
+
+match:
+  phrases:
+    - "diabetic and acting strange"
+    - "low blood sugar"
+    - "she has diabetes and is shaky and sweaty"
+    - "took insulin and didn't eat"
+    - "hypo"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+  - sign: "Having a seizure"
+    protocol: seizure
+
+start: q_swallow
+
+nodes:
+  q_swallow:
+    type: question
+    ask: "Is your friend awake and able to swallow?"
+    answers: { "yes": p_sugar, "no": q_breathing, "unsure": q_breathing }
+
+  p_sugar:
+    type: procedure
+    title: Give sugar now
+    steps:
+      - do: "Help them sit or lie down."
+      - do: "Give 15 to 20 g of sugar: glucose tablets, 3 teaspoons of sugar, a handful of sweets, or a glass of juice."
+        why: "Diet drinks do not work."
+      - do: "Wait 15 minutes."
+        timer_seconds: 900
+    next: q_better
+
+  q_better:
+    type: question
+    ask: "Are they back to normal?"
+    answers: { "yes": p_snack, "no": p_again, "unsure": p_again }
+
+  p_again:
+    type: procedure
+    title: Give sugar again
+    steps:
+      - do: "Give the same amount of sugar again, only if they can still swallow."
+      - do: "Get emergency help."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "Wait 15 minutes."
+        timer_seconds: 900
+    next: c_state
+
+  c_state:
+    type: choice
+    ask: "How are they now?"
+    options:
+      - { key: better, label: "Back to normal", next: p_snack }
+      - { key: same, label: "Still unwell but can swallow", next: p_again }
+      - { key: worse, label: "Cannot swallow, or not responding", next: q_breathing }
+
+  p_snack:
+    type: procedure
+    title: Eat something
+    steps:
+      - do: "Give a snack such as bread, biscuits or a cereal bar."
+        why: "This stops the sugar dropping again."
+      - do: "Ask them to check their blood sugar if they have a meter."
+    next: e_better
+
+  q_breathing:
+    type: question
+    ask: "Are they breathing normally?"
+    answers: { "yes": h_recovery, "no": h_cpr, "unsure": h_cpr }
+
+  h_recovery: { type: handoff, protocol: unresponsive-breathing, say: "Nothing by mouth. Put them on their side and get help." }
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now." }
+
+  e_better:
+    type: end
+    say: "Rest and stay together for a few hours. Get medical advice, especially if it keeps happening or there is a fever."
+
+never_do:
+  - "Do not put food or drink in the mouth of someone who cannot swallow."
+  - "Do not give insulin."
+
+evacuate_if:
+  - "Not better after two lots of sugar."
+  - "Unresponsive or had a seizure."
+
+sources:
+  - { id: ifrc-2025, section: "Diabetic emergency, hypoglycaemia (p. 391-395)" }
+  - { id: erc-fa-2025, section: "Hypoglycaemia" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Glucagon injection or nasal spray is not covered."
+    - "'Do not give insulin' is general practice, not from the cited section."

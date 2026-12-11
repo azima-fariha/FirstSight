@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "First aid protocol",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "urgency", "match", "red_flags", "start", "nodes", "never_do", "evacuate_if", "sources", "review"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "title": { "type": "string", "minLength": 3 },
+    "urgency": { "enum": ["critical", "urgent", "non-urgent"] },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phrases"],
+      "properties": {
+        "phrases": { "type": "array", "minItems": 3, "items": { "type": "string" } }
+      }
+    },
+    "red_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sign", "protocol"],
+        "properties": {
+          "sign": { "type": "string" },
+          "protocol": { "type": "string" }
+        }
+      }
+    },
+    "start": { "type": "string" },
+    "nodes": { "type": "object" },
+    "never_do": { "type": "array", "items": { "type": "string" } },
+    "evacuate_if": { "type": "array", "items": { "type": "string" } },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "section"],
+        "properties": {
+          "id": { "type": "string" },
+          "section": { "type": "string" }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer", "date", "check"],
+      "properties": {
+        "status": { "enum": ["unreviewed", "reviewed"] },
+        "reviewer": { "type": ["string", "null"] },
+        "date": { "type": ["string", "null"] },
+        "check": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ask", "answers"],
+      "properties": {
+        "type": { "const": "question" },
+        "ask": { "type": "string", "minLength": 5 },
+        "help": { "type": "string" },
+        "answers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["yes", "no", "unsure"],
+          "properties": {
+            "yes": { "type": "string" },
+            "no": { "type": "string" },
+            "unsure": { "type": "string" }
+          }
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "ask", "options"],
+      "properties": {
+        "type": { "const": "choice" },
+        "ask": { "type": "string", "minLength": 5 },
+        "help": { "type": "string" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "label", "next"],
+            "properties": {
+              "key": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "label": { "type": "string" },
+              "next": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "procedure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "title", "steps", "next"],
+      "properties": {
+        "type": { "const": "procedure" },
+        "title": { "type": "string" },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["do"],
+            "properties": {
+              "do": { "type": "string", "minLength": 5 },
+              "why": { "type": "string" },
+              "improvise": { "type": "string" },
+              "timer_seconds": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "next": { "type": "string" }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "protocol", "say"],
+      "properties": {
+        "type": { "const": "handoff" },
+        "protocol": { "type": "string" },
+        "say": { "type": "string" }
+      }
+    },
+    "end": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "say"],
+      "properties": {
+        "type": { "const": "end" },
+        "say": { "type": "string" }
+      }
+    }
+  }
+}

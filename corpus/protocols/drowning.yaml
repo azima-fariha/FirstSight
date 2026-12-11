@@ -1,0 +1,112 @@
+id: drowning
+title: Drowning
+urgency: critical
+
+match:
+  phrases:
+    - "drowning"
+    - "fell in the river"
+    - "can't swim"
+    - "pulled out of the water"
+    - "went under water"
+
+red_flags:
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+  - sign: "Very cold, shivering or confused after coming out of the water"
+    protocol: hypothermia
+
+start: q_in_water
+
+nodes:
+  q_in_water:
+    type: question
+    ask: "Is your friend still in the water?"
+    answers: { "yes": p_rescue, "no": p_check, "unsure": p_rescue }
+
+  p_rescue:
+    type: procedure
+    title: Rescue without going in
+    steps:
+      - do: "Do NOT jump in."
+        why: "A panicking person can pull you under. Many rescuers drown."
+      - do: "Shout for help and keep your eyes on your friend."
+      - do: "Reach out with something long while lying down or holding on."
+        improvise: "A branch, pole, paddle or towel."
+      - do: "If you cannot reach, throw something that floats, or a rope."
+        improvise: "A closed empty bottle, cooler box, or dry bag full of air."
+    next: q_out
+
+  q_out:
+    type: question
+    ask: "Is your friend out of the water now?"
+    answers: { "yes": p_check, "no": p_rescue, "unsure": p_rescue }
+
+  p_check:
+    type: procedure
+    title: Check breathing
+    steps:
+      - do: "Lay your friend on their back. Ask loudly: 'Are you OK?'"
+      - do: "Tilt the head back and lift the chin."
+      - do: "Look, listen and feel for breathing for no more than 10 seconds."
+        why: "Gasping is NOT normal breathing."
+        timer_seconds: 10
+    next: q_breathing
+
+  q_breathing:
+    type: question
+    ask: "Is your friend breathing normally?"
+    answers: { "yes": q_awake, "no": p_breaths, "unsure": p_breaths }
+
+  p_breaths:
+    type: procedure
+    title: Give 5 breaths first
+    steps:
+      - do: "Tilt the head back, lift the chin and pinch the nose."
+      - do: "Seal your mouth over theirs and blow for 1 second until the chest rises."
+        why: "A drowned person needs air before anything else."
+      - do: "Give 5 breaths in total. If they vomit, roll them on their side, clear the mouth, and continue."
+    next: h_cpr
+
+  q_awake:
+    type: question
+    ask: "Is your friend awake and answering?"
+    answers: { "yes": p_awake, "no": h_recovery, "unsure": h_recovery }
+
+  p_awake:
+    type: procedure
+    title: Warm and watch
+    steps:
+      - do: "Let them sit up or lie on their side, whichever is easier to breathe."
+      - do: "Take off wet clothes and cover them with dry ones. Keep them off the cold ground."
+      - do: "Get medical help, especially if they are coughing a lot or breathing is hard."
+      - do: "Stay with them and watch their breathing for at least 8 hours."
+        why: "Breathing problems can start hours later."
+    next: e_watch
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Now start CPR. Include breaths if you can." }
+  h_recovery: { type: handoff, protocol: unresponsive-breathing, say: "Put them on their side and watch their breathing." }
+
+  e_watch:
+    type: end
+    say: "Do not leave them alone. If breathing gets harder, they cough more, or become sleepy or confused, get them to medical care urgently."
+
+never_do:
+  - "Do not go into the water unless you are trained and have something that floats."
+  - "Do not press on the belly or hang them upside down to get water out."
+
+evacuate_if:
+  - "They stopped breathing or needed rescue breaths or CPR."
+  - "Coughing a lot, breathing is difficult, confused or very sleepy."
+
+sources:
+  - { id: ifrc-2025, section: "Drowning (p. 215-219)" }
+  - { id: erc-fa-2025, section: "Drowning" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "5 initial breaths (ERC). IFRC steps say 2 to 5, and its good practice point has lay rescuers start with compressions."
+    - "A possible neck injury from diving is not asked about before moving them."

@@ -1,0 +1,110 @@
+id: snake-bite
+title: Snake bite
+urgency: critical
+
+match:
+  phrases:
+    - "snake bit my friend"
+    - "bitten by a snake"
+    - "two fang marks on the ankle"
+    - "stepped on a snake"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+  - sign: "Swollen throat or tongue, trouble breathing right after the bite"
+    protocol: anaphylaxis
+
+start: p_first
+
+nodes:
+  p_first:
+    type: procedure
+    title: Get safe and stay still
+    steps:
+      - do: "Move both of you away from the snake. Do not try to catch or kill it."
+        why: "A second bite is the biggest risk right now."
+      - do: "Help your friend lie down. Tell them to move as little as possible."
+        why: "Movement spreads the venom."
+      - do: "Get emergency help. Treat every snake bite as venomous."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "Gently take off rings, watches, shoes or tight clothing near the bite."
+        why: "The area may swell."
+      - do: "Wash the bite gently with clean water. Do not rub."
+      - do: "Draw around the bite or swelling and write the time."
+        why: "Doctors can see how fast it is spreading."
+        improvise: "No pen? Take a photo."
+    next: q_limb
+
+  q_limb:
+    type: question
+    ask: "Is the bite on an arm or a leg?"
+    answers: { "yes": p_immobilise, "no": p_still, "unsure": p_still }
+
+  p_immobilise:
+    type: procedure
+    title: Keep the limb still
+    steps:
+      - do: "Keep the bitten part at the level of the heart or lower."
+      - do: "Hold it still with a splint or sling. Wrap it with cloth that does not stretch, snug but not tight."
+        improvise: "Use a stick as a splint and strips of trousers or a shirt."
+      - do: "Check fingers or toes stay warm with normal colour. Loosen the wrap if they do not."
+    next: q_move
+
+  p_still:
+    type: procedure
+    title: Keep them still
+    steps:
+      - do: "Keep your friend lying still and comfortable."
+      - do: "Do not wrap anything around the neck, chest or belly."
+    next: q_move
+
+  q_move:
+    type: question
+    ask: "Is help able to come to you?"
+    answers: { "yes": p_watch, "no": p_carry, "unsure": p_carry }
+
+  p_carry:
+    type: procedure
+    title: Get them to help
+    steps:
+      - do: "Carry your friend if you possibly can."
+        improvise: "Make a stretcher from two strong poles pushed through jackets."
+      - do: "If there is no other way, let them walk slowly, resting often, using the bitten limb as little as possible."
+      - do: "If you cannot move them, send one person for help and keep another with your friend."
+    next: p_watch
+
+  p_watch:
+    type: procedure
+    title: Watch closely
+    steps:
+      - do: "Keep them calm and warm."
+      - do: "Check breathing and alertness often. Watch for drooping eyelids, blurred vision, vomiting, drooling or weakness."
+      - do: "Remember or photograph what the snake looked like, only if you saw it."
+    next: e_monitor
+
+  e_monitor:
+    type: end
+    say: "Your friend must get to a hospital, even if they feel fine. If breathing stops or becomes abnormal, start CPR."
+
+never_do:
+  - "Do not tie a tourniquet."
+  - "Do not cut the bite."
+  - "Do not suck out the venom."
+  - "Do not put ice or cold packs on it."
+  - "Do not rub it or put anything on it."
+
+evacuate_if:
+  - "Every snake bite. Antivenom is only available from medical care."
+
+sources:
+  - { id: ifrc-2025, section: "Snakebites (p. 340-345)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Pressure immobilisation for neurotoxic snakes is left out because IFRC limits it to trained providers. Which snakes are local to the users?"
+    - "Walking when no one can carry them."
+    - "'Snug but not tight' wrap with a splint."

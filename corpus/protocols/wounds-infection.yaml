@@ -1,0 +1,99 @@
+id: wounds-infection
+title: Cuts and infected wounds
+urgency: non-urgent
+
+match:
+  phrases:
+    - "small cut"
+    - "scraped her knee"
+    - "wound is red and swollen"
+    - "cut smells bad"
+    - "how do I clean a wound"
+
+red_flags:
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+  - sign: "An animal or person bit them"
+    protocol: stings-animal-bites
+
+start: q_infected
+
+nodes:
+  q_infected:
+    type: question
+    ask: "Is it an older wound that is now hot, more painful, swollen, darker or red, smelly or leaking pus, or is there fever?"
+    answers: { "yes": p_infected, "no": q_heavy, "unsure": p_infected }
+
+  p_infected:
+    type: procedure
+    title: This may be infected
+    steps:
+      - do: "Plan to get to a doctor as soon as possible."
+        why: "Infection can spread through the body. It needs medicine."
+      - do: "Gently rinse it with clean water. Do not close it or seal it tightly."
+      - do: "Draw around the red area and write the time."
+        why: "You can see if it is spreading."
+      - do: "Rest the injured part and drink water."
+    next: e_infected
+
+  q_heavy:
+    type: question
+    ask: "Is it bleeding heavily?"
+    answers: { "yes": h_bleeding, "no": q_deep, "unsure": h_bleeding }
+
+  q_deep:
+    type: question
+    ask: "Is the wound deep, gaping, a puncture, or full of dirt you cannot get out?"
+    answers: { "yes": p_deep, "no": p_clean, "unsure": p_deep }
+
+  p_clean:
+    type: procedure
+    title: Clean and cover
+    steps:
+      - do: "Wash your hands."
+      - do: "Rinse the wound well with drinking-quality water."
+        improvise: "Poke a hole in a bottle cap and squirt. Boil and cool the water if unsure."
+      - do: "Gently wipe out any dirt with a clean cloth."
+      - do: "Dry around it and cover it with a plaster or clean dressing."
+    next: e_clean
+
+  p_deep:
+    type: procedure
+    title: Deep or dirty wound
+    steps:
+      - do: "Press with a clean cloth until the bleeding stops."
+      - do: "Rinse with lots of drinking-quality water. Do not dig for things stuck deep."
+      - do: "Cover it with a clean dressing. Do not close it tightly or glue it."
+        why: "Closing in dirt causes infection."
+      - do: "Get to a doctor soon. They may need stitches and a tetanus shot."
+    next: e_clean
+
+  h_bleeding: { type: handoff, protocol: severe-bleeding, say: "Stop the bleeding first." }
+
+  e_infected:
+    type: end
+    say: "Get medical care now if there is fever, red lines spreading from the wound, shivering, confusion or fast breathing. Do not wait for the trip to end."
+
+  e_clean:
+    type: end
+    say: "Check it every day. Change the dressing if it is dirty or stained. If it gets hot, more painful or swollen, or fever starts, it may be infected. See a doctor if their tetanus shot is not up to date."
+
+never_do:
+  - "Do not pour alcohol or hydrogen peroxide into a wound."
+  - "Do not cover an infected wound tightly."
+  - "Do not use dirty water to rinse."
+
+evacuate_if:
+  - "Fever, spreading redness, red lines, confusion or fast breathing."
+  - "Deep, gaping or very dirty wound."
+
+sources:
+  - { id: ifrc-2025, section: "Cuts and grazes (p. 275-279)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Care of an infected wound when a doctor is days away. IFRC says never cover it; the corpus says not tightly."
+    - "Red lines and sepsis warning signs are general knowledge, not from the cited section."

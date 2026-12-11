@@ -1,0 +1,89 @@
+id: shock
+title: Shock
+urgency: critical
+
+match:
+  phrases:
+    - "pale and cold and sweaty"
+    - "going into shock"
+    - "dizzy and weak after an injury"
+    - "very pale and confused"
+    - "fast breathing and clammy skin"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+
+start: c_cause
+
+nodes:
+  c_cause:
+    type: choice
+    ask: "What do you think caused this?"
+    options:
+      - { key: bleeding, label: "Bleeding that is still going", next: h_bleeding }
+      - { key: allergy, label: "Allergy: sting, food or medicine", next: h_anaphylaxis }
+      - { key: chest, label: "Chest pain or pressure", next: h_chest }
+      - { key: other, label: "Something else, or not sure", next: p_lie }
+
+  p_lie:
+    type: procedure
+    title: Lay them down
+    steps:
+      - do: "Help your friend lie on their back. If breathing is hard, let them sit in the easiest position."
+      - do: "Get emergency help."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+    next: q_uninjured
+
+  q_uninjured:
+    type: question
+    ask: "Is your friend free of injuries, with no fall, blow or broken bone?"
+    answers: { "yes": p_legs, "no": p_warm, "unsure": p_warm }
+
+  p_legs:
+    type: procedure
+    title: Raise the legs
+    steps:
+      - do: "If it makes them feel better, raise their legs and rest them on something."
+        why: "This sends more blood to the heart and brain."
+        improvise: "Use a backpack or a log."
+    next: p_warm
+
+  p_warm:
+    type: procedure
+    title: Keep them warm and watch
+    steps:
+      - do: "Cover them and put something between them and the ground. In heat, give shade instead."
+      - do: "Talk to them calmly."
+      - do: "Do not give food or drink."
+      - do: "Check breathing and alertness every 5 minutes."
+        timer_seconds: 300
+    next: e_monitor
+
+  h_chest: { type: handoff, protocol: chest-pain, say: "This may be a heart attack." }
+  h_bleeding: { type: handoff, protocol: severe-bleeding, say: "Stop the bleeding first." }
+  h_anaphylaxis: { type: handoff, protocol: anaphylaxis, say: "Treat the allergic reaction." }
+
+  e_monitor:
+    type: end
+    say: "Shock is life-threatening. Stay with them until help arrives. If they stop responding and are not breathing normally, start CPR."
+
+never_do:
+  - "Do not raise the legs if they may be injured."
+  - "Do not let them walk."
+  - "Do not warm them with direct heat such as a fire close to the skin."
+
+evacuate_if:
+  - "Any signs of shock. This is always an emergency."
+
+sources:
+  - { id: ifrc-2025, section: "Shock (p. 388-389)" }
+  - { id: erc-fa-2025, section: "Table 3, Circulation" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "'No food or drink' when evacuation may take more than a day, or when the cause is dehydration."
+    - "'No direct heat' is general practice, not from the cited sections."

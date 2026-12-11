@@ -1,0 +1,100 @@
+id: heat-stroke
+title: Too hot (heat exhaustion and heat stroke)
+urgency: critical
+
+match:
+  phrases:
+    - "overheating"
+    - "very hot and confused"
+    - "dizzy after walking in the sun"
+    - "stopped sweating and acting strange"
+    - "heat stroke"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+
+start: q_severe
+
+nodes:
+  q_severe:
+    type: question
+    ask: "Is your friend confused, behaving strangely, passing out, having a fit, or hot and no longer sweating?"
+    answers: { "yes": p_cool_now, "no": p_rest, "unsure": p_cool_now }
+
+  p_cool_now:
+    type: procedure
+    title: Cool them NOW
+    steps:
+      - do: "This is heat stroke. Cooling comes before everything else."
+      - do: "Move them into shade, lay them down and take off extra clothes."
+      - do: "Put them in cold water up to the neck, holding their head above water the whole time."
+        why: "This is the fastest way to cool someone."
+        improvise: "No stream or pool? Soak them and their clothes with water and fan hard. Put cold wet cloths on neck, armpits and groin."
+      - do: "Send someone for help while you keep cooling."
+        improvise: "Alone? Cool first, use your phone's emergency SOS when you can."
+      - do: "Keep cooling for 15 minutes."
+        timer_seconds: 900
+    next: q_clear
+
+  q_clear:
+    type: question
+    ask: "Are they thinking clearly again and feeling much cooler?"
+    help: "If you have a thermometer, answer YES only below 39 °C."
+    answers: { "yes": p_after, "no": p_cool_now, "unsure": p_cool_now }
+
+  p_after:
+    type: procedure
+    title: After cooling
+    steps:
+      - do: "Stop cooling. Dry them and cover lightly if they shiver."
+      - do: "Give small sips of water or a sweet or salty drink, only if fully awake."
+      - do: "Get them to medical care."
+        why: "Heat stroke can damage organs even after they feel better."
+    next: e_evacuate
+
+  p_rest:
+    type: procedure
+    title: Rest, cool and drink
+    steps:
+      - do: "Stop all activity and move into the shade."
+      - do: "Take off extra clothes."
+      - do: "Cool them: wet the skin, fan them, put hands and feet in cool water."
+      - do: "Give water or a sports drink in small sips, if they are not vomiting."
+        improvise: "Mix a little sugar and a pinch of salt into water."
+      - do: "Rest for 15 minutes."
+        timer_seconds: 900
+    next: q_better
+
+  q_better:
+    type: question
+    ask: "Do they feel better, without confusion or vomiting?"
+    answers: { "yes": e_better, "no": p_cool_now, "unsure": p_cool_now }
+
+  e_evacuate:
+    type: end
+    say: "Stay with them and check often. If they become confused again, restart cooling. If they stop breathing normally, start CPR."
+
+  e_better:
+    type: end
+    say: "Rest for the remainder of the day and keep drinking. Get medical help if they get worse, cannot drink without vomiting, or become confused."
+
+never_do:
+  - "Do not leave them alone in water."
+  - "Do not give drinks to someone who is confused or not fully awake."
+  - "Do not delay cooling in order to move them to help."
+
+evacuate_if:
+  - "Any confusion, strange behaviour, fit or passing out."
+  - "Stopped sweating, or cannot drink without vomiting."
+
+sources:
+  - { id: ifrc-2025, section: "Hyperthermia (p. 446-453)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Water immersion in a natural stream with a confused person: drowning risk."
+    - "IFRC recommends immersion for exertional heat stroke in adults; older people and children are not distinguished here."

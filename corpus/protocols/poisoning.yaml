@@ -1,0 +1,104 @@
+id: poisoning
+title: Poisoning
+urgency: critical
+
+match:
+  phrases:
+    - "ate a poisonous mushroom"
+    - "ate berries and feels sick"
+    - "swallowed something toxic"
+    - "breathed in fumes from the stove"
+    - "took too many pills"
+
+red_flags:
+  - sign: "Not responding and not breathing normally. If poison is around the mouth, push on the chest only, no mouth-to-mouth"
+    protocol: cpr
+  - sign: "Trouble breathing with swollen face or throat"
+    protocol: anaphylaxis
+
+start: c_how
+
+nodes:
+  c_how:
+    type: choice
+    ask: "How did the poison get in?"
+    options:
+      - { key: swallowed, label: "Swallowed: plant, mushroom, chemical or pills", next: q_awake }
+      - { key: fumes, label: "Breathed in smoke, gas or fumes", next: p_fumes }
+      - { key: skin, label: "Chemical on the skin or in the eyes", next: p_skin }
+      - { key: unsure, label: "Not sure", next: q_awake }
+
+  p_fumes:
+    type: procedure
+    title: Get into fresh air
+    steps:
+      - do: "Do not go in if the air could poison you too."
+        why: "Carbon monoxide has no smell."
+      - do: "If it is safe, get your friend into fresh air."
+      - do: "Put out or stay away from flames."
+    next: q_awake
+
+  p_skin:
+    type: procedure
+    title: Rinse it off
+    steps:
+      - do: "Protect your own hands before touching them."
+        improvise: "Use plastic bags as gloves."
+      - do: "Take off clothing that has the chemical on it."
+      - do: "Rinse skin or eyes with lots of clean running water for at least 20 minutes. Do not let it run onto the other eye or clean skin."
+        timer_seconds: 1200
+    next: q_awake
+
+  q_awake:
+    type: question
+    ask: "Is your friend awake and answering?"
+    answers: { "yes": p_awake, "no": q_breathing, "unsure": q_breathing }
+
+  q_breathing:
+    type: question
+    ask: "Is your friend breathing normally?"
+    help: "Gasping or occasional noisy breaths means NO."
+    answers: { "yes": h_recovery, "no": h_cpr, "unsure": h_cpr }
+
+  p_awake:
+    type: procedure
+    title: Get advice and watch
+    steps:
+      - do: "Call emergency services or a poison centre and do exactly what they say."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+      - do: "If something is still in their mouth, have them rinse with water and spit it out."
+      - do: "Do NOT make them vomit. Do not give anything to eat or drink unless a medical expert tells you to."
+        why: "Vomiting can burn the throat or block breathing."
+      - do: "Let them lie on their left side."
+      - do: "Keep the plant, mushroom, packet or bottle to show a doctor. Note how much and what time."
+        improvise: "Take photos."
+    next: e_watch
+
+  h_recovery: { type: handoff, protocol: unresponsive-breathing, say: "Put them on their side and watch their breathing." }
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR. If poison is around the mouth, push on the chest only." }
+
+  e_watch:
+    type: end
+    say: "Get them to medical care even if they feel well. Some poisons, including some mushrooms, cause serious harm many hours later. Watch their breathing and alertness."
+
+never_do:
+  - "Do not make them vomit."
+  - "Do not give milk, water or charcoal unless a medical expert says so."
+  - "Do not give mouth-to-mouth if there may be poison on their lips."
+  - "Do not enter a place filled with gas or fumes."
+
+evacuate_if:
+  - "Anyone who swallowed a wild mushroom, unknown plant, chemical or too much medicine."
+  - "Sleepy, confused, vomiting, or breathing is difficult."
+
+sources:
+  - { id: ifrc-2025, section: "Poisoning (p. 346-353); Burns, chemical burns (p. 288-298)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Rinse time of 20 minutes. IFRC says to rinse chemical burns until the pain eases."
+    - "Delayed mushroom poisoning wording is general knowledge, not from the cited section."
+    - "Opioid overdose and naloxone are not covered."

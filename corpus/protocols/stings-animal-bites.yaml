@@ -1,0 +1,137 @@
+id: stings-animal-bites
+title: Stings, ticks and animal bites
+urgency: urgent
+
+match:
+  phrases:
+    - "stung by a bee"
+    - "wasp sting"
+    - "there is a tick on me"
+    - "a dog bit her"
+    - "bitten by a monkey"
+    - "something bit me"
+
+red_flags:
+  - sign: "Trouble breathing, swollen face or throat, or feeling faint"
+    protocol: anaphylaxis
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+  - sign: "It was a snake"
+    protocol: snake-bite
+
+start: c_what
+
+nodes:
+  c_what:
+    type: choice
+    ask: "What bit or stung your friend?"
+    options:
+      - { key: insect, label: "Bee, wasp or other insect", next: q_allergy }
+      - { key: tick, label: "Tick (still attached)", next: p_tick }
+      - { key: animal, label: "Dog, cat, monkey, bat, other animal or person", next: q_heavy }
+      - { key: snake, label: "Snake", next: h_snake }
+      - { key: unsure, label: "Not sure", next: q_allergy }
+
+  q_allergy:
+    type: question
+    ask: "Any trouble breathing, swelling of the face or throat, rash all over, or feeling faint?"
+    answers: { "yes": h_anaphylaxis, "no": q_mouth, "unsure": h_anaphylaxis }
+
+  q_mouth:
+    type: question
+    ask: "Is the sting inside the mouth or on the throat?"
+    answers: { "yes": p_mouth, "no": p_sting, "unsure": p_sting }
+
+  p_mouth:
+    type: procedure
+    title: Sting in the mouth or throat
+    steps:
+      - do: "Get emergency help now."
+        why: "Swelling here can block breathing."
+      - do: "Give them something cold to suck."
+        improvise: "Ice, or sips of the coldest water you have."
+      - do: "Sit them upright and watch their breathing the whole time."
+    next: e_mouth
+
+  p_sting:
+    type: procedure
+    title: Treat the sting
+    steps:
+      - do: "If the stinger is still in, scrape it off sideways with something flat."
+        why: "Pinching it squeezes in more venom."
+        improvise: "Use a bank card or the back of a knife."
+      - do: "Wash the area with clean water."
+      - do: "Cool it to reduce pain and swelling. Take off rings if it is on the hand."
+        improvise: "A cloth soaked in stream water."
+      - do: "Tell them not to scratch."
+    next: e_sting
+
+  p_tick:
+    type: procedure
+    title: Remove the tick
+    steps:
+      - do: "Grip the tick with fine tweezers as close to the skin as you can."
+        improvise: "Use a tick card or tick tool if you have one."
+      - do: "Pull slowly and firmly straight out. Do not squeeze its body."
+      - do: "Wash the bite with soap and water."
+      - do: "Write down the date and where the bite is."
+    next: e_tick
+
+  q_heavy:
+    type: question
+    ask: "Is the wound bleeding heavily?"
+    answers: { "yes": h_bleeding, "no": p_animal, "unsure": p_animal }
+
+  p_animal:
+    type: procedure
+    title: Wash the bite very well
+    steps:
+      - do: "Get away from the animal."
+      - do: "Wash the wound with soap and lots of clean running water, right away, for several minutes."
+        why: "Washing lowers the risk of infection and rabies."
+        improvise: "Poke a hole in a bottle cap and squirt the water."
+      - do: "Press with a clean cloth if it bleeds, then cover it."
+      - do: "Get to a doctor as soon as you can, for possible rabies and tetanus shots."
+        why: "Rabies can be prevented after a bite, but is deadly once it starts."
+    next: e_animal
+
+  h_anaphylaxis: { type: handoff, protocol: anaphylaxis, say: "This may be a severe allergic reaction. Act now." }
+  h_bleeding: { type: handoff, protocol: severe-bleeding, say: "Stop the bleeding first." }
+  h_snake: { type: handoff, protocol: snake-bite, say: "Keep your friend completely still." }
+
+  e_mouth:
+    type: end
+    say: "Stay with them until a medical professional takes over. If breathing stops, start CPR."
+
+  e_sting:
+    type: end
+    say: "Watch them for the next 24 hours. Come back if breathing changes. See a doctor if there are many stings, they feel worse, or the redness and pain keep growing."
+
+  e_tick:
+    type: end
+    say: "See a doctor if a rash appears, especially a ring shape, or if there is fever, unusual tiredness or joint pain in the coming weeks."
+
+  e_animal:
+    type: end
+    say: "See a doctor even if the bite looks small. Watch for warmth, growing pain or fever."
+
+never_do:
+  - "Do not pull a stinger out with tweezers or fingers."
+  - "Do not burn a tick, freeze it, or put petrol or oil on it."
+  - "Do not try to catch the animal."
+
+evacuate_if:
+  - "Any sign of a severe allergic reaction."
+  - "Sting in the mouth or throat."
+  - "Bite from a wild or unknown animal, or any deep bite."
+
+sources:
+  - { id: ifrc-2025, section: "Mammal bites (p. 323-325); Insect bites or stings (p. 326-333)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Spider and scorpion stings and sea creatures are not covered specifically."
+    - "How long to wash an animal bite. The corpus says several minutes; some rabies guidance says 15."

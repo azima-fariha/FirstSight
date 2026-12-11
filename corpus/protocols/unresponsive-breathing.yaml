@@ -1,0 +1,85 @@
+id: unresponsive-breathing
+title: Not waking up, but breathing
+urgency: critical
+
+match:
+  phrases:
+    - "won't wake up but is breathing"
+    - "passed out"
+    - "unconscious"
+    - "fainted and not responding"
+    - "recovery position"
+
+red_flags:
+  - sign: "Breathing stops, or becomes gasping or very irregular"
+    protocol: cpr
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+
+start: q_injury
+
+nodes:
+  q_injury:
+    type: question
+    ask: "Could your friend have hurt their head, neck or back?"
+    help: "For example a fall, a dive into water, or something heavy hitting them."
+    answers: { "yes": h_head_spine, "no": p_recovery, "unsure": h_head_spine }
+
+  p_recovery:
+    type: procedure
+    title: Put them on their side
+    steps:
+      - do: "Kneel beside your friend. Place the arm nearest you out at a right angle."
+      - do: "Bring their other hand against the cheek nearest you, and bend their far knee up."
+      - do: "Pull the bent knee to roll them towards you onto their side. If they are pregnant, use the left side."
+      - do: "Tilt the head back a little and point the mouth down."
+        why: "This keeps the airway open and lets vomit drain out."
+      - do: "Get help. Cover them and put something between them and the cold ground."
+        improvise: "No signal? If you must leave, keep them on their side and mark the spot."
+    next: c_state
+
+  c_state:
+    type: choice
+    ask: "How is your friend now? Check their breathing."
+    options:
+      - { key: same, label: "Still not awake, breathing normally", next: p_watch }
+      - { key: not-breathing, label: "Not breathing normally, or not sure", next: h_cpr }
+      - { key: awake, label: "Awake and talking", next: e_awake }
+
+  p_watch:
+    type: procedure
+    title: Keep watching
+    steps:
+      - do: "Watch the chest and listen to the breathing the whole time."
+      - do: "Look for clues: injury, medical bracelet, medicine, bite or sting."
+      - do: "Check again in 2 minutes."
+        timer_seconds: 120
+    next: c_state
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now." }
+  h_head_spine: { type: handoff, protocol: head-spine-injury, say: "Do not roll them yet. Protect the head and neck." }
+
+  e_awake:
+    type: end
+    say: "Let them rest on their side and keep them warm. Ask what happened and whether they have any illness or allergy. Do not let them walk off alone. They still need to see a doctor."
+
+never_do:
+  - "Do not leave them lying on their back."
+  - "Do not give food, drink or medicine by mouth to someone who is not fully awake."
+  - "Do not put anything in their mouth."
+
+evacuate_if:
+  - "Anyone who was unresponsive, even if they have woken up."
+
+sources:
+  - { id: ifrc-2025, section: "Unresponsive and breathing normally (p. 152-154)" }
+  - { id: erc-fa-2025, section: "Recovery position" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "The wording of the roll into the recovery position (standard technique, not spelled out in the cited text)."
+    - "Leaving an unresponsive casualty alone to fetch help."
+    - "Recheck interval of 2 minutes."

@@ -1,0 +1,85 @@
+id: chest-pain
+title: Chest pain (possible heart attack)
+urgency: critical
+
+match:
+  phrases:
+    - "chest pain"
+    - "pressure in the chest"
+    - "pain going down his left arm"
+    - "I think she is having a heart attack"
+    - "tight chest and sweating"
+
+red_flags:
+  - sign: "Stops responding and is not breathing normally"
+    protocol: cpr
+
+start: p_sit
+
+nodes:
+  p_sit:
+    type: procedure
+    title: Sit them down and get help
+    steps:
+      - do: "Help your friend sit down, half upright and supported. No more walking."
+        why: "Rest means less work for the heart."
+      - do: "Get emergency help now, even if the pain has only just started."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "If they have their own heart medicine, help them take it."
+      - do: "If there is a defibrillator (AED), put it next to them."
+    next: q_aspirin_unsafe
+
+  q_aspirin_unsafe:
+    type: question
+    ask: "Are they allergic to aspirin, under 16, bleeding, or told by a doctor not to take it?"
+    help: "Also answer YES if they have just taken their usual aspirin, or have signs of a stroke."
+    answers: { "yes": p_watch, "no": q_have_aspirin, "unsure": p_watch }
+
+  q_have_aspirin:
+    type: question
+    ask: "Do you have aspirin?"
+    help: "Check the label. Paracetamol and ibuprofen are NOT aspirin."
+    answers: { "yes": p_aspirin, "no": p_watch, "unsure": p_watch }
+
+  p_aspirin:
+    type: procedure
+    title: Give aspirin
+    steps:
+      - do: "Have them chew 150 to 500 mg of aspirin (usually one 300 mg tablet)."
+        why: "It helps stop the clot in the heart from growing."
+      - do: "Write down the time and how much."
+    next: p_watch
+
+  p_watch:
+    type: procedure
+    title: Stay and watch
+    steps:
+      - do: "Keep them calm, still and warm."
+      - do: "Check their breathing and alertness the whole time."
+      - do: "If they must be moved to reach help, carry them."
+        why: "Walking could stop the heart."
+    next: e_watch
+
+  e_watch:
+    type: end
+    say: "Stay with them until help arrives. If they stop responding and are not breathing normally, start CPR at once."
+
+never_do:
+  - "Do not let them walk or exert themselves."
+  - "Do not give aspirin to someone who is allergic to it."
+  - "Do not leave them alone unless it is the only way to get help."
+
+evacuate_if:
+  - "Any chest pain that may come from the heart, even if it goes away."
+
+sources:
+  - { id: ifrc-2025, section: "Chest pain, cardiac (p. 358-365)" }
+  - { id: erc-fa-2025, section: "Chest pain" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Giving aspirin from an app with no clinician. The exclusions asked here (under 16, bleeding, stroke signs) go beyond the two IFRC lists."
+    - "Moving a person with suspected heart attack when no help can reach them."

@@ -1,0 +1,137 @@
+id: choking
+title: Choking
+urgency: critical
+
+match:
+  phrases:
+    - "choking"
+    - "something stuck in his throat"
+    - "can't breathe while eating"
+    - "food went down the wrong way"
+    - "holding her throat"
+
+red_flags:
+  - sign: "Stops responding"
+    protocol: cpr
+
+start: q_baby
+
+nodes:
+  q_baby:
+    type: question
+    ask: "Is it a baby under 1 year old?"
+    answers: { "yes": p_baby_blows, "no": q_cough, "unsure": q_cough }
+
+  q_cough:
+    type: question
+    ask: "Can your friend speak or cough strongly?"
+    answers: { "yes": p_cough, "no": p_back_blows, "unsure": p_back_blows }
+
+  p_cough:
+    type: procedure
+    title: Let them cough
+    steps:
+      - do: "Tell them to keep coughing."
+        why: "Their own cough works better than anything you can do."
+      - do: "Do not hit their back. Stay and watch closely."
+    next: c_after_cough
+
+  c_after_cough:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: cleared, label: "It came out, breathing is normal", next: e_cleared }
+      - { key: coughing, label: "Still coughing strongly", next: p_cough }
+      - { key: worse, label: "Cannot cough, speak or breathe", next: p_back_blows }
+
+  p_back_blows:
+    type: procedure
+    title: 5 back blows
+    steps:
+      - do: "Stand beside them and lean them well forward, holding their chest with one hand."
+      - do: "Hit firmly between the shoulder blades with the heel of your hand, up to 5 times. Stop if it comes out."
+    next: q_cleared_blows
+
+  q_cleared_blows:
+    type: question
+    ask: "Did it come out? Can they breathe now?"
+    answers: { "yes": e_cleared, "no": p_thrusts, "unsure": p_thrusts }
+
+  p_thrusts:
+    type: procedure
+    title: 5 belly thrusts
+    steps:
+      - do: "Stand behind them and put your arms around their waist."
+      - do: "Make a fist just above the belly button, below the ribs. Hold it with your other hand."
+        improvise: "Pregnant, or too big to reach around? Pull on the middle of the chest instead."
+      - do: "Pull sharply inwards and upwards, up to 5 times. Stop if it comes out."
+      - do: "Shout for someone to call for help."
+    next: c_after_thrusts
+
+  c_after_thrusts:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: cleared, label: "It came out, breathing is normal", next: e_cleared }
+      - { key: still, label: "Still choking", next: p_back_blows }
+      - { key: unresponsive, label: "Stopped responding", next: h_cpr }
+
+  p_baby_blows:
+    type: procedure
+    title: 5 back blows for a baby
+    steps:
+      - do: "If the baby is coughing or crying loudly, just watch. If not, continue."
+      - do: "Lay the baby face down along your arm or thigh, head lower than body. Support the jaw."
+      - do: "Hit firmly between the shoulder blades up to 5 times."
+    next: q_baby_cleared
+
+  q_baby_cleared:
+    type: question
+    ask: "Is the baby breathing, crying or coughing normally now?"
+    answers: { "yes": e_cleared, "no": p_baby_thrusts, "unsure": p_baby_thrusts }
+
+  p_baby_thrusts:
+    type: procedure
+    title: 5 chest thrusts for a baby
+    steps:
+      - do: "Turn the baby onto their back on your knees, supporting the head."
+      - do: "Circle the chest with your hands. Press sharply with both thumbs in the middle of the chest, up to 5 times."
+      - do: "Shout for someone to call for help."
+    next: c_baby_after
+
+  c_baby_after:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: cleared, label: "It came out, baby is breathing", next: e_cleared }
+      - { key: still, label: "Still choking", next: p_baby_blows }
+      - { key: unresponsive, label: "Baby has gone limp, not responding", next: h_cpr }
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now. Look in the mouth before each breath." }
+
+  e_cleared:
+    type: end
+    say: "Keep watching them. They should see a doctor if you did thrusts, or if they keep coughing, have trouble swallowing, or feel something is still stuck."
+
+never_do:
+  - "Do not sweep your finger blindly in the mouth. Only take out something you can see."
+  - "Never use belly thrusts on a baby."
+  - "Do not give water to wash it down."
+
+evacuate_if:
+  - "You used belly or chest thrusts."
+  - "Still coughing, hard to swallow, or noisy breathing."
+
+sources:
+  - { id: ifrc-2025, section: "Choking (p. 238-241)" }
+  - { id: erc-fa-2025, section: "Choking in an adult person" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Body positioning for back blows and for holding a baby (standard technique, not spelled out in the cited text)."
+    - "Chest thrusts for pregnant or very large people."
+    - "'Look in the mouth before each breath' during CPR after choking."
+    - "'Do not give water' is general practice, not from the cited sections."

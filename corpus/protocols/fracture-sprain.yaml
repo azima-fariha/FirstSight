@@ -1,0 +1,116 @@
+id: fracture-sprain
+title: Broken bone or sprain
+urgency: urgent
+
+match:
+  phrases:
+    - "I think her arm is broken"
+    - "twisted his ankle"
+    - "heard a snap in the leg"
+    - "can't walk after falling"
+    - "bone sticking out"
+
+red_flags:
+  - sign: "Fell from height, or hurt head, neck or back"
+    protocol: head-spine-injury
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+  - sign: "Pale, cold, weak or confused"
+    protocol: shock
+
+start: q_open
+
+nodes:
+  q_open:
+    type: question
+    ask: "Is there bone sticking out, or an open wound over the injury?"
+    answers: { "yes": p_open, "no": q_thigh, "unsure": p_open }
+
+  p_open:
+    type: procedure
+    title: Cover the wound
+    steps:
+      - do: "Press around the wound to stop bleeding. Do not press on the bone."
+      - do: "Cover it with a clean cloth."
+      - do: "Do not push the bone back in."
+    next: p_serious
+
+  q_thigh:
+    type: question
+    ask: "Is it the thigh or hip, is the limb bent or twisted the wrong way, or is the pain or swelling very bad?"
+    answers: { "yes": p_serious, "no": p_minor, "unsure": p_serious }
+
+  p_serious:
+    type: procedure
+    title: Keep it still and get help
+    steps:
+      - do: "Keep the injured part exactly as it is. Do not try to straighten it."
+      - do: "Support it with your hands or soft padding."
+        improvise: "Rolled clothes or a sleeping bag on both sides."
+      - do: "Get emergency help."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+      - do: "Lay your friend down and keep them warm."
+    next: q_move
+
+  p_minor:
+    type: procedure
+    title: Rest and cool
+    steps:
+      - do: "Stop and rest. Do not walk on it or use it."
+      - do: "Cool it for up to 20 minutes, with a cloth between the cold and the skin."
+        improvise: "A bottle of stream water or a wet cloth."
+        timer_seconds: 1200
+      - do: "Raise it if that feels comfortable."
+      - do: "Take off rings or tight items nearby before it swells."
+    next: q_move
+
+  q_move:
+    type: question
+    ask: "Do you have to move your friend yourselves to reach help or safety?"
+    answers: { "yes": p_splint, "no": e_wait, "unsure": p_splint }
+
+  p_splint:
+    type: procedure
+    title: Make a splint
+    steps:
+      - do: "Pad around the injury with something soft."
+      - do: "For a leg or arm, place something stiff along it, reaching past the joint above and below."
+        improvise: "Sticks, a walking pole, a rolled sleeping mat."
+      - do: "Tie it above and below the injury, not on it."
+        improvise: "Strips of clothing or backpack straps."
+      - do: "For an arm, hold it against the chest in a sling."
+        improvise: "Fold the bottom of their shirt up and pin it."
+      - do: "Check fingers or toes are warm, have normal colour and can feel your touch. If not, loosen the ties."
+      - do: "Carry them if it is a leg. Do not let them walk on it."
+    next: e_moving
+
+  e_wait:
+    type: end
+    say: "Keep it still and supported while you wait. Check fingers or toes now and then. Treat it as broken until an X-ray shows otherwise."
+
+  e_moving:
+    type: end
+    say: "Move slowly and check fingers or toes often. They need an X-ray, even if it feels better."
+
+never_do:
+  - "Do not straighten a bent limb or push bone back in."
+  - "Do not let them walk on an injured leg."
+  - "Do not put ice directly on the skin, or use heat."
+
+evacuate_if:
+  - "Bone showing, or the limb looks the wrong shape."
+  - "Thigh, hip or pelvis injury."
+  - "Fingers or toes turn cold, pale, blue or numb. This is very urgent."
+  - "Any doubt whether it is broken."
+
+sources:
+  - { id: ifrc-2025, section: "Fractures, sprains and strains (p. 301-306)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Splinting method is standard technique, not spelled out in the cited section."
+    - "Cold pale limb far from help: IFRC allows straightening only by trained people, so the corpus never advises it."
+    - "Pelvic fracture and dislocations are not handled separately."

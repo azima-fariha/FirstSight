@@ -1,0 +1,120 @@
+id: hypothermia
+title: Too cold (hypothermia)
+urgency: critical
+
+match:
+  phrases:
+    - "shivering and can't stop"
+    - "freezing and confused"
+    - "fell in cold water and is very cold"
+    - "stopped shivering but ice cold"
+    - "got soaked in the cold"
+
+red_flags:
+  - sign: "Not responding and not breathing normally. Keep doing CPR for a long time: cold people can recover"
+    protocol: cpr
+
+start: q_awake
+
+nodes:
+  q_awake:
+    type: question
+    ask: "Is your friend awake and answering?"
+    answers: { "yes": p_shelter, "no": q_breathing, "unsure": q_breathing }
+
+  q_breathing:
+    type: question
+    ask: "Is your friend breathing normally?"
+    help: "A very cold person breathes slowly. Look for a full 10 seconds."
+    answers: { "yes": p_unresponsive, "no": h_cpr, "unsure": h_cpr }
+
+  p_shelter:
+    type: procedure
+    title: Stop the cooling
+    steps:
+      - do: "Get out of the wind, rain or water. Handle your friend gently."
+        why: "Rough movement can upset a cold heart."
+      - do: "Put a layer between them and the ground."
+        improvise: "Sleeping mat, backpack, dry leaves or branches."
+      - do: "Take off wet clothes and dry them."
+      - do: "Wrap them in dry layers, covering the head. Add a windproof or waterproof layer outside."
+        improvise: "Sleeping bag, spare clothes, tent sheet, emergency foil blanket."
+      - do: "Get emergency help."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+    next: q_shivering
+
+  q_shivering:
+    type: question
+    ask: "Is your friend shivering, and able to think and talk clearly?"
+    help: "Answer NO if shivering has stopped, or they are confused or clumsy."
+    answers: { "yes": p_mild, "no": p_severe, "unsure": p_severe }
+
+  p_mild:
+    type: procedure
+    title: Let them warm up
+    steps:
+      - do: "Give a warm sweet drink and something to eat, if they can swallow easily. No alcohol."
+      - do: "Keep them wrapped up. They can tense and relax their big muscles to make heat."
+      - do: "Wait 15 minutes and check again."
+        timer_seconds: 900
+    next: q_still_ok
+
+  q_still_ok:
+    type: question
+    ask: "Are they warmer and still thinking clearly?"
+    answers: { "yes": e_better, "no": p_severe, "unsure": p_severe }
+
+  p_severe:
+    type: procedure
+    title: Warm them carefully
+    steps:
+      - do: "Keep them lying flat and still. Do not let them walk."
+      - do: "Cut wet clothes off rather than pulling them."
+      - do: "Put warm things wrapped in cloth against their body."
+        improvise: "Bottles of warm water or warm stones, always wrapped. Or lie close to share body heat."
+      - do: "Build a shelter, and a fire for warmth if you safely can. Do not put them right next to it."
+      - do: "Watch their breathing and alertness the whole time."
+    next: e_severe
+
+  p_unresponsive:
+    type: procedure
+    title: Protect and warm
+    steps:
+      - do: "Very gently get them onto their side, on something insulating."
+      - do: "Cover them completely except the face."
+      - do: "Put wrapped warm things against their body."
+      - do: "Get emergency help."
+      - do: "Watch their breathing the whole time."
+    next: e_severe
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR. With a very cold person, do not give up early." }
+
+  e_better:
+    type: end
+    say: "Keep them dry, warm and fed, and do not let them go back into the cold. They should still see a doctor."
+
+  e_severe:
+    type: end
+    say: "This is life-threatening. Stay with them and keep them warm until help arrives. If they stop breathing normally, start CPR."
+
+never_do:
+  - "Do not rub their skin."
+  - "Do not put hot stones or bottles directly on the skin."
+  - "Do not give alcohol."
+  - "Do not give food or drink to someone who is confused or sleepy."
+
+evacuate_if:
+  - "Every case of hypothermia."
+  - "Shivering stops, confusion, or sleepiness. This is very urgent."
+
+sources:
+  - { id: ifrc-2025, section: "Hypothermia (p. 461-466)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Rolling an unresponsive hypothermic person onto their side, given the heart rhythm risk."
+    - "Body-to-body warming and the 15 minute recheck are general practice, not from the cited section."
+    - "Frostbite is not covered."

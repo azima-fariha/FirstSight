@@ -1,0 +1,131 @@
+id: eye-injury
+title: Eye injury
+urgency: urgent
+
+match:
+  phrases:
+    - "something in my eye"
+    - "branch poked her in the eye"
+    - "got hit in the eye"
+    - "chemical splashed in the eye"
+    - "snow blindness"
+
+red_flags:
+  - sign: "Hit hard on the head, confused or passed out"
+    protocol: head-spine-injury
+
+start: c_what
+
+nodes:
+  c_what:
+    type: choice
+    ask: "What happened to the eye?"
+    options:
+      - { key: stuck, label: "Something sharp is stuck in it, or it was pierced", next: p_pierced }
+      - { key: chemical, label: "A chemical splashed in", next: p_chemical }
+      - { key: dust, label: "Dust, sand or an insect in it", next: p_rinse }
+      - { key: blow, label: "A hit or blow", next: q_blow_serious }
+      - { key: glare, label: "Painful after bright sun or snow", next: p_glare }
+      - { key: unsure, label: "Not sure", next: p_pierced }
+
+  p_pierced:
+    type: procedure
+    title: Do not touch it
+    steps:
+      - do: "Do NOT pull anything out, rinse, or press on the eye."
+      - do: "Shield it without touching the eye or the object."
+        improvise: "Tape the bottom of a paper cup over it."
+      - do: "Keep your friend still and calm, and tell them not to rub or move their eyes."
+      - do: "Get emergency help. Lead them; do not let them walk alone."
+    next: e_urgent
+
+  p_chemical:
+    type: procedure
+    title: Rinse now
+    steps:
+      - do: "Hold the eye open and pour clean water over it. Do not let it run into the other eye."
+        improvise: "Use drinking water bottles."
+      - do: "Take out contact lenses while rinsing."
+      - do: "Keep rinsing for at least 20 minutes."
+        timer_seconds: 1200
+      - do: "Get emergency help. Keep the container of the chemical."
+    next: e_urgent
+
+  p_rinse:
+    type: procedure
+    title: Wash it out
+    steps:
+      - do: "Tell them not to rub the eye."
+      - do: "Take out contact lenses."
+      - do: "Hold the eye open and pour clean water gently over it for several minutes."
+    next: q_still_there
+
+  q_still_there:
+    type: question
+    ask: "Is there still pain, or the feeling that something is in it, or any change in sight?"
+    answers: { "yes": p_cover, "no": e_fine, "unsure": p_cover }
+
+  q_blow_serious:
+    type: question
+    ask: "Any change in sight, bad pain, blood in or from the eye, vomiting, or can't move or open it?"
+    answers: { "yes": p_cover, "no": p_cold, "unsure": p_cover }
+
+  p_cold:
+    type: procedure
+    title: Cool and rest
+    steps:
+      - do: "Hold a cool damp cloth gently around the eye. Do not press."
+      - do: "Rest and watch for 24 hours."
+    next: e_watch
+
+  p_cover:
+    type: procedure
+    title: Protect it and get care
+    steps:
+      - do: "Cover the eye loosely without pressing."
+      - do: "Get to a doctor as soon as possible."
+    next: e_urgent
+
+  p_glare:
+    type: procedure
+    title: Rest the eyes
+    steps:
+      - do: "Get out of the bright light. Take out contact lenses."
+      - do: "Keep the eyes closed, with a cool damp cloth over them."
+      - do: "Wear sunglasses. Do not rub."
+        improvise: "Cut thin slits in cardboard as glasses."
+    next: e_watch
+
+  e_urgent:
+    type: end
+    say: "This needs a doctor urgently to protect their sight. Stay with them and guide them."
+
+  e_fine:
+    type: end
+    say: "Do not rub it. See a doctor if pain, redness or blurred sight appears."
+
+  e_watch:
+    type: end
+    say: "If sight changes, pain gets worse, or it is not better within 24 hours, get medical help."
+
+never_do:
+  - "Do not remove anything stuck in the eye."
+  - "Do not rub or press on an injured eye."
+  - "Do not put in contact lenses until it has healed."
+
+evacuate_if:
+  - "Anything pierced the eye or hit it at high speed."
+  - "Chemical in the eye."
+  - "Any change in sight, severe pain or bleeding."
+
+sources:
+  - { id: nhs-eye, section: "Eye injuries" }
+  - { id: ifrc-2025, section: "Burns, chemical burn to eye (p. 288-298); Flash eye (p. 299-300)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Paper cup shield and cardboard slit glasses are general outdoor practice."
+    - "'Not sure' routes to the pierced-eye advice, which delays rinsing if it was in fact a chemical."

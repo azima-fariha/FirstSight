@@ -1,0 +1,136 @@
+id: anaphylaxis
+title: Severe allergic reaction
+urgency: critical
+
+match:
+  phrases:
+    - "allergic reaction"
+    - "bee sting and face is swelling"
+    - "throat closing up"
+    - "ate nuts and can't breathe"
+    - "hives all over"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+
+start: q_severe
+
+nodes:
+  q_severe:
+    type: question
+    ask: "Is there trouble breathing or swallowing, a swollen tongue or throat, or feeling faint or confused?"
+    help: "These can start within minutes of a sting, food or medicine."
+    answers: { "yes": q_pen, "no": e_mild, "unsure": q_pen }
+
+  q_pen:
+    type: question
+    ask: "Does your friend have an adrenaline pen (like an EpiPen)?"
+    help: "Check pockets and bags."
+    answers: { "yes": p_pen, "no": p_no_pen, "unsure": p_search }
+
+  p_search:
+    type: procedure
+    title: Look for the pen
+    steps:
+      - do: "Ask your friend, and search their pockets, bag and first aid kit."
+      - do: "Look for a thick pen-shaped tube with a medical label."
+    next: q_pen
+
+  p_pen:
+    type: procedure
+    title: Use the adrenaline pen now
+    steps:
+      - do: "Take off the safety cap. Keep your fingers away from both ends."
+      - do: "Push the needle end firmly into the middle of the outer thigh. Thin clothing is fine."
+        why: "Adrenaline is the one thing that stops this reaction. Do not wait."
+      - do: "Hold it there for as long as the label on the pen says, then pull it out."
+      - do: "Write down the time."
+      - do: "Get emergency help."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+    next: p_position
+
+  p_position:
+    type: procedure
+    title: Position and watch
+    steps:
+      - do: "If breathing is hard, let them sit up. If they feel faint, lay them flat."
+      - do: "Do not let them stand or walk."
+      - do: "Watch them for 5 minutes."
+        timer_seconds: 300
+    next: c_after_pen
+
+  c_after_pen:
+    type: choice
+    ask: "How is your friend after 5 minutes?"
+    options:
+      - { key: better, label: "Clearly better", next: p_watch }
+      - { key: same, label: "Same or worse, or not sure", next: q_second }
+      - { key: not-breathing, label: "Not responding, not breathing normally", next: h_cpr }
+
+  q_second:
+    type: question
+    ask: "Is there a second adrenaline pen?"
+    answers: { "yes": p_second, "no": p_watch, "unsure": p_watch }
+
+  p_second:
+    type: procedure
+    title: Give the second pen
+    steps:
+      - do: "Use the second pen in the other thigh, the same way."
+      - do: "Write down the time."
+    next: p_watch
+
+  p_no_pen:
+    type: procedure
+    title: No adrenaline pen
+    steps:
+      - do: "Get emergency help right now. This is the most urgent thing."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+      - do: "Move them away from the cause. Brush or scrape off a bee sting."
+      - do: "If breathing is hard, let them sit up. If they feel faint, lay them flat."
+      - do: "If you can reach a doctor by phone, ask what medicine you may give."
+        why: "Allergy tablets do not replace adrenaline."
+    next: p_watch
+
+  p_watch:
+    type: procedure
+    title: Stay and watch
+    steps:
+      - do: "Keep them warm and still."
+      - do: "Check their breathing and how alert they are every few minutes."
+      - do: "Get them to medical care even if they feel well again."
+        why: "The reaction can come back hours or even days later."
+    next: e_watch
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now." }
+
+  e_watch:
+    type: end
+    say: "Stay with them until a medical professional takes over. If they stop breathing normally, start CPR."
+
+  e_mild:
+    type: end
+    say: "This looks mild for now. Move away from the cause and help them take their own allergy medicine if they have it. Ask them not to scratch. Watch closely: if breathing, swallowing or alertness changes, come back to this and answer again."
+
+never_do:
+  - "Do not wait to see if it gets better before using the pen."
+  - "Do not let them stand up or walk around."
+  - "Do not inject the pen anywhere except the outer thigh."
+
+evacuate_if:
+  - "Any severe reaction, even if the pen worked."
+
+sources:
+  - { id: ifrc-2025, section: "Allergic reaction and anaphylaxis (p. 376-378)" }
+  - { id: erc-fa-2025, section: "Anaphylaxis" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Pen handling (cap, hold time) varies by brand; the steps defer to the label."
+    - "Second dose after 5 minutes (ERC); IFRC says 5 to 10 minutes."
+    - "Nasal adrenaline is not covered."
+    - "Scraping off a bee sting is general practice, not from the cited sections."

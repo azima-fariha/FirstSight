@@ -1,0 +1,82 @@
+id: stroke
+title: Stroke
+urgency: critical
+
+match:
+  phrases:
+    - "one side of her face is drooping"
+    - "can't lift his arm"
+    - "speech is slurred suddenly"
+    - "sudden weakness on one side"
+    - "I think it's a stroke"
+
+red_flags:
+  - sign: "Stops responding and is not breathing normally"
+    protocol: cpr
+
+start: p_fast
+
+nodes:
+  p_fast:
+    type: procedure
+    title: Do the FAST check
+    steps:
+      - do: "FACE: ask them to smile. Does one side droop?"
+      - do: "ARMS: ask them to hold both arms out with eyes closed. Does one drift down?"
+      - do: "SPEECH: ask them to repeat a simple sentence. Is it slurred or strange?"
+    next: q_fast
+
+  q_fast:
+    type: question
+    ask: "Was there a problem with the face, arms or speech?"
+    answers: { "yes": p_help, "no": q_sugar, "unsure": p_help }
+
+  q_sugar:
+    type: question
+    ask: "Does your friend have diabetes?"
+    help: "Low blood sugar can look like a stroke."
+    answers: { "yes": h_sugar, "no": e_not_clear, "unsure": e_not_clear }
+
+  p_help:
+    type: procedure
+    title: This may be a stroke - get help now
+    steps:
+      - do: "Get emergency help immediately. Every minute matters."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "Write down the time the signs started."
+        why: "Some treatments only work in the first few hours."
+      - do: "Help them lie down or sit, whichever is comfortable and safe."
+      - do: "Do not give food, drink or medicine, including aspirin."
+        why: "They may not be able to swallow, and aspirin makes a bleeding stroke worse."
+      - do: "If they become sleepy, roll them onto their side."
+    next: e_stroke
+
+  h_sugar: { type: handoff, protocol: low-blood-sugar, say: "Check for low blood sugar." }
+
+  e_stroke:
+    type: end
+    say: "Get them to a hospital as fast as possible, even if the signs go away. Keep checking their breathing."
+
+  e_not_clear:
+    type: end
+    say: "A stroke is less likely but not ruled out. If they have sudden weakness, confusion, vision loss or a very bad headache, treat it as a stroke and get help."
+
+never_do:
+  - "Do not give aspirin."
+  - "Do not give food or drink."
+  - "Do not wait to see if it passes."
+
+evacuate_if:
+  - "Any stroke sign, even if it lasted only a few minutes."
+
+sources:
+  - { id: ifrc-2025, section: "Stroke (p. 366-375)" }
+  - { id: erc-fa-2025, section: "Stroke" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "'No food, drink or aspirin' is general stroke first aid, not from the cited good practice points."
+    - "A long evacuation where the person needs water."

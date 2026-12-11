@@ -1,0 +1,90 @@
+id: frostbite
+title: Frostbite
+urgency: urgent
+
+match:
+  phrases:
+    - "fingers are white and numb from the cold"
+    - "toes are frozen"
+    - "skin is hard and waxy"
+    - "frostbite"
+    - "nose turned black in the cold"
+
+red_flags:
+  - sign: "Shivering hard, confused or very sleepy"
+    protocol: hypothermia
+
+start: p_shelter
+
+nodes:
+  p_shelter:
+    type: procedure
+    title: Get out of the cold
+    steps:
+      - do: "Get into shelter and warm the whole person first. Replace wet clothes with dry ones."
+      - do: "Gently take off rings or tight things from the frozen part."
+      - do: "Do not rub it, and do not let them walk on frozen feet if you can avoid it."
+    next: q_refreeze
+
+  q_refreeze:
+    type: question
+    ask: "Could the part freeze again before you reach medical care?"
+    answers: { "yes": p_protect, "no": q_help_near, "unsure": p_protect }
+
+  q_help_near:
+    type: question
+    ask: "Can you reach medical care within 2 hours?"
+    answers: { "yes": p_protect, "no": q_water, "unsure": p_protect }
+
+  q_water:
+    type: question
+    ask: "Can you make plenty of warm water and keep it warm?"
+    help: "Body warm: 37 to 39 °C. It should feel comfortably warm to your elbow."
+    answers: { "yes": p_rewarm, "no": p_protect, "unsure": p_protect }
+
+  p_protect:
+    type: procedure
+    title: Protect it, do not thaw yet
+    steps:
+      - do: "Cover the frozen part loosely with dry, soft material."
+        why: "Thawing and freezing again does far more damage."
+      - do: "Keep it away from fire and hot objects."
+      - do: "Get to medical care."
+    next: e_care
+
+  p_rewarm:
+    type: procedure
+    title: Rewarm in warm water
+    steps:
+      - do: "Put the part in warm water, 37 to 39 °C. Test it with your elbow first."
+        why: "They cannot feel if it is too hot."
+      - do: "If they are not allergic and may take it, 400 to 800 mg of ibuprofen helps the skin recover."
+      - do: "Keep it in about 30 minutes, adding warm water, until the skin is soft and red or purple. It will hurt."
+        timer_seconds: 1800
+      - do: "Pat dry. Wrap loosely in clean dressings, with some between each finger or toe."
+    next: e_care
+
+  e_care:
+    type: end
+    say: "Keep the part warm, dry and protected, and get medical care as soon as possible. Leave blisters alone."
+
+never_do:
+  - "Do not rub it, with hands or snow."
+  - "Do not warm it by a fire, stove or hot stone."
+  - "Do not thaw it if it could freeze again."
+  - "Do not break blisters."
+
+evacuate_if:
+  - "Every case of frostbite."
+
+sources:
+  - { id: ifrc-2025, section: "Frostbite (p. 467-469)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Ibuprofen dose, and which conditions should exclude it."
+    - "Testing water temperature with an elbow is only approximate."
+    - "Walking on frozen feet during evacuation."

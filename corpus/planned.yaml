@@ -1,0 +1,3 @@
+# Protocols that others may hand off to but are not written yet.
+# Remove an id once its file exists. The validator warns about each one in use.
+planned: []

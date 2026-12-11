@@ -1,0 +1,121 @@
+id: asthma
+title: Asthma attack
+urgency: critical
+
+match:
+  phrases:
+    - "asthma attack"
+    - "wheezing and can't breathe"
+    - "needs his inhaler"
+    - "coughing and tight chest, she has asthma"
+
+red_flags:
+  - sign: "Stops responding and is not breathing normally"
+    protocol: cpr
+  - sign: "Swollen face or throat after a sting or food"
+    protocol: anaphylaxis
+
+start: p_sit
+
+nodes:
+  p_sit:
+    type: procedure
+    title: Sit them up
+    steps:
+      - do: "Sit them up, leaning slightly forward with arms resting on something."
+        why: "This makes breathing easier."
+        improvise: "A backpack on their knees works."
+      - do: "Loosen tight clothing and move away from smoke or dust."
+      - do: "Speak calmly and stay with them."
+    next: q_inhaler
+
+  q_inhaler:
+    type: question
+    ask: "Do they have their reliever inhaler?"
+    help: "Often blue. Check pockets and bags."
+    answers: { "yes": p_inhaler, "no": p_no_inhaler, "unsure": p_search }
+
+  p_search:
+    type: procedure
+    title: Find the inhaler
+    steps:
+      - do: "Ask them, and search their pockets and bag."
+    next: q_inhaler
+
+  p_inhaler:
+    type: procedure
+    title: Use the inhaler
+    steps:
+      - do: "Shake the inhaler. Attach the spacer tube if they have one."
+      - do: "Help them take a puff, breathing in slowly, as their doctor or the label says."
+      - do: "Wait a few minutes."
+        timer_seconds: 240
+    next: q_better
+
+  q_better:
+    type: question
+    ask: "Is their breathing clearly better?"
+    answers: { "yes": e_better, "no": p_severe, "unsure": p_severe }
+
+  p_severe:
+    type: procedure
+    title: Get emergency help
+    steps:
+      - do: "Get emergency help now."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "Keep them sitting up. Give more puffs as the label or their asthma plan says."
+      - do: "Watch for blue lips, exhaustion, confusion or very quiet breathing."
+        why: "Quiet breathing can mean almost no air is getting in."
+    next: c_state
+
+  p_no_inhaler:
+    type: procedure
+    title: No inhaler
+    steps:
+      - do: "Get emergency help now."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "Keep them sitting up, calm, in clean fresh air."
+    next: c_state
+
+  c_state:
+    type: choice
+    ask: "How is their breathing now?"
+    options:
+      - { key: same, label: "Still struggling, or not sure", next: p_stay }
+      - { key: better, label: "Much better", next: e_better }
+      - { key: stopped, label: "Not responding, not breathing normally", next: h_cpr }
+
+  p_stay:
+    type: procedure
+    title: Stay with them
+    steps:
+      - do: "Keep them upright and calm. Use the inhaler again as the label says."
+      - do: "Check again in a few minutes."
+        timer_seconds: 240
+    next: c_state
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR. Give rescue breaths if you can." }
+
+  e_better:
+    type: end
+    say: "Let them rest and keep the inhaler close. Avoid hard effort. They should see a doctor, and get help at once if it comes back."
+
+never_do:
+  - "Do not make them lie down."
+  - "Do not leave them alone."
+
+evacuate_if:
+  - "No inhaler, or the inhaler does not help within a few minutes."
+  - "Blue lips, confusion, exhaustion or very quiet breathing."
+
+sources:
+  - { id: ifrc-2025, section: "Asthma attack (p. 245-249)" }
+  - { id: erc-fa-2025, section: "Asthma" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "No number of puffs is given; the corpus defers to the label. Many first aid courses give a fixed schedule."
+    - "The 4 minute wait."

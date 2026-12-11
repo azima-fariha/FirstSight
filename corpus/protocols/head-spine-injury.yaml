@@ -1,0 +1,125 @@
+id: head-spine-injury
+title: Head, neck or back injury
+urgency: critical
+
+match:
+  phrases:
+    - "fell from a tree"
+    - "hit his head"
+    - "neck hurts after a fall"
+    - "can't feel her legs"
+    - "dived into shallow water"
+
+red_flags:
+  - sign: "Not breathing normally"
+    protocol: cpr
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+
+start: q_awake
+
+nodes:
+  q_awake:
+    type: question
+    ask: "Is your friend awake and answering you?"
+    answers: { "yes": p_still, "no": q_breathing, "unsure": q_breathing }
+
+  q_breathing:
+    type: question
+    ask: "Is your friend breathing normally?"
+    help: "Gasping or occasional noisy breaths means NO."
+    answers: { "yes": p_hold_head, "no": h_cpr, "unsure": h_cpr }
+
+  p_hold_head:
+    type: procedure
+    title: Protect the head and airway
+    steps:
+      - do: "Leave them in the position you found them."
+      - do: "Kneel at their head. Hold it still with a hand on each side."
+      - do: "If breathing sounds blocked, put your fingers behind the corners of the jaw and push the jaw forward. Do not bend the neck."
+      - do: "Get emergency help."
+        improvise: "No signal? Use your phone's emergency SOS, or shout and whistle."
+      - do: "If they vomit, or you must leave them: with help, roll them onto their side, keeping head, neck and body in one line. Alone, roll them as carefully as you can."
+    next: c_unresponsive
+
+  c_unresponsive:
+    type: choice
+    ask: "How is your friend now?"
+    options:
+      - { key: same, label: "Still not awake, breathing normally", next: p_watch_unresponsive }
+      - { key: not-breathing, label: "Not breathing normally, or not sure", next: h_cpr }
+      - { key: awake, label: "Awake now", next: p_still }
+
+  p_watch_unresponsive:
+    type: procedure
+    title: Keep watching
+    steps:
+      - do: "Keep the head still and watch the breathing."
+      - do: "Cover them to keep them warm."
+      - do: "Check again in 2 minutes."
+        timer_seconds: 120
+    next: c_unresponsive
+
+  p_still:
+    type: procedure
+    title: Keep them still
+    steps:
+      - do: "Tell your friend not to move their head or body."
+      - do: "If they are confused or keep moving, gently hold their head with both hands. Never force it."
+      - do: "Cover them to keep them warm."
+    next: q_danger_signs
+
+  q_danger_signs:
+    type: question
+    ask: "Any of these: neck or back pain, numbness, tingling or weakness, passed out even briefly, confused, vomited more than once, blurred vision, or fluid from ears or nose?"
+    answers: { "yes": p_serious, "no": q_big_fall, "unsure": p_serious }
+
+  q_big_fall:
+    type: question
+    ask: "Did they fall from higher than their own height, dive into shallow water, or have a high-speed crash?"
+    answers: { "yes": p_serious, "no": e_mild, "unsure": p_serious }
+
+  p_serious:
+    type: procedure
+    title: This may be serious
+    steps:
+      - do: "Do not let them get up or walk."
+      - do: "Get emergency help."
+        improvise: "No signal? Use your phone's emergency SOS. If you must go for help, tell them to stay still and mark the spot."
+      - do: "Move them only if the place is dangerous, with at least two people, keeping head and body in one line."
+      - do: "Check every few minutes that they are awake, breathing and making sense."
+    next: e_serious
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now. Breathing comes before the neck." }
+
+  e_serious:
+    type: end
+    say: "Keep them still and warm until trained help arrives. If they become sleepy or stop responding, check their breathing."
+
+  e_mild:
+    type: end
+    say: "This looks minor for now. Stop the activity and let them rest. Watch them for the next 24 hours. If they get a bad headache, vomit, become confused or sleepy, or feel numb or weak, treat it as serious and get help."
+
+never_do:
+  - "Do not move them unless they are in danger or cannot breathe."
+  - "Do not put on a neck collar or tie the head down."
+  - "Do not let someone with a head injury go on alone or return to the activity."
+
+evacuate_if:
+  - "Passed out, even for a few seconds."
+  - "Confused, slurred speech, seizure, or behaving strangely."
+  - "Numbness, weakness or neck or back pain."
+  - "Vomited more than once, vision problems, or blood or clear fluid from nose, ears or mouth."
+
+sources:
+  - { id: ifrc-2025, section: "Spinal injury (p. 307-309); Head injury and concussion (p. 312-314)" }
+  - { id: erc-fa-2025, section: "Cervical spinal motion restriction" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "A lone rescuer rolling an unresponsive casualty. IFRC advises against solo rolls; the corpus allows it for vomiting or having to leave, to protect the airway."
+    - "Whether a layperson can perform a jaw thrust from this description."
+    - "Pelvic fracture is not covered."

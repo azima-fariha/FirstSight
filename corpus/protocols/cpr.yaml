@@ -1,0 +1,156 @@
+id: cpr
+title: CPR - not breathing normally
+urgency: critical
+
+match:
+  phrases:
+    - "not breathing"
+    - "he is gasping and won't wake up"
+    - "no pulse"
+    - "heart stopped"
+    - "how do I do CPR"
+
+red_flags:
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+
+start: c_age
+
+nodes:
+  c_age:
+    type: choice
+    ask: "Who needs CPR?"
+    options:
+      - { key: adult, label: "Adult or teenager", next: p_adult_start }
+      - { key: child, label: "Child (1 year to puberty)", next: p_child }
+      - { key: baby, label: "Baby (under 1 year)", next: p_baby }
+      - { key: unsure, label: "Not sure", next: p_adult_start }
+
+  p_adult_start:
+    type: procedure
+    title: Start pushing on the chest
+    steps:
+      - do: "Shout for help. Call emergency services on speaker if you can."
+        improvise: "No signal and alone? Start CPR first, then go for help as quickly as you can."
+      - do: "Lay your friend flat on their back on firm ground."
+      - do: "Put the heel of one hand in the middle of the chest, your other hand on top. Keep your arms straight."
+      - do: "Push down hard, 5 cm (no more than 6 cm), then let the chest come all the way up."
+      - do: "Push 30 times, fast: about 2 pushes every second."
+        why: "Your pushes move blood to the brain."
+    next: q_breaths
+
+  q_breaths:
+    type: question
+    ask: "Are you able and willing to give mouth-to-mouth breaths?"
+    help: "If not, pushing alone still helps. Answer quickly."
+    answers: { "yes": p_with_breaths, "no": p_hands_only, "unsure": p_hands_only }
+
+  p_with_breaths:
+    type: procedure
+    title: 30 pushes, 2 breaths
+    steps:
+      - do: "Tilt the head back and lift the chin. Pinch the nose closed."
+      - do: "Seal your mouth over theirs and blow for 1 second until the chest rises. Do this twice."
+        why: "Do not stop pushing for more than 10 seconds."
+      - do: "Push on the chest 30 times again."
+      - do: "Keep repeating 2 breaths and 30 pushes for 2 minutes. If someone else is there, swap after that."
+        improvise: "Defibrillator (AED) nearby? Turn it on and do what it says."
+        timer_seconds: 120
+    next: c_check_breaths
+
+  c_check_breaths:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: not-yet, label: "Still not breathing normally, or not sure", next: p_with_breaths }
+      - { key: breathing, label: "Breathing normally, coughing or moving", next: h_recovery }
+      - { key: stop, label: "Medical help took over, or I cannot go on", next: e_stop }
+
+  p_hands_only:
+    type: procedure
+    title: Push without stopping
+    steps:
+      - do: "Keep pushing hard and fast in the middle of the chest, about 2 pushes every second."
+      - do: "Do not stop for 2 minutes. If someone else is there, swap after that."
+        improvise: "Defibrillator (AED) nearby? Turn it on and do what it says."
+        timer_seconds: 120
+    next: c_check_hands
+
+  c_check_hands:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: not-yet, label: "Still not breathing normally, or not sure", next: p_hands_only }
+      - { key: breathing, label: "Breathing normally, coughing or moving", next: h_recovery }
+      - { key: stop, label: "Medical help took over, or I cannot go on", next: e_stop }
+
+  p_child:
+    type: procedure
+    title: CPR for a child
+    steps:
+      - do: "Shout for help. Call emergency services on speaker if you can."
+        improvise: "No signal and alone? Do CPR for 1 minute before you go for help."
+      - do: "Lay the child flat on their back on firm ground."
+      - do: "Push 30 times in the middle of the chest with one or two hands, about 5 cm deep, 2 pushes every second."
+      - do: "Tilt the head back, lift the chin, pinch the nose. Give 2 breaths, 1 second each, until the chest rises."
+        why: "Breaths matter a lot for children. If you cannot give them, keep pushing."
+      - do: "Keep repeating 30 pushes and 2 breaths for 2 minutes."
+        timer_seconds: 120
+    next: c_check_child
+
+  c_check_child:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: not-yet, label: "Still not breathing normally, or not sure", next: p_child }
+      - { key: breathing, label: "Breathing normally, coughing or moving", next: h_recovery }
+      - { key: stop, label: "Medical help took over, or I cannot go on", next: e_stop }
+
+  p_baby:
+    type: procedure
+    title: CPR for a baby
+    steps:
+      - do: "Shout for help. Call emergency services on speaker if you can."
+        improvise: "No signal and alone? Do CPR for 1 minute before you go for help."
+      - do: "Lay the baby on their back on something firm."
+      - do: "Circle the chest with your hands and push with both thumbs in the middle, about 4 cm deep. Push 30 times, 2 every second."
+        improvise: "Hands too small to go around? Use two fingers."
+      - do: "Keep the head level, lift the chin. Cover the baby's mouth AND nose with your mouth. Give 2 gentle breaths until the chest rises."
+      - do: "Keep repeating 30 pushes and 2 breaths for 2 minutes."
+        timer_seconds: 120
+    next: c_check_baby
+
+  c_check_baby:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: not-yet, label: "Still not breathing normally, or not sure", next: p_baby }
+      - { key: breathing, label: "Breathing normally, coughing or moving", next: h_recovery }
+      - { key: stop, label: "Medical help took over, or I cannot go on", next: e_stop }
+
+  h_recovery: { type: handoff, protocol: unresponsive-breathing, say: "They are breathing. Put them on their side and watch closely." }
+
+  e_stop:
+    type: end
+    say: "If medical help is here, tell them what happened and when you started. If you are too exhausted or in danger, it is not your fault if you have to stop. You did what you could. Get help for yourself too."
+
+never_do:
+  - "Do not wait to find a pulse."
+  - "Do not stop to check again and again. Only stop if they clearly breathe or move."
+  - "Do not treat gasping as breathing."
+
+evacuate_if:
+  - "Anyone who needed CPR, even if they now seem fine."
+
+sources:
+  - { id: ifrc-2025, section: "Unresponsive and abnormal breathing, adolescent and adult (p. 159-162); baby and child (p. 186-189)" }
+  - { id: erc-fa-2025, section: "Cardiac arrest" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "When to stop CPR far from any help. IFRC suggests 20 minutes in places with no emergency service (stated in the child section), except drowning or cold. The corpus gives no time limit."
+    - "Child compression depth and the 30:2 ratio for an untrained lone rescuer."
+    - "Child path starts with compressions; IFRC's drowning section and ERC favour breaths first in some cases."

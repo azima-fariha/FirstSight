@@ -1,0 +1,146 @@
+id: burns
+title: Burns
+urgency: urgent
+
+match:
+  phrases:
+    - "burned his hand in the fire"
+    - "boiling water spilled on her"
+    - "clothes caught fire"
+    - "electric shock burn"
+    - "bad sunburn"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+  - sign: "Pale, cold, weak or confused"
+    protocol: shock
+
+start: c_cause
+
+nodes:
+  c_cause:
+    type: choice
+    ask: "What caused the burn?"
+    options:
+      - { key: heat, label: "Fire, hot liquid, steam or hot object", next: p_stop_fire }
+      - { key: chemical, label: "A chemical", next: p_chemical }
+      - { key: electric, label: "Electricity or lightning", next: p_electric }
+      - { key: sun, label: "Sunburn", next: p_sunburn }
+      - { key: unsure, label: "Not sure", next: p_stop_fire }
+
+  p_stop_fire:
+    type: procedure
+    title: Stop the burning
+    steps:
+      - do: "Get your friend away from the heat. If clothes are on fire: stop them, lay them down, roll them, and smother the flames."
+        improvise: "Use a heavy jacket or blanket that is not plastic."
+    next: p_cool
+
+  p_cool:
+    type: procedure
+    title: Cool the burn
+    steps:
+      - do: "Pour cool running water over the burn now."
+        improvise: "No running water? Use a stream, bottles, or any cool drink. Catch it in a bowl and pour it again."
+      - do: "While cooling, take off rings, watches and clothing nearby. Leave anything stuck to the skin."
+        why: "The area will swell."
+      - do: "Keep cooling for 20 minutes. Keep the rest of the body warm."
+        why: "The skin keeps burning inside after the heat is gone."
+        timer_seconds: 1200
+    next: p_cover
+
+  p_chemical:
+    type: procedure
+    title: Rinse the chemical off
+    steps:
+      - do: "Do not touch the chemical. Protect your hands."
+        improvise: "Use plastic bags as gloves."
+      - do: "Take off clothing with the chemical on it."
+      - do: "Rinse with lots of clean running water until the pain eases, at least 20 minutes. For an eye, hold it open and remove contact lenses."
+        timer_seconds: 1200
+    next: p_cover
+
+  p_electric:
+    type: procedure
+    title: Break the power first
+    steps:
+      - do: "Do NOT touch your friend until the power is off or they are clear of it."
+      - do: "In a lightning storm, get both of you to safer ground."
+      - do: "Check that they are responding and breathing. If not, start CPR."
+      - do: "Cool any burns with water, once there is no electricity."
+      - do: "Get emergency help. Electricity can harm the heart even if the burn looks small."
+    next: p_cover
+
+  p_sunburn:
+    type: procedure
+    title: Treat sunburn
+    steps:
+      - do: "Move into the shade."
+      - do: "Cool the skin with water and give sips of water to drink."
+      - do: "Apply after-sun lotion or aloe vera if you have it."
+      - do: "Keep the skin covered from the sun."
+    next: e_sunburn
+
+  p_cover:
+    type: procedure
+    title: Cover the burn
+    steps:
+      - do: "Cover loosely with plastic cling film or a clean wet cloth. Do not wrap tightly."
+        improvise: "A clean plastic bag works well for a hand or foot."
+      - do: "Leave blisters alone."
+      - do: "For burned fingers, put clean wet cloth between them."
+    next: q_serious
+
+  q_serious:
+    type: question
+    ask: "Is the burn bigger than their hand, deep, on the face, throat or genitals, caused by fire, chemicals or electricity, or is it a child or older person?"
+    help: "Deep burns may look white, brown or black, and may not hurt."
+    answers: { "yes": p_evacuate, "no": e_minor, "unsure": p_evacuate }
+
+  p_evacuate:
+    type: procedure
+    title: Get medical help
+    steps:
+      - do: "Get emergency help now."
+        improvise: "No signal? Send someone, or use your phone's emergency SOS."
+      - do: "Lay them down and keep them warm. Keep the burn off the ground."
+      - do: "If they are fully awake and help is hours away, give small sips of water."
+      - do: "Watch their breathing, especially if they breathed in smoke or have burns on the face."
+    next: e_serious
+
+  e_serious:
+    type: end
+    say: "Stay with them until help arrives. If breathing becomes noisy or difficult, this is extremely urgent."
+
+  e_minor:
+    type: end
+    say: "Keep it clean and covered. Honey or aloe vera can be put on a cooled heat burn. See a doctor if it gets warmer, more painful or smelly, or fever starts."
+
+  e_sunburn:
+    type: end
+    say: "Rest in the shade and drink water. Get medical help if the sunburn covers a large area, it is a baby or older person, or they feel confused or very unwell."
+
+never_do:
+  - "Do not put ice, butter, toothpaste or oil on a burn."
+  - "Do not pop blisters."
+  - "Do not pull off clothing stuck to the skin."
+  - "Do not touch someone who is still connected to electricity."
+
+evacuate_if:
+  - "Large or deep burn, or on the face, throat or genitals."
+  - "Burn from flames, chemicals or electricity."
+  - "Burn on a child or older person."
+  - "Fever or signs of infection later."
+
+sources:
+  - { id: ifrc-2025, section: "Burns (p. 288-298)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "'Bigger than their hand' as the size threshold. IFRC only says 'large'."
+    - "Sips of water for a major burn when evacuation is hours away."
+    - "Clothing fire and lightning steps are general practice, not from the cited section."

@@ -1,0 +1,50 @@
+# Every protocol cites ids from this file.
+# All step text in the corpus is written in our own words.
+sources:
+  - id: ifrc-2025
+    title: International First Aid, Resuscitation and Education Guidelines 2025
+    publisher: International Federation of Red Cross and Red Crescent Societies (IFRC)
+    url: https://www.ifrc.org/sites/default/files/2026-03/IFRC%20International%20First%20Aid,%20Resuscitation%20and%20Education%20Guidelines%202025.pdf
+    edition: "2025"
+    reuse: Non-commercial copying allowed with acknowledgement. Commercial use needs IFRC permission.
+    checked: "2026-12-11"
+
+  - id: erc-fa-2025
+    title: European Resuscitation Council Guidelines 2025, First Aid
+    publisher: European Resuscitation Council (published in Resuscitation, Elsevier)
+    url: https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf
+    edition: "2025"
+    reuse: Copyright European Resuscitation Council. Cite only; do not copy text.
+    checked: "2026-12-11"
+
+  - id: sja-bleed
+    title: Life-threatening bleed (first aid advice)
+    publisher: St John Ambulance
+    url: https://www.sja.org.uk/first-aid-advice/life-threatening-bleed/
+    edition: Clinically reviewed 2025-04-28
+    reuse: All rights reserved. Cite only; do not copy text.
+    checked: "2026-12-11"
+
+  - id: cdc-lightning
+    title: "Safety Guidelines: Lightning"
+    publisher: US Centers for Disease Control and Prevention
+    url: https://www.cdc.gov/lightning/safety/index.html
+    edition: Page dated 2026-06-16
+    reuse: Terms not checked. Cite only.
+    checked: "2026-12-11"
+
+  - id: nws-lightning
+    title: Lightning safety outdoors
+    publisher: US National Weather Service
+    url: https://www.weather.gov/safety/lightning-outdoors
+    edition: Undated
+    reuse: Terms not checked. Cite only.
+    checked: "2026-12-11"
+
+  - id: nhs-eye
+    title: Eye injuries
+    publisher: NHS (England)
+    url: https://www.nhs.uk/conditions/eye-injuries/
+    edition: Reviewed 2026-03-12
+    reuse: NHS website content is under the Open Government Licence v3.0, with attribution conditions.
+    checked: "2026-12-11"

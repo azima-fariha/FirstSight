@@ -1,0 +1,126 @@
+id: seizure
+title: Seizure (fit)
+urgency: critical
+
+match:
+  phrases:
+    - "having a seizure"
+    - "he is shaking and jerking on the ground"
+    - "epileptic fit"
+    - "convulsions"
+    - "went stiff and started twitching"
+
+red_flags:
+  - sign: "Not breathing normally after the jerking stops"
+    protocol: cpr
+
+start: q_now
+
+nodes:
+  q_now:
+    type: question
+    ask: "Is your friend jerking or stiff right now?"
+    answers: { "yes": p_protect, "no": p_check, "unsure": p_protect }
+
+  p_protect:
+    type: procedure
+    title: Protect them
+    steps:
+      - do: "Move hard or sharp things away. Do not hold them down."
+      - do: "Put something soft under their head. Take off glasses and loosen anything tight at the neck."
+        improvise: "A folded jacket."
+      - do: "Do NOT put anything in their mouth."
+        why: "They cannot swallow their tongue, but they can choke or break teeth."
+      - do: "Note the time the fit started."
+    next: c_fit
+
+  c_fit:
+    type: choice
+    ask: "What is happening now?"
+    options:
+      - { key: stopped, label: "The jerking has stopped", next: p_check }
+      - { key: short, label: "Still going, less than 5 minutes", next: p_wait }
+      - { key: long, label: "Longer than 5 minutes, or not sure", next: p_long }
+
+  p_wait:
+    type: procedure
+    title: Wait and keep them safe
+    steps:
+      - do: "Keep the area clear and watch the time."
+        timer_seconds: 60
+    next: c_fit
+
+  p_long:
+    type: procedure
+    title: This is an emergency
+    steps:
+      - do: "Get emergency help now."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "If they have their own seizure rescue medicine and you know how to give it, use it."
+      - do: "Keep protecting their head until the jerking stops."
+    next: c_fit_long
+
+  c_fit_long:
+    type: choice
+    ask: "Has the jerking stopped?"
+    options:
+      - { key: stopped, label: "Yes, it has stopped", next: p_check }
+      - { key: going, label: "No, or not sure", next: p_long }
+
+  p_check:
+    type: procedure
+    title: Check breathing
+    steps:
+      - do: "Tilt the head back, lift the chin, and look, listen and feel for breathing for up to 10 seconds."
+        timer_seconds: 10
+    next: q_breathing
+
+  q_breathing:
+    type: question
+    ask: "Are they breathing normally?"
+    answers: { "yes": p_side, "no": h_cpr, "unsure": h_cpr }
+
+  p_side:
+    type: procedure
+    title: Turn them on their side
+    steps:
+      - do: "Roll them onto their side with the mouth pointing down. If they fell hard first, move the head and body together."
+      - do: "Cover them for warmth and privacy."
+      - do: "Stay with them. They may be confused or upset as they wake."
+      - do: "Check breathing often."
+    next: q_get_help
+
+  q_get_help:
+    type: question
+    ask: "Any of these: first ever seizure, lasted over 5 minutes, more than one, injured, not waking up, diabetic, pregnant, or has a fever?"
+    answers: { "yes": e_urgent, "no": e_usual, "unsure": e_urgent }
+
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now." }
+
+  e_urgent:
+    type: end
+    say: "Get emergency help. Stay with them and keep checking their breathing."
+
+  e_usual:
+    type: end
+    say: "If this is their usual seizure, let them rest and stay until they are fully themselves again. No swimming, climbing or walking alone today, and see a doctor."
+
+never_do:
+  - "Do not put anything in their mouth."
+  - "Do not hold them down."
+  - "Do not give food or drink until fully awake."
+
+evacuate_if:
+  - "First ever seizure, longer than 5 minutes, or repeated."
+  - "Injured, does not wake up, diabetic, pregnant or has a fever."
+
+sources:
+  - { id: ifrc-2025, section: "Seizure (p. 396-400)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Activity advice after a usual seizure is general practice."
+    - "Febrile seizures in children are not handled separately."

@@ -1,0 +1,556 @@
+# input:   what a user might type (for testing the AI's matching later)
+# answers: the replies given, in order, to each question along the way
+# visits:  nodes that must be on the path
+# ends_at: the end or handoff node the path must finish on
+scenarios:
+  - input: "my friend just collapsed and isn't moving"
+    protocol: assess-scene
+    answers: ["yes", "no", "no", "no", "no"]
+    visits: [p_check_response, p_check_breathing]
+    ends_at: h_cpr
+
+  - input: "he fell off a rock and won't wake up but I can hear him breathing"
+    protocol: assess-scene
+    answers: ["yes", "no", "no", "no", "yes", "yes"]
+    visits: [p_check_breathing, q_trauma]
+    ends_at: h_head_spine
+
+  - input: "a snake bit my friend"
+    protocol: assess-scene
+    answers: ["yes", "yes", "no", "snake"]
+    visits: [c_problem]
+    ends_at: h_snake
+
+  - input: "she is hurt near the river and the water is rising"
+    protocol: assess-scene
+    answers: ["no", "yes", "yes", "yes"]
+    visits: [p_make_safe]
+    ends_at: h_bleeding
+
+  - input: "my friend cut his leg with an axe and there is lots of blood"
+    protocol: severe-bleeding
+    answers: ["no", "no", "yes"]
+    visits: [p_pressure, p_hold, p_bandage, p_shock]
+    ends_at: e_monitor
+
+  - input: "blood is spurting from her arm and pressing doesn't help"
+    protocol: severe-bleeding
+    answers: ["no", "yes", "yes", "yes"]
+    visits: [p_pressure, p_tourniquet, p_shock]
+    ends_at: e_monitor
+
+  - input: "a branch is stuck in his thigh"
+    protocol: severe-bleeding
+    answers: ["yes", "no", "yes"]
+    visits: [p_object, p_hold, p_bandage]
+    ends_at: e_monitor
+
+  - input: "deep wound in the shoulder, I can't stop it"
+    protocol: severe-bleeding
+    answers: ["no", "unsure", "no", "no"]
+    visits: [p_press_harder, p_keep_pressing, p_shock]
+    ends_at: e_monitor
+
+  - input: "he is not breathing, what do I do"
+    protocol: cpr
+    answers: ["adult", "yes", "breathing"]
+    visits: [p_adult_start, p_with_breaths]
+    ends_at: h_recovery
+
+  - input: "she is gasping and I don't want to do mouth to mouth"
+    protocol: cpr
+    answers: ["adult", "no", "not-yet", "stop"]
+    visits: [p_hands_only]
+    ends_at: e_stop
+
+  - input: "a little child stopped breathing"
+    protocol: cpr
+    answers: ["child", "not-yet", "breathing"]
+    visits: [p_child]
+    ends_at: h_recovery
+
+  - input: "the baby is not breathing"
+    protocol: cpr
+    answers: ["baby", "breathing"]
+    visits: [p_baby]
+    ends_at: h_recovery
+
+  - input: "she passed out but she is breathing"
+    protocol: unresponsive-breathing
+    answers: ["no", "same", "awake"]
+    visits: [p_recovery, p_watch]
+    ends_at: e_awake
+
+  - input: "he won't wake up and now the breathing sounds wrong"
+    protocol: unresponsive-breathing
+    answers: ["no", "not-breathing"]
+    visits: [p_recovery]
+    ends_at: h_cpr
+
+  - input: "found him unconscious under a cliff"
+    protocol: unresponsive-breathing
+    answers: ["unsure"]
+    visits: [q_injury]
+    ends_at: h_head_spine
+
+  - input: "my friend is struggling in the lake"
+    protocol: drowning
+    answers: ["yes", "no", "yes", "no"]
+    visits: [p_rescue, p_breaths]
+    ends_at: h_cpr
+
+  - input: "we pulled him out and he is coughing"
+    protocol: drowning
+    answers: ["no", "yes", "yes"]
+    visits: [p_awake]
+    ends_at: e_watch
+
+  - input: "she is out of the water, breathing but not awake"
+    protocol: drowning
+    answers: ["no", "yes", "no"]
+    visits: [p_check]
+    ends_at: h_recovery
+
+  - input: "he is choking on meat and can't talk"
+    protocol: choking
+    answers: ["no", "no", "no", "cleared"]
+    visits: [p_back_blows, p_thrusts]
+    ends_at: e_cleared
+
+  - input: "something went down the wrong way and she is coughing"
+    protocol: choking
+    answers: ["no", "yes", "cleared"]
+    visits: [p_cough]
+    ends_at: e_cleared
+
+  - input: "he was choking and just collapsed"
+    protocol: choking
+    answers: ["no", "no", "no", "unresponsive"]
+    visits: [p_thrusts]
+    ends_at: h_cpr
+
+  - input: "the baby is choking"
+    protocol: choking
+    answers: ["yes", "no", "cleared"]
+    visits: [p_baby_blows, p_baby_thrusts]
+    ends_at: e_cleared
+
+  - input: "a wasp stung her and her throat is swelling, she has an epipen"
+    protocol: anaphylaxis
+    answers: ["yes", "yes", "better"]
+    visits: [p_pen, p_watch]
+    ends_at: e_watch
+
+  - input: "the pen didn't help"
+    protocol: anaphylaxis
+    answers: ["yes", "yes", "same", "yes"]
+    visits: [p_second]
+    ends_at: e_watch
+
+  - input: "allergic to nuts, can't breathe, no medicine"
+    protocol: anaphylaxis
+    answers: ["yes", "no"]
+    visits: [p_no_pen]
+    ends_at: e_watch
+
+  - input: "just some itchy spots after a sting"
+    protocol: anaphylaxis
+    answers: ["no"]
+    visits: []
+    ends_at: e_mild
+
+  - input: "he is pale, cold and sweaty and I don't know why"
+    protocol: shock
+    answers: ["other", "yes"]
+    visits: [p_lie, p_legs]
+    ends_at: e_monitor
+
+  - input: "she looks grey after the fall"
+    protocol: shock
+    answers: ["other", "no"]
+    visits: [p_warm]
+    ends_at: e_monitor
+
+  - input: "crushing chest pain and he is sweating"
+    protocol: shock
+    answers: ["chest"]
+    visits: [c_cause]
+    ends_at: h_chest
+
+  - input: "very pale and still bleeding"
+    protocol: shock
+    answers: ["bleeding"]
+    visits: []
+    ends_at: h_bleeding
+
+  - input: "he fell from a tree and his neck hurts"
+    protocol: head-spine-injury
+    answers: ["yes", "yes"]
+    visits: [p_still, p_serious]
+    ends_at: e_serious
+
+  - input: "she bumped her head on a branch, seems fine"
+    protocol: head-spine-injury
+    answers: ["yes", "no", "no"]
+    visits: [p_still]
+    ends_at: e_mild
+
+  - input: "he dived into the shallow river and isn't answering"
+    protocol: head-spine-injury
+    answers: ["no", "yes", "not-breathing"]
+    visits: [p_hold_head]
+    ends_at: h_cpr
+
+  - input: "we dragged him out of the river and he is not moving"
+    protocol: assess-scene
+    answers: ["yes", "no", "yes"]
+    visits: [q_water]
+    ends_at: h_drowning
+
+  - input: "a snake bit his ankle and we are far from anyone"
+    protocol: snake-bite
+    answers: ["yes", "no"]
+    visits: [p_immobilise, p_carry]
+    ends_at: e_monitor
+
+  - input: "snake bite on her hand, rescuers are coming"
+    protocol: snake-bite
+    answers: ["yes", "yes"]
+    visits: [p_immobilise, p_watch]
+    ends_at: e_monitor
+
+  - input: "a snake bit him on the stomach"
+    protocol: snake-bite
+    answers: ["no", "yes"]
+    visits: [p_still]
+    ends_at: e_monitor
+
+  - input: "a bee stung her arm"
+    protocol: stings-animal-bites
+    answers: ["insect", "no", "no"]
+    visits: [p_sting]
+    ends_at: e_sting
+
+  - input: "wasp sting and now his lips are swelling"
+    protocol: stings-animal-bites
+    answers: ["insect", "yes"]
+    visits: [q_allergy]
+    ends_at: h_anaphylaxis
+
+  - input: "I found a tick on my leg"
+    protocol: stings-animal-bites
+    answers: ["tick"]
+    visits: [p_tick]
+    ends_at: e_tick
+
+  - input: "a stray dog bit him"
+    protocol: stings-animal-bites
+    answers: ["animal", "no"]
+    visits: [p_animal]
+    ends_at: e_animal
+
+  - input: "stung inside the mouth while drinking"
+    protocol: stings-animal-bites
+    answers: ["insect", "no", "yes"]
+    visits: [p_mouth]
+    ends_at: e_mouth
+
+  - input: "she ate a wild mushroom"
+    protocol: poisoning
+    answers: ["swallowed", "yes"]
+    visits: [p_awake]
+    ends_at: e_watch
+
+  - input: "he was in the tent with the stove and now won't wake up properly"
+    protocol: poisoning
+    answers: ["fumes", "no", "yes"]
+    visits: [p_fumes]
+    ends_at: h_recovery
+
+  - input: "chemical splashed in his eyes"
+    protocol: poisoning
+    answers: ["skin", "yes"]
+    visits: [p_skin, p_awake]
+    ends_at: e_watch
+
+  - input: "boiling water on his forearm, small patch"
+    protocol: burns
+    answers: ["heat", "no"]
+    visits: [p_cool, p_cover]
+    ends_at: e_minor
+
+  - input: "her clothes caught fire and her face is burned"
+    protocol: burns
+    answers: ["heat", "yes"]
+    visits: [p_stop_fire, p_evacuate]
+    ends_at: e_serious
+
+  - input: "bad sunburn on his back"
+    protocol: burns
+    answers: ["sun"]
+    visits: [p_sunburn]
+    ends_at: e_sunburn
+
+  - input: "battery acid on my hand"
+    protocol: burns
+    answers: ["chemical", "unsure"]
+    visits: [p_chemical, p_evacuate]
+    ends_at: e_serious
+
+  - input: "he twisted his ankle and we need to walk back"
+    protocol: fracture-sprain
+    answers: ["no", "no", "yes"]
+    visits: [p_minor, p_splint]
+    ends_at: e_moving
+
+  - input: "the bone is poking out of her shin"
+    protocol: fracture-sprain
+    answers: ["yes", "no"]
+    visits: [p_open, p_serious]
+    ends_at: e_wait
+
+  - input: "I think his thigh is broken"
+    protocol: fracture-sprain
+    answers: ["no", "yes", "no"]
+    visits: [p_serious]
+    ends_at: e_wait
+
+  - input: "the cut from two days ago is hot and has pus"
+    protocol: wounds-infection
+    answers: ["yes"]
+    visits: [p_infected]
+    ends_at: e_infected
+
+  - input: "she scraped her knee"
+    protocol: wounds-infection
+    answers: ["no", "no", "no"]
+    visits: [p_clean]
+    ends_at: e_clean
+
+  - input: "a deep dirty cut from a rusty nail"
+    protocol: wounds-infection
+    answers: ["no", "no", "yes"]
+    visits: [p_deep]
+    ends_at: e_clean
+
+  - input: "he is shivering after the rain but talking fine"
+    protocol: hypothermia
+    answers: ["yes", "yes", "yes"]
+    visits: [p_mild]
+    ends_at: e_better
+
+  - input: "she stopped shivering and is talking nonsense"
+    protocol: hypothermia
+    answers: ["yes", "no"]
+    visits: [p_severe]
+    ends_at: e_severe
+
+  - input: "found him in the snow, not responding, not breathing"
+    protocol: hypothermia
+    answers: ["no", "no"]
+    visits: [q_breathing]
+    ends_at: h_cpr
+
+  - input: "he is confused and burning hot after the hike"
+    protocol: heat-stroke
+    answers: ["yes", "yes"]
+    visits: [p_cool_now, p_after]
+    ends_at: e_evacuate
+
+  - input: "she is dizzy and sweating a lot"
+    protocol: heat-stroke
+    answers: ["no", "yes"]
+    visits: [p_rest]
+    ends_at: e_better
+
+  - input: "rested but now she is vomiting"
+    protocol: heat-stroke
+    answers: ["no", "no", "yes"]
+    visits: [p_rest, p_cool_now]
+    ends_at: e_evacuate
+
+  - input: "crushing pain in his chest and arm"
+    protocol: chest-pain
+    answers: ["no", "yes"]
+    visits: [p_aspirin]
+    ends_at: e_watch
+
+  - input: "chest pain and she is allergic to aspirin"
+    protocol: chest-pain
+    answers: ["yes"]
+    visits: [p_watch]
+    ends_at: e_watch
+
+  - input: "tight chest but we have no aspirin"
+    protocol: chest-pain
+    answers: ["no", "no"]
+    visits: [p_watch]
+    ends_at: e_watch
+
+  - input: "her face is drooping on one side"
+    protocol: stroke
+    answers: ["yes"]
+    visits: [p_help]
+    ends_at: e_stroke
+
+  - input: "he is talking strangely and he is diabetic, face and arms are fine"
+    protocol: stroke
+    answers: ["no", "yes"]
+    visits: [q_sugar]
+    ends_at: h_sugar
+
+  - input: "felt odd for a moment but face arms and speech are normal"
+    protocol: stroke
+    answers: ["no", "no"]
+    visits: [p_fast]
+    ends_at: e_not_clear
+
+  - input: "she is wheezing and has her inhaler"
+    protocol: asthma
+    answers: ["yes", "yes"]
+    visits: [p_inhaler]
+    ends_at: e_better
+
+  - input: "the inhaler is not working"
+    protocol: asthma
+    answers: ["yes", "no", "same", "better"]
+    visits: [p_severe, p_stay]
+    ends_at: e_better
+
+  - input: "asthma attack and he forgot his inhaler, now he is not breathing"
+    protocol: asthma
+    answers: ["no", "stopped"]
+    visits: [p_no_inhaler]
+    ends_at: h_cpr
+
+  - input: "he is jerking on the ground"
+    protocol: seizure
+    answers: ["yes", "short", "stopped", "yes", "yes"]
+    visits: [p_protect, p_wait, p_side]
+    ends_at: e_urgent
+
+  - input: "the fit has been going for more than five minutes"
+    protocol: seizure
+    answers: ["yes", "long", "stopped", "yes", "yes"]
+    visits: [p_long]
+    ends_at: e_urgent
+
+  - input: "she had her usual epileptic fit and it stopped"
+    protocol: seizure
+    answers: ["no", "yes", "no"]
+    visits: [p_check, p_side]
+    ends_at: e_usual
+
+  - input: "the shaking stopped but he is not breathing"
+    protocol: seizure
+    answers: ["no", "no"]
+    visits: [p_check]
+    ends_at: h_cpr
+
+  - input: "she is diabetic, shaky and sweating"
+    protocol: low-blood-sugar
+    answers: ["yes", "yes"]
+    visits: [p_sugar, p_snack]
+    ends_at: e_better
+
+  - input: "gave him juice but he is still confused"
+    protocol: low-blood-sugar
+    answers: ["yes", "no", "better"]
+    visits: [p_again]
+    ends_at: e_better
+
+  - input: "diabetic and I can't wake him"
+    protocol: low-blood-sugar
+    answers: ["no", "yes"]
+    visits: [q_breathing]
+    ends_at: h_recovery
+
+  - input: "we ran out of water and he has a headache"
+    protocol: dehydration
+    answers: ["no", "no"]
+    visits: [p_water]
+    ends_at: e_mild
+
+  - input: "diarrhoea since yesterday and hardly peeing"
+    protocol: dehydration
+    answers: ["no", "yes"]
+    visits: [p_ors]
+    ends_at: e_severe
+
+  - input: "very dried out and now confused"
+    protocol: dehydration
+    answers: ["yes"]
+    visits: [p_emergency]
+    ends_at: e_emergency
+
+  - input: "his fingers are white and hard and we are days from help"
+    protocol: frostbite
+    answers: ["no", "no", "yes"]
+    visits: [p_rewarm]
+    ends_at: e_care
+
+  - input: "frozen toes and we still have to walk through snow"
+    protocol: frostbite
+    answers: ["yes"]
+    visits: [p_protect]
+    ends_at: e_care
+
+  - input: "frostbite, the rescue hut is one hour away"
+    protocol: frostbite
+    answers: ["no", "yes"]
+    visits: [p_protect]
+    ends_at: e_care
+
+  - input: "there is a thunderstorm and we are on a ridge"
+    protocol: lightning
+    answers: ["no"]
+    visits: [p_shelter]
+    ends_at: e_shelter
+
+  - input: "lightning hit him and he is not breathing"
+    protocol: lightning
+    answers: ["yes", "no"]
+    visits: [p_safe, p_check]
+    ends_at: h_cpr
+
+  - input: "she was struck but is talking"
+    protocol: lightning
+    answers: ["yes", "yes", "yes"]
+    visits: [p_care]
+    ends_at: e_care
+
+  - input: "a stick is stuck in his eye"
+    protocol: eye-injury
+    answers: ["stuck"]
+    visits: [p_pierced]
+    ends_at: e_urgent
+
+  - input: "sand blew into my eye"
+    protocol: eye-injury
+    answers: ["dust", "no"]
+    visits: [p_rinse]
+    ends_at: e_fine
+
+  - input: "got hit in the eye but sees fine"
+    protocol: eye-injury
+    answers: ["blow", "no"]
+    visits: [p_cold]
+    ends_at: e_watch
+
+  - input: "stove fuel splashed in her eye"
+    protocol: eye-injury
+    answers: ["chemical"]
+    visits: [p_chemical]
+    ends_at: e_urgent
+
+  - input: "eyes burning after a day on the snow"
+    protocol: eye-injury
+    answers: ["glare"]
+    visits: [p_glare]
+    ends_at: e_watch
+
+  - input: "my friend has chest pain"
+    protocol: assess-scene
+    answers: ["yes", "yes", "no", "illness", "chest"]
+    visits: [c_illness]
+    ends_at: h_chest

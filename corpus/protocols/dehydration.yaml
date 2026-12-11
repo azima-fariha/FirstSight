@@ -1,0 +1,94 @@
+id: dehydration
+title: Dehydration
+urgency: urgent
+
+match:
+  phrases:
+    - "we ran out of water and he is dizzy"
+    - "diarrhea all night"
+    - "can't stop vomiting"
+    - "very thirsty and dark urine"
+    - "dehydrated"
+
+red_flags:
+  - sign: "Hot, confused or stopped sweating"
+    protocol: heat-stroke
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+
+start: q_confused
+
+nodes:
+  q_confused:
+    type: question
+    ask: "Is your friend confused, very hard to wake, or not responding?"
+    answers: { "yes": p_emergency, "no": q_severe, "unsure": p_emergency }
+
+  p_emergency:
+    type: procedure
+    title: This is an emergency
+    steps:
+      - do: "Get emergency help now."
+        improvise: "No signal? Use your phone's emergency SOS, or send someone."
+      - do: "Lay them in the shade, on their side."
+      - do: "Only if they are awake enough to swallow safely, give small sips."
+      - do: "Watch their breathing."
+    next: e_emergency
+
+  q_severe:
+    type: question
+    ask: "Very little or very dark urine, vomiting or diarrhoea that keeps going, very weak, or is it a young child or older person?"
+    answers: { "yes": p_ors, "no": p_water, "unsure": p_ors }
+
+  p_water:
+    type: procedure
+    title: Rest and drink
+    steps:
+      - do: "Rest in the shade."
+      - do: "Drink water in frequent sips until thirst goes and urine is pale."
+        improvise: "Treat or boil wild water first if you can."
+    next: e_mild
+
+  p_ors:
+    type: procedure
+    title: Make a rehydration drink
+    steps:
+      - do: "Use rehydration sachets if you have them. Follow the packet."
+        improvise: "Or mix into 1 litre of clean water: 6 level teaspoons of sugar and half a level teaspoon of salt."
+      - do: "Give small sips often. If they vomit, wait 10 minutes and start again slowly."
+      - do: "Keep breastfeeding a baby, and give the drink in addition."
+      - do: "Rest in the shade and plan to reach medical care."
+    next: e_severe
+
+  e_emergency:
+    type: end
+    say: "Stay with them until help arrives. If they stop breathing normally, start CPR."
+
+  e_mild:
+    type: end
+    say: "Keep resting and drinking. If they get worse, stop passing urine, or become confused, get help."
+
+  e_severe:
+    type: end
+    say: "Get medical help, especially for a child or older person, blood in vomit or stool, fever, or if they cannot keep drinks down."
+
+never_do:
+  - "Do not give alcohol."
+  - "Do not add more salt than the recipe."
+  - "Do not give drinks to someone who cannot swallow safely."
+
+evacuate_if:
+  - "Confused, very sleepy or unresponsive."
+  - "Cannot keep fluids down, or hardly passing urine."
+  - "Baby, young child or older person who is not improving."
+
+sources:
+  - { id: ifrc-2025, section: "Dehydration (p. 454-460)" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "The 10 minute pause after vomiting, small sips, and blood in stool as a warning sign are general practice."
+    - "Diabetic with high blood sugar: IFRC says not to give rehydration solution. This is not asked."

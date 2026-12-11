@@ -1,0 +1,183 @@
+id: assess-scene
+title: First check - what is wrong?
+urgency: critical
+
+match:
+  phrases:
+    - "my friend is hurt"
+    - "something happened to my friend"
+    - "help, I don't know what's wrong"
+    - "he fell down"
+    - "she collapsed"
+
+red_flags:
+  - sign: "Not responding and not breathing normally"
+    protocol: cpr
+  - sign: "Blood is spurting or pouring out"
+    protocol: severe-bleeding
+  - sign: "Jerking or having a fit"
+    protocol: seizure
+  - sign: "Struck by lightning"
+    protocol: lightning
+
+start: q_safe
+
+nodes:
+  q_safe:
+    type: question
+    ask: "Is it safe for you to go to your friend?"
+    help: "Look for fire, deep or fast water, falling rocks or branches, animals, snakes, and electric wires."
+    answers: { "yes": p_check_response, "no": p_make_safe, "unsure": p_make_safe }
+
+  p_make_safe:
+    type: procedure
+    title: Stay safe first
+    steps:
+      - do: "Stop. Do not rush in."
+        why: "If you get hurt too, nobody can help either of you."
+      - do: "Remove the danger only if you can do it without risk."
+      - do: "If you cannot remove it, talk to your friend from a safe place and call for help."
+        improvise: "No phone signal? Blow a whistle or shout three times, pause, and repeat."
+    next: q_safe
+
+  p_check_response:
+    type: procedure
+    title: Check if your friend responds
+    steps:
+      - do: "Kneel beside your friend."
+      - do: "Gently shake their shoulders and ask loudly: 'Are you OK?'"
+    next: q_responds
+
+  q_responds:
+    type: question
+    ask: "Does your friend answer, move, or open their eyes?"
+    answers: { "yes": q_bleeding, "no": q_water, "unsure": q_water }
+
+  q_water:
+    type: question
+    ask: "Was your friend just in the water, or pulled out of it?"
+    answers: { "yes": h_drowning, "no": q_bleeding_unresponsive, "unsure": q_bleeding_unresponsive }
+
+  q_bleeding:
+    type: question
+    ask: "Is blood spurting, pouring, or soaking through their clothes?"
+    help: "Look quickly over the whole body, including underneath."
+    answers: { "yes": h_bleeding, "no": c_problem, "unsure": h_bleeding }
+
+  q_bleeding_unresponsive:
+    type: question
+    ask: "Is blood spurting, pouring, or soaking through their clothes?"
+    help: "Look quickly over the whole body, including underneath."
+    answers: { "yes": h_bleeding, "no": p_check_breathing, "unsure": p_check_breathing }
+
+  p_check_breathing:
+    type: procedure
+    title: Check breathing
+    steps:
+      - do: "Roll your friend onto their back, keeping head, neck and body in line."
+      - do: "Put one hand on the forehead and two fingertips under the chin. Gently tilt the head back and lift the chin."
+        why: "This opens the airway."
+      - do: "Look, listen and feel for breathing for no more than 10 seconds."
+        why: "Gasping, snorting, or only an occasional breath is NOT normal breathing."
+        timer_seconds: 10
+    next: q_breathing
+
+  q_breathing:
+    type: question
+    ask: "Is your friend breathing normally?"
+    help: "Gasping or occasional noisy breaths means NO."
+    answers: { "yes": q_trauma, "no": h_cpr, "unsure": h_cpr }
+
+  q_trauma:
+    type: question
+    ask: "Did your friend fall from a height, hit their head, or have a hard blow?"
+    answers: { "yes": h_head_spine, "no": h_recovery, "unsure": h_head_spine }
+
+  c_problem:
+    type: choice
+    ask: "What is the main problem?"
+    options:
+      - { key: choking, label: "Choking, cannot cough or speak", next: h_choking }
+      - { key: allergy, label: "Swelling or trouble breathing after a sting or food", next: h_anaphylaxis }
+      - { key: fall, label: "Fall, or hit to head, neck or back", next: h_head_spine }
+      - { key: drowning, label: "Was in the water, or nearly drowned", next: h_drowning }
+      - { key: shock, label: "Pale, cold, sweaty and weak", next: h_shock }
+      - { key: snake, label: "Snake bite", next: h_snake }
+      - { key: burn, label: "Burn", next: h_burns }
+      - { key: bone, label: "Possible broken bone or sprain", next: h_fracture }
+      - { key: cold, label: "Very cold, shivering or confused", next: h_hypothermia }
+      - { key: heat, label: "Very hot, dizzy or confused", next: h_heat }
+      - { key: bite, label: "Sting, tick or animal bite", next: h_bite }
+      - { key: wound, label: "Small cut, or a wound that looks infected", next: h_wound }
+      - { key: poison, label: "Ate or breathed something poisonous", next: h_poison }
+      - { key: eye, label: "Eye injury", next: h_eye }
+      - { key: frostbite, label: "Frozen, numb fingers, toes or face", next: h_frostbite }
+      - { key: lightning, label: "Struck by lightning", next: h_lightning }
+      - { key: illness, label: "Feels ill: chest pain, fit, breathing, diabetes and more", next: c_illness }
+      - { key: other, label: "Something else, or not sure", next: e_watch }
+
+  c_illness:
+    type: choice
+    ask: "Which fits best?"
+    options:
+      - { key: chest, label: "Chest pain or pressure", next: h_chest }
+      - { key: stroke, label: "Drooping face, weak arm or strange speech", next: h_stroke }
+      - { key: asthma, label: "Asthma or wheezing", next: h_asthma }
+      - { key: seizure, label: "Had a fit or jerking", next: h_seizure }
+      - { key: sugar, label: "Has diabetes and feels strange or shaky", next: h_sugar }
+      - { key: dehydration, label: "Thirsty, vomiting or diarrhoea", next: h_dehydration }
+      - { key: other, label: "Something else, or not sure", next: e_watch }
+
+  h_chest: { type: handoff, protocol: chest-pain, say: "Sit them down and keep them still." }
+  h_stroke: { type: handoff, protocol: stroke, say: "Check for a stroke." }
+  h_asthma: { type: handoff, protocol: asthma, say: "Sit them up." }
+  h_seizure: { type: handoff, protocol: seizure, say: "Protect them from harm." }
+  h_sugar: { type: handoff, protocol: low-blood-sugar, say: "They may need sugar." }
+  h_dehydration: { type: handoff, protocol: dehydration, say: "Check how dry they are." }
+  h_eye: { type: handoff, protocol: eye-injury, say: "Protect the eye." }
+  h_frostbite: { type: handoff, protocol: frostbite, say: "Get out of the cold." }
+  h_lightning: { type: handoff, protocol: lightning, say: "It is safe to touch them." }
+  h_bleeding: { type: handoff, protocol: severe-bleeding, say: "Stop the bleeding now." }
+  h_cpr: { type: handoff, protocol: cpr, say: "Start CPR now." }
+  h_recovery: { type: handoff, protocol: unresponsive-breathing, say: "Put your friend on their side and watch their breathing." }
+  h_head_spine: { type: handoff, protocol: head-spine-injury, say: "Keep your friend's head and neck still." }
+  h_drowning: { type: handoff, protocol: drowning, say: "Treat for drowning." }
+  h_shock: { type: handoff, protocol: shock, say: "This may be shock." }
+  h_bite: { type: handoff, protocol: stings-animal-bites, say: "Treat the bite or sting." }
+  h_wound: { type: handoff, protocol: wounds-infection, say: "Look after the wound." }
+  h_poison: { type: handoff, protocol: poisoning, say: "Treat for poisoning." }
+  h_choking: { type: handoff, protocol: choking, say: "Treat for choking now." }
+  h_anaphylaxis: { type: handoff, protocol: anaphylaxis, say: "This may be a severe allergic reaction." }
+  h_snake: { type: handoff, protocol: snake-bite, say: "Keep your friend completely still." }
+  h_burns: { type: handoff, protocol: burns, say: "Cool the burn." }
+  h_fracture: { type: handoff, protocol: fracture-sprain, say: "Keep the injured part still." }
+  h_hypothermia: { type: handoff, protocol: hypothermia, say: "Warm your friend up gently." }
+  h_heat: { type: handoff, protocol: heat-stroke, say: "Cool your friend down now." }
+
+  e_watch:
+    type: end
+    say: "Let your friend rest in the most comfortable position and keep them warm and dry. Get help. Check their breathing and how alert they are every few minutes. If anything gets worse, start this check again."
+
+never_do:
+  - "Do not go into danger to reach your friend."
+  - "Do not move your friend unless the place is unsafe or you need to check breathing."
+  - "Do not leave an unresponsive person lying on their back unwatched."
+
+evacuate_if:
+  - "Your friend was unresponsive, even for a short time."
+  - "Breathing is difficult or getting worse."
+  - "Your friend is confused or becoming sleepy."
+  - "You do not know what is wrong and they are not improving."
+
+sources:
+  - { id: ifrc-2025, section: "General approach (p. 114-118); Unresponsive and breathing normally (p. 152)" }
+  - { id: erc-fa-2025, section: "Structured first aid assessment (ABCDE), Table 3; Recovery position" }
+
+review:
+  status: unreviewed
+  reviewer: null
+  date: null
+  check:
+    - "Rolling an unresponsive casualty onto their back before the breathing check, when a spine injury is possible."
+    - "The whistle / three-shouts distress signal is general outdoor practice, not from the cited sources."
+    - "Order of checks: response, then severe bleeding, then breathing."
